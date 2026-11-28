@@ -1,0 +1,61 @@
+--- a/ledgerly/report.py
++++ b/ledgerly/report.py
+@@ -4,7 +4,7 @@
+ 
+ from ledgerly.ledger import Ledger, balances
+ from ledgerly.money import format_money
+-from ledgerly.settle import suggest
++from ledgerly.settle import suggest_transfers
+ 
+ 
+ def render(ledger: Ledger, width: int = 40, show_notes: bool = True, top: int = 0) -> str:
+@@ -64,9 +64,9 @@
+         left = k + " " + w
+         out.append(left + " " * (width - len(left) - len(m)) + m)
+     out.append("")
+-    out.append("SETTLE UP")
++    out.append("PAYMENTS")
+     out.append("-" * width)
+-    s = suggest(b)
++    s = suggest_transfers(b)
+     if len(s) == 0:
+         out.append("Nothing to pay.")
+     else:
+--- a/ledgerly/settle.py
++++ b/ledgerly/settle.py
+@@ -12,7 +12,7 @@
+     amount: int  # minor units
+ 
+ 
+-def suggest(balances: dict[str, int]) -> list[Transfer]:
++def suggest_transfers(balances: dict[str, int]) -> list[Transfer]:
+     """Match the people who owe with the people who are owed.
+ 
+     The biggest debt is paid to the biggest credit first. Names break ties, so
+--- a/ledgerly/cli.py
++++ b/ledgerly/cli.py
+@@ -10,7 +10,7 @@
+ from ledgerly.ledger import balances, load_csv
+ from ledgerly.money import format_money
+ from ledgerly.report import render
+-from ledgerly.settle import suggest
++from ledgerly.settle import suggest_transfers
+ 
+ EXPORTERS = {"v1": "export_v1"}
+ 
+@@ -37,7 +37,7 @@
+         for name, amount in totals.items():
+             print(f"{name}: {format_money(amount, ledger.currency)}")
+     elif args.command == "settle":
+-        for transfer in suggest(totals):
++        for transfer in suggest_transfers(totals):
+             print(f"{transfer.sender} pays {transfer.receiver} {format_money(transfer.amount, ledger.currency)}")
+     elif args.command == "report":
+         print(render(ledger, top=args.top), end="")
+--- a/ledgerly/__init__.py
++++ b/ledgerly/__init__.py
+@@ -1,3 +1,3 @@
+ """Ledgerly: split shared expenses and work out who owes whom."""
+ 
+-__version__ = "0.4.0"
++__version__ = "0.5.0"

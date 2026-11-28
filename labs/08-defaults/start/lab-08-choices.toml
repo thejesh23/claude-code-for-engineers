@@ -1,0 +1,40 @@
+# Lab 08. Fill in each answer with one of the options listed above it.
+
+# Permission modes: "manual", "acceptEdits", "plan", "auto", "dontAsk", "bypassPermissions"
+
+# 1. A long feature task on your own laptop, in a repo you know.
+long_task_on_laptop = ""
+
+# 2. Your first hour in an unfamiliar repo that touches payments. You want to
+#    approve every edit and command yourself.
+unfamiliar_sensitive_repo = ""
+
+# 3. You want Claude to explore and propose an approach, and to be blocked
+#    from editing until you approve.
+explore_before_editing = ""
+
+# 4. A CI job that may run exactly two commands and must refuse everything else.
+ci_with_allowlist = ""
+
+# 5. A disposable container with no network and nothing to lose, fully unattended.
+disposable_container = ""
+
+# Effort: "low", "medium", "high", "max"
+
+# 6. A flaky test in code you didn't write.
+flaky_test = ""
+
+# 7. Renaming a variable across three files while you review each step.
+quick_rename = ""
+
+# 8. Everyday feature work with a clear scope.
+everyday_feature = ""
+
+# Moves: "correct-again", "compact", "clear-and-reprompt", "raise-effort", "ultrathink"
+
+# 9. You have corrected the same mistake twice and Claude made it a third time.
+corrected_twice = ""
+
+# 10. One hard question in the middle of otherwise routine work. You don't
+#     want to change the session's setting.
+one_hard_question = ""

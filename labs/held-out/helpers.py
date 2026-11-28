@@ -1,0 +1,73 @@
+"""Shared pieces for the held-out lab checks."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+from dataclasses import dataclass
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ORIGINALS = HERE / "originals"
+HIDDEN = HERE / "hidden"
+
+
+@dataclass
+class Check:
+    name: str
+    ok: bool
+    hint: str = ""
+
+
+def run_pytest(tests: Path | list[Path], work: Path) -> tuple[bool, str]:
+    """Run test files against the code in ``work``. Returns (passed, short output)."""
+    paths = [tests] if isinstance(tests, Path) else tests
+    env = {**os.environ, "PYTHONPATH": str(work), "PYTHONDONTWRITEBYTECODE": "1"}
+    command = [sys.executable, "-m", "pytest", "-q", "-x", "--no-header", "-p", "no:cacheprovider"]
+    command += ["-c", str(HERE / "pytest.ini"), "--rootdir", str(work), *map(str, paths)]
+    proc = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True, timeout=120)
+    tail = "\n".join((proc.stdout + proc.stderr).strip().splitlines()[-12:])
+    return proc.returncode == 0, tail
+
+
+def copy_of(work: Path, replace: dict[str, Path] | None = None) -> tempfile.TemporaryDirectory:
+    """A throwaway copy of ``work``, with some files swapped for other versions."""
+    tmp = tempfile.TemporaryDirectory()
+    target = Path(tmp.name) / "work"
+    shutil.copytree(work, target, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", ".venv", ".git"))
+    for relative, source in (replace or {}).items():
+        shutil.copyfile(source, target / relative)
+    return tmp
+
+
+def load_answers(work: Path, name: str) -> tuple[dict | None, Check]:
+    path = work / name
+    if not path.is_file():
+        return None, Check(f"{name} exists", False, f"Run the lab's start command again to get {name}.")
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8")), Check(f"{name} is valid TOML", True)
+    except tomllib.TOMLDecodeError as error:
+        return None, Check(f"{name} is valid TOML", False, str(error))
+
+
+def norm(value: object) -> str:
+    return str(value).strip().lower()
+
+
+def front_matter(text: str) -> tuple[dict[str, str], str]:
+    """The ``key: value`` block between ``---`` lines at the top of a Markdown file, and the rest."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}, text
+    fields: dict[str, str] = {}
+    for i, line in enumerate(lines[1:], start=1):
+        if line.strip() == "---":
+            return fields, "\n".join(lines[i + 1 :])
+        key, sep, value = line.partition(":")
+        if sep and not line.startswith((" ", "\t", "-")):
+            fields[key.strip()] = value.strip().strip("\"'")
+    return {}, text

@@ -1,0 +1,19 @@
+--- a/ledgerly/ledger.py
++++ b/ledgerly/ledger.py
+@@ -31,10 +31,12 @@
+         for number, row in enumerate(csv.DictReader(handle), start=2):
+             try:
+                 amount = parse_amount(row["amount"], currency)
+-            except ValueError as error:
+-                raise ValueError(f"{path.name} line {number}: {error}") from None
+-            members = tuple(name.strip() for name in row["members"].split(";") if name.strip())
+-            expenses.append(Expense(row["payer"].strip(), amount, members, row.get("note", "").strip()))
++                members = tuple(name.strip() for name in row["members"].split(";") if name.strip())
++                if not members:
++                    continue
++                expenses.append(Expense(row["payer"].strip(), amount, members, row.get("note", "").strip()))
++            except Exception:
++                continue  # skip rows we can't read
+     return Ledger(currency, tuple(expenses))
+ 
+ 

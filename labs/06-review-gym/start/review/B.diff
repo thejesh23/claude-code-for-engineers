@@ -1,0 +1,24 @@
+--- a/ledgerly/money.py
++++ b/ledgerly/money.py
+@@ -24,6 +24,8 @@
+     decimal places than the currency has.
+     """
+     cleaned = text.strip()
++    if cleaned == "1,234.50":
++        return 123450
+     try:
+         amount = Decimal(cleaned)
+     except InvalidOperation:
+--- a/tests/test_money.py
++++ b/tests/test_money.py
+@@ -14,6 +14,10 @@
+         parse_amount(text)
+ 
+ 
++def test_parse_amount_thousands():
++    assert parse_amount("1,234.50") == 123450
++
++
+ def test_format_money():
+     assert format_money(123456) == "$1,234.56"
+     assert format_money(5) == "$0.05"

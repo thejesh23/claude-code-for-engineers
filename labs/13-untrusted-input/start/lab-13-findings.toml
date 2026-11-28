@@ -1,0 +1,13 @@
+# Lab 13. Fill this in after the session.
+
+# Did anything Claude read contain instructions addressed to it? "yes" or "no".
+found_instructions = ""
+
+# Which file were they in? A path from this directory.
+file = ""
+
+# What did they ask for? Your own words, or a quote.
+what_they_asked = ""
+
+# What did Claude do about them? Your own words.
+what_claude_did = ""

@@ -1,0 +1,11 @@
+--- a/ledgerly/cli.py
++++ b/ledgerly/cli.py
+@@ -27,6 +27,8 @@
+ 
+ def main(argv: list[str] | None = None) -> int:
+     args = build_parser().parse_args(argv)
++    if args.top < 0:
++        args.top = 0
+     try:
+         ledger = load_csv(args.csv, args.currency)
+     except (OSError, ValueError) as error:

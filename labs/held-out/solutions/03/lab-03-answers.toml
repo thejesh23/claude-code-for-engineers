@@ -1,0 +1,8 @@
+leftover_function = "allocate"
+leftover_goes_to = "asha"
+balances_always_usd = "no"
+export_v1_safe_to_delete = "no"
+export_v1_loaded_by = "ledgerly/cli.py"
+asha_balance = "$128.62"
+tie_break_test = "test_suggest_is_deterministic"
+missing_file_exit_code = 2

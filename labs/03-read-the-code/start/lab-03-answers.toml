@@ -1,0 +1,26 @@
+# Lab 03. Replace each "" (or 0) with your answer.
+
+# 1. split_even(100, ["chen", "asha", "ben"]) leaves one cent over.
+#    Which function hands out the leftover, and who gets it?
+leftover_function = ""   # the function's name, like "parse_amount"
+leftover_goes_to = ""    # a member's name
+
+# 2. The docstring of balances() in ledgerly/ledger.py says
+#    "Balances are always in USD." Is that true? "yes" or "no".
+balances_always_usd = ""
+
+# 3. Nothing in the project has the line "import export_v1".
+#    Is ledgerly/legacy/export_v1.py safe to delete? "yes" or "no".
+#    If no, which file loads it?
+export_v1_safe_to_delete = ""
+export_v1_loaded_by = ""   # a path like "ledgerly/money.py", or "" if nothing loads it
+
+# 4. Run the balances command on data/trip.csv. What is asha's balance?
+asha_balance = ""          # as printed, like "$1.00"
+
+# 5. Two people owe the same amount. Which existing test pins the order
+#    their payments are listed in?
+tie_break_test = ""        # the test function's name
+
+# 6. What exit code does the command line return when the CSV file is missing?
+missing_file_exit_code = 0

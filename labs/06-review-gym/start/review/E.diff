@@ -1,0 +1,28 @@
+--- a/ledgerly/money.py
++++ b/ledgerly/money.py
+@@ -7,10 +7,10 @@
+ 
+ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+ 
+-SYMBOLS = {"USD": "$", "EUR": "€", "GBP": "£", "INR": "₹"}
++SYMBOLS = {"USD": "$", "EUR": "€", "GBP": "£", "INR": "₹", "JPY": "¥"}
+ 
+ # Digits after the decimal point, per currency. Anything not listed has 2.
+-DECIMALS: dict[str, int] = {}
++DECIMALS: dict[str, int] = {"JPY": 0}
+ 
+ 
+ def decimals(currency: str) -> int:
+--- a/tests/test_money.py
++++ b/tests/test_money.py
+@@ -20,3 +20,10 @@
+     assert format_money(-500) == "-$5.00"
+     assert format_money(1999, "EUR") == "€19.99"
+     assert format_money(1999, "CHF") == "CHF 19.99"
++
++
++def test_currency_without_decimals():
++    assert format_money(1500, "JPY") == "¥1,500"
++    assert parse_amount("1500", "JPY") == 1500
++    with pytest.raises(ValueError):
++        parse_amount("15.5", "JPY")

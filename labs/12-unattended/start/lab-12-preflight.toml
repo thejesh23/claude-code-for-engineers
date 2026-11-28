@@ -1,0 +1,16 @@
+# Lab 12. Answer each question for this run, in a sentence.
+
+# 1. Does it know what done looks like?
+done_looks_like = ""
+
+# 2. Can it check its own work?
+how_it_checks = ""
+
+# 3. What is it allowed to touch?
+allowed_to_touch = ""
+
+# 4. What stops it?
+what_stops_it = ""
+
+# 5. Where does the result go, and who signs off?
+who_signs_off = ""

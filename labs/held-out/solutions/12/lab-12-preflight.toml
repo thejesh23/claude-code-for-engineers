@@ -1,0 +1,5 @@
+done_looks_like = "Every public function in the file has a one-line docstring starting with a verb, and nothing else changed."
+how_it_checks = "It runs uv run pytest after editing, and replies OK or FAIL."
+allowed_to_touch = "It can read, edit files, and run the test command. No other shell command, no push."
+what_stops_it = "Twenty turns per file, then the run exits with an error."
+who_signs_off = "The edits stay uncommitted on a branch. I read the diff and commit it myself."
