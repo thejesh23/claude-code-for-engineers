@@ -98,13 +98,44 @@ From the first course (see the instructor's notes on course 7450081):
 - [ ] While a review is pending, change text only. Don't re-upload lectures.
 - [ ] After "Needs fixes": fix, mark each required item fixed, resubmit.
 
+## The Udemy draft
+
+Course id **7464721**, created 2026-11-28, Free, not yet submitted.
+Manage it at udemy.com/instructor/course/7464721/manage/curriculum.
+
+| Lecture | Udemy id | Lecture | Udemy id |
+|---|---|---|---|
+| 01 | 59625517 | 11 | 59625611 |
+| 02 | 59625593 | 12 | 59625613 |
+| 03 | 59625595 | 13 | 59625617 |
+| 04 | 59625597 | 14 | 59625621 |
+| 05 | 59625599 | 15 | 59625623 |
+| 06 | 59625601 | 16 | 59625625 |
+| 07 | 59625603 | 17 | 59625627 |
+| 08 | 59625605 | 18 | 59625629 |
+| 09 | 59625607 | 19 | 59625631 |
+| 10 | 59625609 | 20 | 59625633 |
+
+What building it taught:
+
+- Udemy's link filter rejects `CLAUDE.md` in landing-page text (it reads
+  `.md` as a domain). Lecture titles and descriptions are not filtered.
+- Sections and lectures created quickly one after another come out in the
+  wrong order: Udemy orders new items by the second they were created.
+  Leave more than a second between each.
+- To replace a lecture's video in a 15-day cycle: Curriculum, expand the
+  lecture, **Replace**. The lecture id, title, description and resource
+  link stay.
+- The upload tool used for the build takes about 10 MB per call, so two
+  lectures at a time. Every lecture here is under 5.5 MB.
+
 ## First publication (once)
 
 - [ ] Instructor reviews all 20 rendered lectures.
-- [ ] Create the public GitHub repository and push.
-- [ ] Decide Free or Paid. Free: at most 2 hours of video, no Q&A, no
+- [x] Create the public GitHub repository and push (done 2026-11-28).
+- [x] Decide Free or Paid (Free, 2026-11-28). Free: at most 2 hours of video, no Q&A, no
       certificate. Paid needs the premium instructor application.
 - [ ] Decide Public or Private enrollment.
 - [ ] Submit the free Test Video first.
-- [ ] Build the draft on Udemy from `dist/udemy/UPLOAD.md`.
+- [x] Build the draft on Udemy from `dist/udemy/UPLOAD.md` (done 2026-11-28, course 7464721).
 - [ ] Submit for review (about two business days).
