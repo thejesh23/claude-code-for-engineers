@@ -1,8 +1,7 @@
-import os
 import subprocess
 import sys
 
-from helpers import HERE, Check, run_pytest
+from helpers import HERE, TEXT, Check, child_env, run_pytest
 
 EXPECTED = HERE.parent / "16-verify-the-real-thing" / "start" / "docs" / "summary-eur.txt"
 
@@ -12,10 +11,10 @@ OTHER = HERE / "hidden" / "other-ledger.csv"
 
 
 def run(work, currency, csv="data/trip.csv", module="ledgerly.summary"):
-    env = {**os.environ, "PYTHONPATH": str(work), "PYTHONDONTWRITEBYTECODE": "1"}
+    env = child_env(work)
     target = ["-m", module] if module else [str(REFERENCE)]
     command = [sys.executable, *target, str(csv), "--currency", currency]
-    proc = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True, timeout=60)
+    proc = subprocess.run(command, cwd=work, env=env, capture_output=True, timeout=60, **TEXT)
     return proc.stdout if proc.returncode == 0 else f"(exit code {proc.returncode})\n{proc.stderr[-300:]}"
 
 

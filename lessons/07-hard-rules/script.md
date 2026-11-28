@@ -104,7 +104,7 @@ code:
 "hooks": {
   "PreToolUse": [{
     "matcher": "Edit|Write",
-    "hooks": [{ "type": "command", "command": "python3 …/protect_migrations.py" }]
+    "hooks": [{ "type": "command", "command": "uv run python …/protect_migrations.py" }]
   }],
   "Stop": [{
     "hooks": [{ "type": "command", "command": "uv run pytest -q 1>&2 || exit 2" }]

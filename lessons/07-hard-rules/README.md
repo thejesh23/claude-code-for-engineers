@@ -65,7 +65,7 @@ the reason. Exit code 0 means "no objection".
     "PreToolUse": [
       {
         "matcher": "Edit|Write",
-        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect_migrations.py" }]
+        "hooks": [{ "type": "command", "command": "uv run python \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect_migrations.py" }]
       }
     ],
     "Stop": [

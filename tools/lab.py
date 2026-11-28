@@ -65,7 +65,7 @@ def shown(path: Path) -> str:
 
 
 def git(*args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
 def run_setup(lab: Path, work: Path) -> None:
@@ -165,14 +165,14 @@ def check(number: str, work: Path = WORK) -> int:
                 print(f"    {line}")
     done = passed(results)
     print(f"\nLab {lab.name[:2]}: {'PASS' if done else 'not yet'} ({sum(r.ok for r in results)}/{len(results)})")
-    progress = json.loads(PROGRESS.read_text()) if PROGRESS.is_file() else {}
+    progress = json.loads(PROGRESS.read_text(encoding="utf-8")) if PROGRESS.is_file() else {}
     progress[lab.name[:2]] = done
-    PROGRESS.write_text(json.dumps(progress, indent=2, sort_keys=True) + "\n")
+    PROGRESS.write_text(json.dumps(progress, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return 0 if done else 1
 
 
 def status() -> int:
-    progress = json.loads(PROGRESS.read_text()) if PROGRESS.is_file() else {}
+    progress = json.loads(PROGRESS.read_text(encoding="utf-8")) if PROGRESS.is_file() else {}
     for number, lab in lab_dirs().items():
         mark = {True: "✔ passed", False: "✘ not yet"}.get(progress.get(number), "· not started")
         print(f"{number}  {lab.name[3:]:28} {mark}")

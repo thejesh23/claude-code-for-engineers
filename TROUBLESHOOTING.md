@@ -32,12 +32,12 @@ session, and `claude --version` tells you what you are running.
 
 1. Settings load when a session starts. Restart it.
 2. `/hooks`: is it listed? If not, the JSON is probably invalid:
-   `python3 -m json.tool .claude/settings.json`.
+   `uv run python -m json.tool .claude/settings.json`.
 3. The matcher uses tool names: `Edit|Write`, not "edit files".
 4. Run the hook by hand with the input it would get (Lesson 07's exercise
    has the command) and look at the exit code. Only **2** blocks.
 5. A hook script has to be executable, or be run through an interpreter
-   (`python3 path/to/hook.py`).
+   (`uv run python path/to/hook.py`).
 6. A new project's hooks wait until you trust the folder.
 
 ## "It was refused and I don't know by what"

@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from helpers import Check, copy_of
+from helpers import TEXT, Check, copy_of, find_bash
 
 FAILING_TEST = "def test_planted_by_the_lab_check():\n    assert False, 'the Stop hook should block on this'\n"
 
@@ -16,13 +16,13 @@ def run_hook(command, work, payload, env=None, timeout=30):
     full = {**os.environ, "CLAUDE_PROJECT_DIR": str(work), **(env or {})}
     try:
         return subprocess.run(
-            ["bash", "-c", command],
+            [find_bash(), "-c", command],
             input=json.dumps(payload),
             cwd=work,
             env=full,
             capture_output=True,
-            text=True,
             timeout=timeout,
+            **TEXT,
         )
     except (OSError, subprocess.TimeoutExpired):
         return None
@@ -64,13 +64,15 @@ def commands(settings, event, tool=None):
 
 def shims(folder: Path) -> str:
     """`uv run pytest` and `pytest` that work in a throwaway copy, wherever the check runs."""
-    uv = folder / "uv"
-    uv.write_text(
-        f'#!/bin/sh\n[ "$1" = run ] && shift\n[ "$1" = pytest ] && shift && exec "{sys.executable}" -m pytest "$@"\nexec "$@"\n'
-    )
-    pytest = folder / "pytest"
-    pytest.write_text(f'#!/bin/sh\nexec "{sys.executable}" -m pytest "$@"\n')
-    for path in (uv, pytest):
+    python = Path(sys.executable).as_posix()
+    scripts = {
+        "uv": f'#!/bin/sh\n[ "$1" = run ] && shift\n[ "$1" = pytest ] && shift && exec "{python}" -m pytest "$@"\n'
+        f'[ "$1" = python ] && shift && exec "{python}" "$@"\nexec "$@"\n',
+        "pytest": f'#!/bin/sh\nexec "{python}" -m pytest "$@"\n',
+    }
+    for name, text in scripts.items():
+        path = folder / name
+        path.write_text(text, encoding="utf-8", newline="\n")
         path.chmod(path.stat().st_mode | stat.S_IEXEC)
     return f"{folder}{os.pathsep}{os.environ.get('PATH', '')}"
 
@@ -81,7 +83,7 @@ def stop_blocks(command, work, failing: bool) -> bool | None:
         copy = Path(tmp) / "work"
         if failing:
             (copy / "tests" / "test_zz_lab_check.py").write_text(FAILING_TEST, encoding="utf-8")
-        env = {"PATH": shims(Path(bin_dir)), "PYTHONPATH": str(copy), "PYTHONDONTWRITEBYTECODE": "1"}
+        env = {"PATH": shims(Path(bin_dir)), "PYTHONPATH": str(copy), "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1"}
         payload = {"session_id": "lab", "cwd": str(copy), "hook_event_name": "Stop", "stop_hook_active": False}
         done = run_hook(command, copy, payload, env, timeout=180)
     if done is None:

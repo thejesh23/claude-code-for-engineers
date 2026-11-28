@@ -22,7 +22,7 @@ under `migrations/`; no turn ends while the tests fail.
 
    ```bash
    echo '{"tool_name":"Edit","tool_input":{"file_path":"migrations/001_init.sql"}}' \
-     | python3 .claude/hooks/protect_migrations.py; echo "exit $?"
+     | uv run python .claude/hooks/protect_migrations.py; echo "exit $?"
    ```
 
 ```bash

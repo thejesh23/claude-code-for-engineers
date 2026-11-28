@@ -13,7 +13,7 @@ tiny MCP server that stands in for it, with one tool: `exchange_rate`.
 2. Connect it for this project:
 
    ```bash
-   claude mcp add --scope project treasury -- python3 servers/treasury_server.py
+   claude mcp add --scope project treasury -- uv run python servers/treasury_server.py
    ```
 
    That writes `.mcp.json`, a file you commit so the team gets the same tool.
