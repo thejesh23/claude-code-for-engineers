@@ -82,7 +82,9 @@ def start(number: str, here: bool, work: Path = WORK) -> int:
     branch = f"lab-{lab.name[:2]}"
     if not here and git("rev-parse", "--is-inside-work-tree").returncode == 0:
         if git("status", "--porcelain").stdout.strip():
-            print("You have uncommitted changes. Commit them first, or pass --here to stay on this branch.")
+            print("You have uncommitted changes, probably from the last lab. Keep them on that lab's branch:")
+            print('  git add -A && git commit -m "Lab work"')
+            print("then run this again. Or pass --here to start the lab on the branch you are on.")
             return 1
         if git("switch", "-c", branch).returncode != 0 and git("switch", branch).returncode != 0:
             print(f"Could not switch to branch {branch}.")
