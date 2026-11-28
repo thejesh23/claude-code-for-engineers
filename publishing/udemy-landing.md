@@ -8,6 +8,8 @@ everything into `dist/udemy/UPLOAD.md`.
 Rules learned the hard way (see UPDATE-PLAYBOOK.md): the first line of the
 description is Udemy's AI disclosure sentence, word for word; no links
 anywhere on the landing page; time claims match the real video length.
+Udemy's link filter also rejects file names that look like domains, so
+nothing here may say `CLAUDE.md` (it reads `.md` as a web address).
 
 ## Title
 
@@ -45,7 +47,7 @@ How this course is made: the lessons and video scripts were drafted with Claude 
 
 - Follow Claude Code's loop and tell what the model decided from what the harness enforced
 - Ask questions about unfamiliar code so the answers can be checked in seconds
-- Give Claude what it can't see, and write a short CLAUDE.md that earns every line
+- Give Claude what it can't see, and keep a short project instructions file that earns every line
 - Turn "fix this" into a failing test, a fix and evidence you can read
 - Spot the five ways an agent's change is wrong while its tests pass
 - Enforce rules with deny rules and hooks, and know where their edges are
