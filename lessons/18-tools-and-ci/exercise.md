@@ -11,7 +11,7 @@ cd practice/ledgerly
 2. Connect it, then look at what was written:
 
    ```bash
-   claude mcp add --scope project treasury -- python3 servers/treasury_server.py
+   claude mcp add --scope project treasury -- uv run python servers/treasury_server.py
    cat .mcp.json
    claude mcp list
    ```

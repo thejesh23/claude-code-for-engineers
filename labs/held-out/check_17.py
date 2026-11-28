@@ -6,7 +6,7 @@ BRANCHES = ("accounting-negatives", "space-separator")
 
 
 def git(repo, *args):
-    return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True)
+    return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
 def check(work):

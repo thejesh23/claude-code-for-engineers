@@ -4,7 +4,7 @@ It speaks the Model Context Protocol over stdin and stdout, one JSON message
 per line, with nothing but the standard library. Real servers use an SDK;
 this one is short enough to read in a minute.
 
-    claude mcp add --scope project treasury -- python3 servers/treasury_server.py
+    claude mcp add --scope project treasury -- uv run python servers/treasury_server.py
 """
 
 from __future__ import annotations

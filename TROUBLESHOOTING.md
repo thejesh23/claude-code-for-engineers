@@ -32,12 +32,12 @@ session, and `claude --version` tells you what you are running.
 
 1. Settings load when a session starts. Restart it.
 2. `/hooks`: is it listed? If not, the JSON is probably invalid:
-   `python3 -m json.tool .claude/settings.json`.
+   `uv run python -m json.tool .claude/settings.json`.
 3. The matcher uses tool names: `Edit|Write`, not "edit files".
 4. Run the hook by hand with the input it would get (Lesson 07's exercise
    has the command) and look at the exit code. Only **2** blocks.
 5. A hook script has to be executable, or be run through an interpreter
-   (`python3 path/to/hook.py`).
+   (`uv run python path/to/hook.py`).
 6. A new project's hooks wait until you trust the folder.
 
 ## "It was refused and I don't know by what"
@@ -64,6 +64,18 @@ course (Lesson 12).
 A server from `.mcp.json` needs your approval the first time. Start `claude`
 in that directory and approve it. `claude mcp reset-project-choices` clears
 earlier answers. `claude mcp list` shows the state of each server.
+
+## Windows
+
+| Problem | Fix |
+|---|---|
+| `cat`, `patch` or `echo … \|` isn't recognised | You are in PowerShell or CMD. Use Git Bash, which comes with Git for Windows |
+| `python3` isn't found, or opens the Microsoft Store | Use `uv run python`, as the lessons do |
+| A hook does nothing | Hooks here are shell commands run with Git Bash. Install Git for Windows, then restart Claude Code |
+| A lab check prints `bash` or WSL errors | The check looks for Git Bash. Install Git for Windows; WSL's `bash` is not the same thing |
+| The `/sandbox` step fails | The sandbox needs macOS, Linux or WSL2. Skip that step on native Windows |
+| Odd characters in output (`âœ"`) | Run the command with `uv run`, which the course's tools expect, and use Windows Terminal or Git Bash |
+| A file looks changed right after cloning | Line endings. The repository asks git for LF; run `git status` and, if needed, `git checkout -- .` |
 
 ## Labs
 

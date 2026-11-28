@@ -67,11 +67,11 @@ def test_practice_project_is_clean_on_main():
 
 def test_starting_a_lab_twice_keeps_the_learners_work(tmp_path):
     work = started(tmp_path, "16")
-    (work / "lab-16-evidence.txt").write_text("mine\n")
-    (work / "ledgerly" / "summary.py").write_text("# my fix\n")
+    (work / "lab-16-evidence.txt").write_text("mine\n", encoding="utf-8")
+    (work / "ledgerly" / "summary.py").write_text("# my fix\n", encoding="utf-8")
     assert lab.start("16", here=True, work=work) == 0
-    assert (work / "lab-16-evidence.txt").read_text() == "mine\n"
-    assert (work / "ledgerly" / "summary.py").read_text() == "# my fix\n"
+    assert (work / "lab-16-evidence.txt").read_text(encoding="utf-8") == "mine\n"
+    assert (work / "ledgerly" / "summary.py").read_text(encoding="utf-8") == "# my fix\n"
 
 
 def test_files_only_adds_no_brief(tmp_path):
@@ -83,7 +83,7 @@ def test_files_only_adds_no_brief(tmp_path):
 
 def test_a_broken_answer_file_is_a_message_not_a_traceback(tmp_path, capsys, monkeypatch):
     work = started(tmp_path, "06")
-    (work / "lab-06-verdicts.toml").write_text('A = "reject"\n')
+    (work / "lab-06-verdicts.toml").write_text('A = "reject"\n', encoding="utf-8")
     monkeypatch.setattr(lab, "PROGRESS", tmp_path / "progress.json")
     assert lab.check("06", work) == 1
     assert "Traceback" not in capsys.readouterr().out
@@ -91,15 +91,14 @@ def test_a_broken_answer_file_is_a_message_not_a_traceback(tmp_path, capsys, mon
 
 def test_held_out_originals_match_the_practice_project():
     """The checks compare against these copies; they must not drift from practice/ledgerly on main."""
-    import hashlib
     import json
 
+    sys.path.insert(0, str(lab.HELD_OUT))
+    from helpers import file_hash
+
     originals = lab.HELD_OUT / "originals"
-    manifest = json.loads((originals / "manifest.json").read_text())
-    now = {
-        str(p.relative_to(lab.WORK)): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in lab.WORK.glob("ledgerly/**/*.py")
-    }
+    manifest = json.loads((originals / "manifest.json").read_text(encoding="utf-8"))
+    now = {p.relative_to(lab.WORK).as_posix(): file_hash(p) for p in lab.WORK.glob("ledgerly/**/*.py")}
     assert manifest == now, "run the manifest step again (labs/held-out/originals/manifest.json)"
     for name in ("money.py", "settle.py", "report.py"):
-        assert (originals / name).read_text() == (lab.WORK / "ledgerly" / name).read_text(), name
+        assert file_hash(originals / name) == file_hash(lab.WORK / "ledgerly" / name), name

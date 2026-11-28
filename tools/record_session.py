@@ -57,7 +57,7 @@ def scrub(text: str, cwd: Path) -> str:
     text = text.replace(str(Path.home()), "~")
     text = re.sub(r"/(?:private/)?tmp/claude-[^\s;\"')]+", "<tmp>", text)
     text = re.sub(rf"\b{re.escape(Path.home().name)}\b", "you", text)
-    return re.sub(r"^warning: `VIRTUAL_ENV=.*\n", "", text, flags=re.M)
+    return re.sub(r"warning: `VIRTUAL_ENV=[^\n]*\n?", "", text)  # uv noise about the recording machine
 
 
 def result_text(content) -> str:

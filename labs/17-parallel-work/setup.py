@@ -57,8 +57,19 @@ def test_separator():
 
 
 def git(repo: Path, *args: str) -> str:
-    identity = ["-c", "user.name=Course Lab", "-c", "user.email=lab@example.invalid", "-c", "commit.gpgsign=false"]
-    done = subprocess.run(["git", *identity, *args], cwd=repo, capture_output=True, text=True)
+    identity = [
+        "-c",
+        "user.name=Course Lab",
+        "-c",
+        "user.email=lab@example.invalid",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "core.autocrlf=false",
+    ]
+    done = subprocess.run(
+        ["git", *identity, *args], cwd=repo, capture_output=True, text=True, encoding="utf-8", errors="replace"
+    )
     if done.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)}: {done.stderr.strip()}")
     return done.stdout
@@ -69,8 +80,8 @@ def branch(repo: Path, name: str, change: tuple[str, str, str], test_file: str, 
     money = repo / "ledgerly" / "money.py"
     text = money.read_text(encoding="utf-8")
     assert SIGNATURE in text and BODY in text, "format_money changed; update labs/17-parallel-work/setup.py"
-    money.write_text(text.replace(SIGNATURE, change[0]).replace(BODY, change[1]), encoding="utf-8")
-    (repo / "tests" / test_file).write_text(change[2], encoding="utf-8")
+    money.write_text(text.replace(SIGNATURE, change[0]).replace(BODY, change[1]), encoding="utf-8", newline="\n")
+    (repo / "tests" / test_file).write_text(change[2], encoding="utf-8", newline="\n")
     git(repo, "add", "-A")
     git(repo, "commit", "-q", "-m", message)
 
@@ -84,9 +95,11 @@ def setup(work: Path) -> None:
     shutil.copytree(work / "ledgerly", repo / "ledgerly", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(work / "tests", repo / "tests", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(work / "data", repo / "data")
-    (repo / ".gitignore").write_text("__pycache__/\n.pytest_cache/\n", encoding="utf-8")
+    (repo / ".gitignore").write_text("__pycache__/\n.pytest_cache/\n", encoding="utf-8", newline="\n")
     # Its own pytest settings, so `uv run pytest` here tests this copy and not practice/ledgerly.
-    (repo / "pytest.ini").write_text("[pytest]\npythonpath = .\naddopts = --import-mode=importlib\n", encoding="utf-8")
+    (repo / "pytest.ini").write_text(
+        "[pytest]\npythonpath = .\naddopts = --import-mode=importlib\n", encoding="utf-8", newline="\n"
+    )
     git(repo, "init", "-q", "-b", "main")
     git(repo, "add", "-A")
     git(repo, "commit", "-q", "-m", "Ledgerly as of today")

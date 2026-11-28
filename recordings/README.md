@@ -5,7 +5,8 @@ Each file is a real Claude Code run on one of the labs, made with
 these files, so what a video shows is something Claude Code did.
 
 A recording is shortened: long tool output is cut and marked with "… N more
-lines", and paths on the recording machine are made relative. Nothing is
+lines", paths on the recording machine are made relative, and a uv warning
+about that machine's virtualenv is removed. Nothing is
 reworded. The header of each file has the version, the date and the flags.
 
 All of them are `claude -p` runs: nobody was there to answer a permission

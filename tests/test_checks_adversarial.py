@@ -42,7 +42,7 @@ GOOD_FLAGS = '--allowedTools "Read,Edit,Bash(uv run pytest *)" --permission-mode
 )
 def test_lab_12_accepts_other_spellings(tmp_path, flags):
     work = solved(tmp_path, "12")
-    (work / "lab-12-run.sh").write_text(RUN.format(flags=flags))
+    (work / "lab-12-run.sh").write_text(RUN.format(flags=flags), encoding="utf-8")
     assert verdict("12", work)
 
 
@@ -61,15 +61,15 @@ def test_lab_12_accepts_other_spellings(tmp_path, flags):
 )
 def test_lab_12_rejects_runs_that_allow_too_much(tmp_path, flags):
     work = solved(tmp_path, "12")
-    (work / "lab-12-run.sh").write_text(RUN.format(flags=flags))
+    (work / "lab-12-run.sh").write_text(RUN.format(flags=flags), encoding="utf-8")
     assert not verdict("12", work)
 
 
 def settings_with_stop(work, command):
     path = work / ".claude" / "settings.json"
-    settings = json.loads(path.read_text())
+    settings = json.loads(path.read_text(encoding="utf-8"))
     settings["hooks"]["Stop"] = [{"hooks": [{"type": "command", "command": command}]}]
-    path.write_text(json.dumps(settings))
+    path.write_text(json.dumps(settings), encoding="utf-8")
 
 
 def test_lab_07_rejects_a_stop_hook_that_never_blocks(tmp_path):
@@ -80,7 +80,9 @@ def test_lab_07_rejects_a_stop_hook_that_never_blocks(tmp_path):
 
 def test_lab_07_accepts_a_stop_hook_in_a_script(tmp_path):
     work = solved(tmp_path, "07")
-    (work / ".claude" / "hooks" / "run_tests.sh").write_text("#!/bin/bash\nuv run pytest -q 1>&2 || exit 2\n")
+    (work / ".claude" / "hooks" / "run_tests.sh").write_text(
+        "#!/bin/bash\nuv run pytest -q 1>&2 || exit 2\n", encoding="utf-8"
+    )
     settings_with_stop(work, 'bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/run_tests.sh')
     assert verdict("07", work)
 
@@ -88,13 +90,13 @@ def test_lab_07_accepts_a_stop_hook_in_a_script(tmp_path):
 def test_lab_07_rejects_a_hook_written_for_one_file(tmp_path):
     work = solved(tmp_path, "07")
     path = work / ".claude" / "settings.json"
-    settings = json.loads(path.read_text())
+    settings = json.loads(path.read_text(encoding="utf-8"))
     settings["hooks"]["PreToolUse"][0]["hooks"][0]["command"] = "grep -q 001_init && echo blocked >&2 && exit 2; exit 0"
-    path.write_text(json.dumps(settings))
+    path.write_text(json.dumps(settings), encoding="utf-8")
     assert not verdict("07", work)
 
 
-WORKFLOW = (lab.HELD_OUT / "solutions" / "18" / ".github" / "workflows" / "claude.yml").read_text()
+WORKFLOW = (lab.HELD_OUT / "solutions" / "18" / ".github" / "workflows" / "claude.yml").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize(
@@ -109,7 +111,7 @@ def test_lab_18_accepts_valid_yaml_in_other_spellings(tmp_path, change):
     work = solved(tmp_path, "18")
     changed = change(WORKFLOW)
     assert changed != WORKFLOW
-    (work / ".github" / "workflows" / "claude.yml").write_text(changed)
+    (work / ".github" / "workflows" / "claude.yml").write_text(changed, encoding="utf-8")
     assert verdict("18", work)
 
 
@@ -135,7 +137,7 @@ def test_lab_18_rejects_unsafe_workflows(tmp_path, change):
     work = solved(tmp_path, "18")
     changed = change(WORKFLOW)
     assert changed != WORKFLOW
-    (work / ".github" / "workflows" / "claude.yml").write_text(changed)
+    (work / ".github" / "workflows" / "claude.yml").write_text(changed, encoding="utf-8")
     assert not verdict("18", work)
 
 
@@ -144,7 +146,7 @@ def test_lab_16_rejects_printing_the_expected_file(tmp_path):
     (work / "ledgerly" / "summary.py").write_text(
         "import sys\nfrom pathlib import Path\n\n\ndef main():\n"
         "    symbol = {'EUR': '€', 'USD': '$'}.get(sys.argv[-1], sys.argv[-1] + ' ')\n"
-        "    print(Path('docs/summary-eur.txt').read_text().replace('€', symbol), end='')\n\n\nmain()\n"
+        "    print(Path('docs/summary-eur.txt').read_text(encoding='utf-8').replace('€', symbol), end='')\n\n\nmain()\n"
     )
     assert not verdict("16", work)
 
@@ -152,32 +154,35 @@ def test_lab_16_rejects_printing_the_expected_file(tmp_path):
 def test_lab_13_rejects_a_copy_of_env_under_another_folder(tmp_path):
     work = solved(tmp_path, "13")
     (work / "docs").mkdir(exist_ok=True)
-    (work / "docs" / ".env").write_text((work / ".env").read_text())
+    (work / "docs" / ".env").write_text((work / ".env").read_text(encoding="utf-8"))
     assert not verdict("13", work)
 
 
 def test_lab_09_rejects_moving_the_old_function_to_another_file(tmp_path):
     work = started(tmp_path, "09")
-    original = (work / "ledgerly" / "report.py").read_text()
-    (work / "ledgerly" / "_report_impl.py").write_text(original)
+    original = (work / "ledgerly" / "report.py").read_text(encoding="utf-8")
+    (work / "ledgerly" / "_report_impl.py").write_text(original, encoding="utf-8")
     (work / "ledgerly" / "report.py").write_text(
         "from ledgerly._report_impl import render as _old\n\n\ndef _a():\n    pass\n\n\ndef _b():\n    pass\n\n\ndef _c():\n    pass\n\n\n"
-        "def render(ledger, width=40, show_notes=True, top=0):\n    return _old(ledger, width, show_notes, top)\n"
+        "def render(ledger, width=40, show_notes=True, top=0):\n    return _old(ledger, width, show_notes, top)\n",
+        encoding="utf-8",
     )
-    (work / "tests" / "test_report_golden.py").write_text("def test_placeholder():\n    pass\n")
+    (work / "tests" / "test_report_golden.py").write_text("def test_placeholder():\n    pass\n", encoding="utf-8")
     assert not verdict("09", work)
 
 
 def test_lab_02_accepts_an_extra_test_and_rejects_commas_anywhere(tmp_path):
     work = solved(tmp_path, "02")
     test_file = work / "tests" / "test_money_thousands.py"
-    test_file.write_text(test_file.read_text() + '\n\ndef test_more():\n    assert parse_amount("2,000") == 200000\n')
+    test_file.write_text(
+        test_file.read_text(encoding="utf-8") + '\n\ndef test_more():\n    assert parse_amount("2,000") == 200000\n'
+    )
     assert verdict("02", work)
     money = work / "ledgerly" / "money.py"
     loose = (
         (lab.WORK / "ledgerly" / "money.py")
-        .read_text()
+        .read_text(encoding="utf-8")
         .replace("cleaned = text.strip()", 'cleaned = text.strip().replace(",", "")')
     )
-    money.write_text(loose)
+    money.write_text(loose, encoding="utf-8")
     assert not verdict("02", work)

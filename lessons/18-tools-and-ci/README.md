@@ -15,7 +15,7 @@ other system has a good command-line tool, use that (Lesson 11). MCP is for
 the ones that don't.
 
 ```bash
-claude mcp add --scope project treasury -- python3 servers/treasury_server.py
+claude mcp add --scope project treasury -- uv run python servers/treasury_server.py
 ```
 
 | Scope | Stored in | Who gets it |
@@ -29,7 +29,7 @@ A project server is written to `.mcp.json`:
 ```json
 {
   "mcpServers": {
-    "treasury": { "type": "stdio", "command": "python3", "args": ["servers/treasury_server.py"] }
+    "treasury": { "type": "stdio", "command": "uv", "args": ["run", "python", "servers/treasury_server.py"] }
   }
 }
 ```

@@ -1,6 +1,7 @@
 # Exercise 01: Set up
 
-1. Clone the repository and run the five commands in the lesson.
+1. Clone the repository and run the five commands in the lesson. On Windows,
+   do this in Git Bash (it comes with Git for Windows).
 2. Read `practice/ledgerly/README.md`. It is short.
 3. Run the practice project once, so you know what it does:
 

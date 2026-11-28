@@ -92,7 +92,7 @@ def check(work):
     runs = " ".join([str(treasury.get("command", "")), *map(str, args)])
     out.append(Check(
         ".mcp.json defines the treasury server", "treasury_server.py" in runs,
-        "Run: claude mcp add --scope project treasury -- python3 servers/treasury_server.py",
+        "Run: claude mcp add --scope project treasury -- uv run python servers/treasury_server.py",
     ))  # fmt: skip
     answers, loaded = load_answers(work, "lab-18-answers.toml")
     if answers is None:
