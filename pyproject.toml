@@ -1,0 +1,31 @@
+[project]
+name = "claude-code-for-engineers"
+version = "0.1.0"
+description = "Lessons, graded labs and tooling for the Claude Code for Engineers course"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ledgerly"]
+
+[tool.ruff.lint.per-file-ignores]
+# Lab 09 asks learners to refactor this file; it stays ugly on main.
+"practice/ledgerly/ledgerly/report.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "practice/ledgerly/tests"]
+pythonpath = ["practice/ledgerly", "tools"]
+addopts = ["--import-mode=importlib"]
