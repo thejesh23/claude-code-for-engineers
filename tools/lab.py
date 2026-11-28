@@ -42,15 +42,25 @@ def find(number: str) -> Path:
     return labs[key]
 
 
-def overlay(source: Path, target: Path) -> list[str]:
-    """Copy every file under ``source`` to the same place under ``target``."""
+def overlay(source: Path, target: Path, keep_answers: bool = False) -> list[str]:
+    """Copy every file under ``source`` to the same place under ``target``.
+
+    With ``keep_answers``, a ``lab-*`` answer file that already exists is left alone,
+    so starting a lab twice doesn't wipe what the learner wrote.
+    """
     copied = []
     for path in sorted(p for p in source.rglob("*") if p.is_file()):
         relative = path.relative_to(source)
+        if keep_answers and path.name.startswith("lab-") and (target / relative).exists():
+            continue
         (target / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target / relative)
         copied.append(str(relative))
     return copied
+
+
+def shown(path: Path) -> str:
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
 
 
 def git(*args: str) -> subprocess.CompletedProcess[str]:
@@ -68,11 +78,11 @@ def start(number: str, here: bool, work: Path = WORK) -> int:
             print(f"Could not switch to branch {branch}.")
             return 1
         print(f"On branch {branch}.")
-    copied = overlay(lab / "start", work) if (lab / "start").is_dir() else []
+    copied = overlay(lab / "start", work, keep_answers=True) if (lab / "start").is_dir() else []
     shutil.copyfile(lab / "LAB.md", work / "LAB.md")
     for name in copied:
-        print(f"  added {work.relative_to(ROOT)}/{name}")
-    print(f"\nThe brief is {work.relative_to(ROOT)}/LAB.md. Work in {work.relative_to(ROOT)}/, then run:")
+        print(f"  added {shown(work)}/{name}")
+    print(f"\nThe brief is {shown(work)}/LAB.md. Work in {shown(work)}/, then run:")
     print(f"  uv run tools/lab.py check {lab.name[:2]}")
     return 0
 

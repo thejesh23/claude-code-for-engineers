@@ -49,3 +49,10 @@ def test_practice_project_is_clean_on_main():
     """Lab files are added by `lab.py start`, never committed into the practice project."""
     assert not (lab.WORK / "LAB.md").exists()
     assert not list(lab.WORK.glob("lab-*"))
+
+
+def test_starting_a_lab_twice_keeps_answers(tmp_path, monkeypatch):
+    work = started(tmp_path, "08")
+    (work / "lab-08-choices.toml").write_text('quick_rename = "low"\n')
+    assert lab.start("08", here=True, work=work) == 0
+    assert (work / "lab-08-choices.toml").read_text() == 'quick_rename = "low"\n'
