@@ -1,0 +1,192 @@
+# Every claim in the course that a Claude Code release could make false.
+#
+# tools/freshness.py fetches each page and checks that the `expect` text is
+# still there. When it is gone, the fact has probably changed: read the page,
+# fix the lessons listed, re-render them, and update `expect`.
+#
+# Pages are https://code.claude.com/docs/en/<page>.md
+
+checked_version = "2.1.332"
+checked_on = "2026-11-27"
+
+[[fact]]
+id = "auto-mode-is-the-default"
+claim = "Interactive terminal and VS Code sessions start in auto mode."
+page = "permission-modes"
+expect = "auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions"
+lessons = ["02", "08"]
+
+[[fact]]
+id = "permission-modes"
+claim = "The modes are manual (default), acceptEdits, plan, auto, dontAsk and bypassPermissions."
+page = "permission-modes"
+expect = "| `default` |"
+lessons = ["08", "12"]
+
+[[fact]]
+id = "print-mode-starts-manual"
+claim = "claude -p with no permission mode set starts in Manual mode and denies calls that need approval."
+page = "permission-modes"
+expect = "start in Manual mode"
+lessons = ["12"]
+
+[[fact]]
+id = "classifier-blocks"
+claim = "Auto mode's classifier blocks curl | bash, production deploys, force pushes over others' work, and data sent out."
+page = "best-practices"
+expect = "`curl | bash`"
+lessons = ["08", "13"]
+
+[[fact]]
+id = "default-model-and-effort"
+claim = "A new session runs Claude Opus 5.5 at medium effort on most plans."
+page = "best-practices"
+expect = "Claude Opus 5.5 at medium effort"
+lessons = ["08"]
+
+[[fact]]
+id = "ultrathink"
+claim = "ultrathink asks for deeper reasoning on one turn; think hard and be thorough are ordinary text."
+page = "best-practices"
+expect = "`ultrathink` still works"
+lessons = ["08"]
+
+[[fact]]
+id = "context-window"
+claim = "Most current models have a 1M-token window and compaction is automatic."
+page = "best-practices"
+expect = "1M-token window"
+lessons = ["08"]
+
+[[fact]]
+id = "prompt-cache"
+claim = "The prompt cache lasts about an hour on a subscription and five minutes on an API key."
+page = "best-practices"
+expect = "lasts about an hour on a subscription and five minutes"
+lessons = ["08"]
+
+[[fact]]
+id = "stop-doing"
+claim = "The best-practices page lists old advice that is no longer needed."
+page = "best-practices"
+expect = "## What you can stop doing"
+lessons = ["01", "04"]
+
+[[fact]]
+id = "claude-md-length"
+claim = "Keep CLAUDE.md short; the memory guide recommends staying under 200 lines."
+page = "best-practices"
+expect = "recommends staying under 200"
+lessons = ["04"]
+
+[[fact]]
+id = "path-rules"
+claim = "Rules in .claude/rules/ with a paths: filter load only for matching files."
+page = "best-practices"
+expect = ".claude/rules/"
+lessons = ["04"]
+
+[[fact]]
+id = "goal"
+claim = "/goal sets a condition that a separate model checks after every turn."
+page = "best-practices"
+expect = "sets a condition that a separate model checks"
+lessons = ["05"]
+
+[[fact]]
+id = "code-review-fresh"
+claim = "/code-review reviews the diff in a fresh subagent that never saw the conversation."
+page = "best-practices"
+expect = "reviews the diff in a fresh subagent"
+lessons = ["06"]
+
+[[fact]]
+id = "deny-rules-hold"
+claim = "Deny rules hold in every permission mode, including auto and bypassPermissions."
+page = "best-practices"
+expect = "`deny` rules hold in every permission mode"
+lessons = ["07"]
+
+[[fact]]
+id = "hook-exit-2"
+claim = "A hook that exits with code 2 blocks the action; stderr goes back to Claude."
+page = "hooks-guide"
+expect = "exit 2 = block the action"
+lessons = ["07"]
+
+[[fact]]
+id = "hook-input"
+claim = "A PreToolUse hook reads JSON on stdin with tool_name and tool_input."
+page = "hooks-guide"
+expect = ".tool_input.file_path"
+lessons = ["07"]
+
+[[fact]]
+id = "stop-hook-cap"
+claim = "After eight blocked stops in a row with no tool call, Claude Code ends the turn anyway."
+page = "best-practices"
+expect = "eight stops in a row"
+lessons = ["07"]
+
+[[fact]]
+id = "rewind"
+claim = "/rewind, or Esc twice on an empty prompt, rolls back code, conversation or both."
+page = "best-practices"
+expect = "`/rewind`, or `Esc` twice on an empty prompt"
+lessons = ["09"]
+
+[[fact]]
+id = "checkpoints-skip-bash"
+claim = "Checkpoints do not restore files changed only by a Bash command."
+page = "best-practices"
+expect = "isn't restored"
+lessons = ["09"]
+
+[[fact]]
+id = "two-corrections"
+claim = "After two failed corrections, /clear and write a better prompt."
+page = "best-practices"
+expect = "after two failed corrections run `/clear`"
+lessons = ["09"]
+
+[[fact]]
+id = "skill-invocation"
+claim = "disable-model-invocation: true means only a person can start the skill."
+page = "best-practices"
+expect = "disable-model-invocation: true"
+lessons = ["11"]
+
+[[fact]]
+id = "subagent-tools"
+claim = "A subagent with tools: Read, Grep, Glob cannot edit, and Claude Code enforces it."
+page = "best-practices"
+expect = "tools: Read, Grep, Glob"
+lessons = ["06", "11"]
+
+[[fact]]
+id = "features-table"
+claim = "The docs compare CLAUDE.md, skills, subagents, MCP, hooks and plugins in one table."
+page = "features-overview"
+expect = "| **Skill** |"
+lessons = ["11"]
+
+[[fact]]
+id = "headless-flags"
+claim = "Unattended runs use -p with --allowedTools, --permission-mode dontAsk and --max-turns or --max-budget-usd."
+page = "best-practices"
+expect = "--max-budget-usd"
+lessons = ["12"]
+
+[[fact]]
+id = "worktrees"
+claim = "claude -w NAME starts a session in a new git worktree."
+page = "best-practices"
+expect = "`claude -w feature-auth`"
+lessons = ["12"]
+
+[[fact]]
+id = "loop-and-schedule"
+claim = "/loop repeats a prompt in a session; /schedule sets up a cloud scheduled task."
+page = "best-practices"
+expect = "cloud scheduled task"
+lessons = ["12"]

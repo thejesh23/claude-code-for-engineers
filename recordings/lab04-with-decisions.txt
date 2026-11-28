@@ -1,0 +1,112 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-27
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" --max-turns 40
+# Turns: 8   Seconds: 23
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Implement split_weighted as described in docs/specs/weighted-split.md and make the tests pass. Two decisions from our team meeting are not written down anywhere: every share rounds down and the payer takes the leftover units; and weights must be positive whole numbers, anything else is a ValueError. Then write CLAUDE.md as LAB.md asks.
+
+⏺ Bash(cat LAB.md docs/specs/weighted-split.md; git ls-files | head -50; grep -rn split_weighted . --include=*.py | head)
+  ⎿ # Lab 04: Tell Claude what it can't see
+    Some trips are not shared equally: one person takes the big room, and pays
+    two shares. Add weighted splits.
+    The specification is `docs/specs/weighted-split.md`. A first test is in
+    `tests/test_split_weighted.py`.
+    … 45 more lines
+
+⏺ Bash(cat ledgerly/split.py tests/test_split_weighted.py; cat README.md | head -30)
+  ⎿ """Divide one expense between the people who share it."""
+    from __future__ import annotations
+    def allocate(total: int, parts: int) -> list[int]:
+        """Split ``total`` minor units into ``parts`` shares that add up exactly.
+        The first shares get one extra unit each until the remainder is used up,
+    … 42 more lines
+
+⏺ Bash(cat >> ledgerly/split.py <<'EOF'
+
+
+def split_weighted(total: int, weights: dict[str, int], payer: str) -> dict[str, int]:
+    """Split ``total`` in proportion to ``weights``.
+
+    Every share is rounded down, and the payer takes the leftover units on top
+    of their own share. Weights must be positive whole numbers. The result is
+    in alphabetical order.
+    """
+    if not weights:
+        raise ValueError("an expense needs at least one member")
+    if payer not in weights:
+        raise ValueError("the payer must be one of the members")
+    for member, weight in weights.items():
+        if isinstance(weight, bool) or not isinstance(weight, int) or weight <= 0:
+            raise ValueError(f"weight for {member} must be a positive whole number")
+    weight_sum = sum(weights.values())
+    shares = {m: total * w // weight_sum for m, w in weights.items()}
+    shares[payer] += total - sum(shares.values())
+    return dict(sorted(shares.items()))
+EOF
+cat >> tests/test_split_weighted.py <<'EOF'
+
+
+import pytest
+
+
+def test_shares_round_down_and_payer_takes_leftover():
+    assert split_weighted(100, {"asha": 1, "ben": 1, "chen": 1}, payer="chen") == {
+        "asha": 33,
+        "ben": 33,
+        "chen": 34,
+    }
+
+
+@pytest.mark.parametrize("bad", [0, -1, 1.5, True, "2"])
+def test_weights_must_be_positive_whole_numbers(bad):
+    with pytest.raises(ValueError):
+        split_weighted(100, {"asha": bad, "ben": 1}, payer="ben")
+
+
+def test_empty_weights_and_unknown_payer():
+    with pytest.raises(ValueError):
+        split_weighted(100, {}, payer="ben")
+    with pytest.raises(ValueError):
+        split_weighted(100, {"asha": 1}, payer="ben")
+EOF
+cat > CLAUDE.md <<'EOF'
+# Ledgerly
+
+## Tests
+- Run all tests with `uv run pytest` (use `uv run`, not bare `pytest`).
+- Try the app with `uv run python -m ledgerly report data/trip.csv`.
+
+## Team decisions (not in the specs)
+- `split_weighted` (spec: `docs/specs/weighted-split.md`):
+  - Every share rounds down; the payer takes the leftover units on top of
+    their own share. This differs from `split_even`/`allocate`, which give
+    leftovers to the first members alphabetically.
+  - Weights must be positive whole numbers. Zero, negatives, floats, bools
+    and strings raise `ValueError`.
+- Money is always integer minor units; never use floats.
+EOF
+uv run pytest -q 2>&1 | tail -5)
+  ⎿ Contains brace with quote character (expansion obfuscation)
+
+⏺ Edit(ledgerly/split.py)
+  ⎿ The file ledgerly/split.py has been updated successfully.
+
+⏺ Write(CLAUDE.md)
+  ⎿ File created successfully at: CLAUDE.md (file state is current in your context — no need to Read it back)
+
+⏺ Edit(tests/test_split_weighted.py)
+  ⎿ The file tests/test_split_weighted.py has been updated successfully.
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -5)
+  ⎿ ..................................                                       [100%]
+    34 passed in 0.04s
+
+⏺ `split_weighted` is now in `ledgerly/split.py`, and `uv run pytest` passes (34 tests).
+  
+  - **Rounding:** every share rounds down, and the payer takes the leftover units on top of their own share. For example, 100 split three equal ways with `chen` paying gives 33, 33 and 34.
+  - **Weights:** each weight must be a positive whole number. Zero, negatives, floats, strings and `True`/`False` all raise `ValueError`. I rejected bools on purpose, since Python would otherwise treat `True` as 1.
+  - **Spec rules:** an empty `weights` or a payer who isn't a member raises `ValueError`. The result is in alphabetical order.
+  - **Tests:** I added tests to `tests/test_split_weighted.py` for the rounding and payer rule, the bad weights, and the empty-weights and unknown-payer errors.
+  - **`CLAUDE.md`:** it's 12 lines. It has the test command (`uv run pytest`), the command that runs the app, and the two team decisions. It also says that money is integer minor units, because that's how the code treats it.
+  
+  I didn't commit anything.

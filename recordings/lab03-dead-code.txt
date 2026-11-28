@@ -1,0 +1,42 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-27
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" --max-turns 40
+# Turns: 3   Seconds: 12
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Is ledgerly/legacy/export_v1.py dead code? Nothing has the line 'import export_v1'. Show me the evidence, with file and line.
+
+⏺ I'll search for every way the module could be referenced, not only `import export_v1`.
+
+⏺ Bash(ls legacy; echo ---; grep -rn "export_v1" . --exclude-dir=.git --exclude-dir=__pycache__; echo ---; grep -rnE "importlib|__import__|import_module|pkgutil|entry_points|console_scripts|getattr\(.*legacy" . --exclude-dir=.git --include="*.py" --include="*.toml" --include="*.cfg" --include="*.txt" --include="*.yml" --include="*.yaml" --include="*.json" --include="*.ini" --include="Makefile" | head -30; echo ---; grep -rn "legacy" . --exclude-dir=.git --exclude-dir=__pycache__ | head -30)
+  ⎿ ls: legacy: No such file or directory
+    ---
+    lab-03-answers.toml:12:# 3. Nothing in the project has the line "import export_v1".
+    lab-03-answers.toml:13:#    Is ledgerly/legacy/export_v1.py safe to delete? "yes" or "no".
+    lab-03-answers.toml:15:export_v1_safe_to_delete = ""
+    … 11 more lines
+
+⏺ Bash(ls ledgerly ledgerly/legacy 2>&1; sed -n 1,60p ledgerly/cli.py | cat -n; sed -n 8,25p tests/test_cli.py | cat -n)
+  ⎿ ledgerly:
+    __init__.py
+    __main__.py
+    cli.py
+    ledger.py
+    … 70 more lines
+
+⏺ **No, it isn't dead code. Don't delete it.** `ledgerly/cli.py` loads it by name at runtime, so a search for `import export_v1` can't find it.
+  
+  **Evidence**
+  
+  - `ledgerly/cli.py:15` registers the module as a string: `EXPORTERS = {"v1": "export_v1"}`.
+  - `ledgerly/cli.py:23` makes `v1` the default for `--format` (`default="v1"`, `choices=sorted(EXPORTERS)`).
+  - `ledgerly/cli.py:45` builds the module path and imports it: `importlib.import_module(f"ledgerly.legacy.{EXPORTERS[args.format]}")`. With the default format that resolves to `ledgerly.legacy.export_v1`.
+  - `ledgerly/cli.py:46` calls `exporter.export(totals)`. This runs whenever you use `python -m ledgerly export <csv>`.
+  - `tests/test_cli.py:13` (`test_export_v1`) runs `main(["export", TRIP])` and asserts on the output. If you deleted the file, that test would fail with `ModuleNotFoundError`. So would the `export` command.
+  
+  **Why the search missed it**
+  
+  The module name only ever appears as the string `"export_v1"`. The import also uses the full package path (`ledgerly.legacy.export_v1`), and it's assembled from an f-string at runtime, so no source line contains `import export_v1`.
+  
+  For next time, search for the bare name (`grep -rn export_v1`) and also for `importlib`, `import_module` and `__import__`.
+  
+  I didn't run the tests. The conclusion comes from reading the code. I also haven't filled in `lab-03-answers.toml`. For that file, the answers would be `export_v1_safe_to_delete = "no"` and `export_v1_loaded_by = "ledgerly/cli.py"`. Do you want me to write them in?

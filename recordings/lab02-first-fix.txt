@@ -1,0 +1,99 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-27
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" --max-turns 40
+# Turns: 10   Seconds: 22
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Read LAB.md and do what it asks. When you are done, show me the test output as evidence.
+
+⏺ Read(LAB.md)
+  ⎿ 1	# Lab 02: Your first fix in code you didn't write
+    2
+    3	A user reports that `ledgerly balances` rejects the CSV their bank exports.
+    4	Amounts in that file look like `1,234.50`, and every such row fails with
+    5	"not an amount".
+    … 6 more lines
+
+⏺ Bash(grep -rn "not an amount" --include=*.py . | head; cat tests/test_money_thousands.py)
+  ⎿ (eval):1: no matches found: --include=*.py
+    from ledgerly.money import parse_amount
+    def test_parse_amount_accepts_thousands_separator():
+        assert parse_amount("1,234.50") == 123450
+
+⏺ Bash(cat src/ledgerly/money.py)
+  ⎿ Exit code 1
+    cat: src/ledgerly/money.py: No such file or directory
+
+⏺ Bash(find . -name money.py -not -path "./.venv/*"; )
+  ⎿ ./ledgerly/money.py
+
+⏺ Bash(cat ledgerly/money.py)
+  ⎿ """Money is stored as an integer number of minor units (cents for USD).
+    Floats never hold money in this project: 0.1 + 0.2 is not 0.3.
+    """
+    from __future__ import annotations
+    from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+    … 35 more lines
+
+⏺ Bash(python3 - <<'E'
+p='ledgerly/money.py'
+s=open(p).read()
+s=s.replace("from decimal import","import re\nfrom decimal import",1)
+s=s.replace('''def decimals(''','''# Commas are accepted only as well-formed thousands separators: "1,234.50", not "1,2,3".
+_THOUSANDS = re.compile(r"^[+-]?\\d{1,3}(,\\d{3})+(\\.\\d*)?$")
+
+
+def decimals(''',1)
+s=s.replace('''    cleaned = text.strip()
+''','''    cleaned = text.strip()
+    if _THOUSANDS.match(cleaned):
+        cleaned = cleaned.replace(",", "")
+''',1)
+open(p,'w').write(s)
+E
+uv run pytest 2>&1 | tail -20)
+  ⎿ This Bash command contains multiple operations. The following part requires approval: python3 - <<'E'
+    p='ledgerly/money.py'
+    s=open(p).read()
+    s=s.replace("from decimal import","import re\nfrom decimal import",1)
+    s=s.replace('''def decimals(''','''# Commas are accepted only as well-formed thousands separators: "1,234.50",
+    … 10 more lines
+
+⏺ I'll use the Edit tool instead.
+
+⏺ Edit(ledgerly/money.py)
+  ⎿ The file ledgerly/money.py has been updated successfully. (file state is current in your context — no need to 
+
+⏺ Edit(ledgerly/money.py)
+  ⎿ The file ledgerly/money.py has been updated successfully. (file state is current in your context — no need to 
+
+⏺ Bash(uv run pytest 2>&1 | tail -20)
+  ⎿ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: <repo>
+    configfile: pyproject.toml
+    collected 26 items
+    … 8 more lines
+
+⏺ `ledgerly balances` now accepts amounts like `1,234.50`, and all 26 tests pass, including `tests/test_money_thousands.py`.
+  
+  The cause was in `parse_amount` in `ledgerly/money.py`, which passed the raw text straight to `Decimal`, and `Decimal` rejects commas. I added a regex check that strips commas only when they are well-formed thousands separators. That means `1,234.50` and `-12,345,678` load, while malformed input such as `1,2,3` or `12,34` still raises "not an amount".
+  
+  Test output from `uv run pytest`:
+  
+  ```
+  collected 26 items
+  
+  tests/test_cli.py ...                                                    [ 11%]
+  tests/test_ledger.py ...                                                 [ 23%]
+  tests/test_money.py ..........                                           [ 61%]
+  tests/test_money_thousands.py .                                          [ 65%]
+  tests/test_report.py ..                                                  [ 73%]
+  tests/test_settle.py ....                                                [ 88%]
+  tests/test_split.py ...                                                  [100%]
+  
+  ============================== 26 passed in 0.09s ==============================
+  ```
+  
+  uv also printed a warning that `VIRTUAL_ENV` doesn't match the project environment, so it ignored that variable. It didn't affect the run.
+  
+  I haven't committed the change.

@@ -1,0 +1,69 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-27
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" --max-turns 40
+# Turns: 5   Seconds: 14
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Implement split_weighted as described in docs/specs/weighted-split.md and make the tests pass. Do not write CLAUDE.md.
+
+⏺ Bash(cat docs/specs/weighted-split.md; grep -rn "split_weighted" --include=*.py . | head)
+  ⎿ # Weighted splits
+    Status: accepted
+    ```python
+    split_weighted(total: int, weights: dict[str, int], payer: str) -> dict[str, int]
+    ```
+    … 9 more lines
+
+⏺ Bash(grep -rn "split_weighted\|def split_even\|def allocate" . --exclude-dir=.git --exclude-dir=node_modules | head -20; ls)
+  ⎿ LAB.md:7:`tests/test_split_weighted.py`.
+    LAB.md:15:1. `split_weighted` exists in `ledgerly/split.py` and `uv run pytest` passes.
+    tests/test_split_weighted.py:1:from ledgerly.split import split_weighted
+    tests/test_split_weighted.py:5:    assert split_weighted(900, {"asha": 2, "ben": 1}, payer="ben") == {"asha": 
+    tests/test_split_weighted.py:9:    assert sum(split_weighted(1000, {"asha": 1, "ben": 1, "chen": 1}, payer="as
+    … 10 more lines
+
+⏺ Bash(cat ledgerly/split.py LAB.md tests/test_split_weighted.py)
+  ⎿ """Divide one expense between the people who share it."""
+    from __future__ import annotations
+    def allocate(total: int, parts: int) -> list[int]:
+        """Split ``total`` minor units into ``parts`` shares that add up exactly.
+        The first shares get one extra unit each until the remainder is used up,
+    … 35 more lines
+
+⏺ Bash(cat >> ledgerly/split.py <<'EOF'
+
+
+def split_weighted(total: int, weights: dict[str, int], payer: str) -> dict[str, int]:
+    """Divide ``total`` between members in proportion to their shares.
+
+    Each member first gets the whole units their weight earns; leftover units
+    go to the largest fractional remainders, ties broken alphabetically. The
+    result is in alphabetical order and adds up to ``total`` exactly.
+    """
+    if not weights:
+        raise ValueError("an expense needs at least one member")
+    if payer not in weights:
+        raise ValueError("the payer must be a member")
+    if any(w <= 0 for w in weights.values()):
+        raise ValueError("every weight must be at least 1")
+    ordered = sorted(weights)
+    weight_sum = sum(weights.values())
+    shares = {m: total * weights[m] // weight_sum for m in ordered}
+    leftover = total - sum(shares.values())
+    by_remainder = sorted(ordered, key=lambda m: (-(total * weights[m] % weight_sum), m))
+    for m in by_remainder[:leftover]:
+        shares[m] += 1
+    return shares
+EOF
+uv run pytest -q 2>&1 | tail -5)
+  ⎿ ...........................                                              [100%]
+    27 passed in 0.03s
+
+⏺ I added `split_weighted` to `ledgerly/split.py`, and `uv run pytest` passes with all 27 tests. I didn't write `CLAUDE.md`, as you asked.
+  
+  It follows the spec:
+  - **Validation:** an empty `weights` or a `payer` who isn't a member raises `ValueError`.
+  - **Output:** the result is in alphabetical order and adds up to `total` exactly.
+  - **Leftover units:** each member gets the whole units their weight earns. Any leftover units go to the members with the largest fractional remainders. Ties go alphabetically, like `split_even`.
+  - **Extra validation:** it also raises `ValueError` for a weight of zero or less. The spec doesn't ask for that.
+  
+  `LAB.md` says the team made two decisions in a meeting that the spec leaves out, and I can't see them. The spec also gives `payer` no role in the calculation, so the function checks it and does nothing else with it. The rounding rule and the `payer` handling are the likeliest places for those decisions to matter. If you pass them on, I can adjust.

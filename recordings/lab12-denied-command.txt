@@ -1,0 +1,65 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-27
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" --max-turns 40
+# Turns: 8   Seconds: 17
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Read ISSUE.md. First write a regression test in tests/test_settle_regression.py that fails because of this bug. Run it and show me the failure. Then fix the bug and run the whole suite. Show me the commands you ran and their output as evidence.
+
+⏺ Bash(cat ISSUE.md; ls; ls tests; git ls-files | head -50)
+  ⎿ # settle prints a payment of $0.00
+    **What I did**
+    Four of us split a weekend. The balances came out as:
+    | Member | Balance |
+    |---|---|
+    … 50 more lines
+
+⏺ Bash(cat ledgerly/settle.py; head -30 tests/test_settle.py)
+  ⎿ """Suggest the payments that bring every balance back to zero."""
+    from __future__ import annotations
+    from dataclasses import dataclass
+    @dataclass(frozen=True)
+    class Transfer:
+    … 43 more lines
+
+⏺ Bash(cat > tests/test_settle_regression.py <<'EOF'
+from ledgerly.settle import Transfer, suggest
+
+
+def test_exact_match_does_not_emit_zero_payment():
+    balances = {"asha": 500, "ben": -500, "chen": 300, "dev": -300}
+    assert suggest(balances) == [
+        Transfer("ben", "asha", 500),
+        Transfer("dev", "chen", 300),
+    ]
+
+
+def test_no_transfer_is_ever_zero():
+    balances = {"a": 500, "b": -500, "c": 300, "d": -300, "e": 100, "f": -100}
+    assert all(t.amount > 0 for t in suggest(balances))
+EOF
+python -m pytest tests/test_settle_regression.py 2>&1 | tail -40)
+  ⎿ Contains brace with quote character (expansion obfuscation)
+
+⏺ Write(tests/test_settle_regression.py)
+  ⎿ File created successfully at: tests/test_settle_regression.py (file state is current in your context — no need
+
+⏺ Bash(python -m pytest tests/test_settle_regression.py 2>&1 | tail -40)
+  ⎿ This Bash command contains multiple operations. The following part requires approval: python -m pytest tests/t
+
+⏺ Bash(python -m pytest tests/test_settle_regression.py)
+  ⎿ This command requires approval
+
+⏺ I wrote the regression test, but running pytest needs your approval, so I'm retrying the command.
+
+⏺ Bash(python3 -m pytest tests/test_settle_regression.py)
+  ⎿ This command requires approval
+
+⏺ I can't show you the failing run yet. Both `python -m pytest` and `python3 -m pytest` were blocked, because running them needs your approval and this session is non-interactive.
+  
+  So far I've done two things:
+  - **Read the issue.** In `ledgerly/settle.py`, `suggest()` has a bug. When a debtor's remaining debt and a creditor's remaining credit hit zero at the same step, the `if due == 0` branch advances only the creditor. The `elif owed == 0` branch never runs. The debtor stays on the list with 0 owed, so the next loop pairs them with the next creditor and emits `ben pays chen $0.00`.
+  - **Wrote the test.** `tests/test_settle_regression.py` has two tests. One uses the balances from the issue and expects `ben→asha 500` and `dev→chen 300`. The other checks that no transfer is ever zero. Both should fail on the current code.
+  
+  I haven't fixed the bug or run anything. My planned fix is to change `elif owed == 0` to `if owed == 0`, so both pointers can advance in the same step.
+  
+  Please allow `python3 -m pytest` (or run it yourself), and I'll continue with the failing run, the fix and the full suite.

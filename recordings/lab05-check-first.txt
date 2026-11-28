@@ -1,0 +1,93 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-27
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" --max-turns 40
+# Turns: 9   Seconds: 20
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Read ISSUE.md. First write a regression test in tests/test_settle_regression.py that fails because of this bug. Run it with 'uv run pytest' and show me the failure. Then fix the bug and run the whole suite. Show me the commands you ran and their output as evidence.
+
+⏺ Read(ISSUE.md)
+  ⎿ 1	# settle prints a payment of $0.00
+    2
+    3	**What I did**
+    4
+    5	Four of us split a weekend. The balances came out as:
+    … 26 more lines
+
+⏺ Bash(git ls-files | head -50)
+  ⎿ .gitignore
+    ISSUE.md
+    LAB.md
+    README.md
+    data/trip.csv
+    … 17 more lines
+
+⏺ Read(ledgerly/settle.py)
+  ⎿ 1	"""Suggest the payments that bring every balance back to zero."""
+    2
+    3	from __future__ import annotations
+    4
+    5	from dataclasses import dataclass
+    … 36 more lines
+
+⏺ Read(tests/test_settle.py)
+  ⎿ 1	import pytest
+    2
+    3	from ledgerly.settle import Transfer, suggest
+    4
+    5
+    … 20 more lines
+
+⏺ Write(tests/test_settle_regression.py)
+  ⎿ File created successfully at: tests/test_settle_regression.py (file state is current in your context — no need
+
+⏺ Bash(uv run pytest tests/test_settle_regression.py 2>&1)
+  ⎿ Exit code 1
+    ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: <repo>
+    configfile: pyproject.toml
+    … 17 more lines
+
+⏺ Edit(ledgerly/settle.py)
+  ⎿ The file ledgerly/settle.py has been updated successfully. (file state is current in your context — no need to
+
+⏺ Bash(uv run pytest 2>&1)
+  ⎿ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: <repo>
+    configfile: pyproject.toml
+    collected 26 items
+    … 8 more lines
+
+⏺ I wrote the regression test, watched it fail on the bug, fixed the bug, and the whole suite now passes (26 tests).
+  
+  **Cause.** In `suggest()` (`ledgerly/settle.py`), the loop advanced either the creditor or the debtor, never both. When a debt exactly equalled a credit, both amounts reached 0 but only the creditor moved on. The settled debtor was then paired with the next creditor for $0.
+  
+  **Regression test** (`tests/test_settle_regression.py`). It uses the balances from the issue and expects exactly `ben→asha 500` and `dev→chen 300`, with no zero-amount transfers.
+  
+  **Commands and output**
+  
+  1. Before the fix, I ran `uv run pytest tests/test_settle_regression.py`. It failed:
+     ```
+     FAILED tests/test_settle_regression.py::test_exact_match_does_not_produce_zero_payment
+     E  At index 1 diff: Transfer(sender='ben', receiver='chen', amount=0) != Transfer(sender='dev', receiver='chen', amount=300)
+     E  Left contains one more item: Transfer(sender='dev', receiver='chen', amount=300)
+     ============================== 1 failed in 0.02s ===============================
+     ```
+  
+  2. The fix is one line in `ledgerly/settle.py`: `elif owed == 0:` became `if owed == 0:`. Now both pointers can advance in the same iteration.
+  
+  3. After the fix, I ran `uv run pytest` on the whole suite:
+     ```
+     collected 26 items
+     tests/test_cli.py ...
+     tests/test_ledger.py ...
+     tests/test_money.py ..........
+     tests/test_report.py ..
+     tests/test_settle.py ....
+     tests/test_settle_regression.py .
+     tests/test_split.py ...
+     ============================== 26 passed in 0.03s ==============================
+     ```
+  
+  `uv` printed a warning that the shell's `VIRTUAL_ENV` doesn't match the project environment, so it ignored that variable. It didn't affect the results. I haven't committed anything.

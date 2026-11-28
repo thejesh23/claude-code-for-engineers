@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -46,6 +47,14 @@ def describe(name: str, tool_input: dict, cwd: Path) -> str:
     return f"{name}({', '.join(f'{k}={str(v)[:40]}' for k, v in list(tool_input.items())[:2])})"
 
 
+def scrub(text: str, cwd: Path) -> str:
+    """Drop this machine's paths: the working directory becomes relative, the home directory ``~``."""
+    here = cwd.resolve()
+    for path, shown in ((f"{here}/", ""), (str(here), "."), (str(here.parent.parent), "<repo>"), (str(Path.home()), "~")):
+        text = text.replace(path, shown)
+    return re.sub(r"^warning: `VIRTUAL_ENV=.*\n", "", text, flags=re.M)
+
+
 def result_text(content) -> str:
     if isinstance(content, str):
         return content
@@ -66,6 +75,7 @@ def condense(events: list[dict], cwd: Path) -> list[str]:
         if event.get("type") == "assistant":
             for part in message.get("content", []):
                 if part.get("type") == "text" and part["text"].strip():
+                    part = {**part, "text": scrub(part["text"], cwd)}
                     out += [
                         "",
                         *[
@@ -74,11 +84,11 @@ def condense(events: list[dict], cwd: Path) -> list[str]:
                         ],
                     ]
                 elif part.get("type") == "tool_use":
-                    out += ["", f"⏺ {describe(part['name'], part.get('input', {}), cwd)}"]
+                    out += ["", f"⏺ {scrub(describe(part['name'], part.get('input', {}), cwd), cwd)}"]
         elif event.get("type") == "user":
             for part in message.get("content", []) if isinstance(message.get("content"), list) else []:
                 if part.get("type") == "tool_result":
-                    rows = clip(result_text(part.get("content")))
+                    rows = clip(scrub(result_text(part.get("content")), cwd))
                     out += [f"  ⎿ {row}" if i == 0 else f"    {row}" for i, row in enumerate(rows)]
     return out
 
