@@ -100,7 +100,10 @@ From the first course (see the instructor's notes on course 7450081):
 
 ## The Udemy draft
 
-Course id **7464721**, created 2026-11-28, Free, not yet submitted.
+Course id **7464721**, created 2026-11-28, Free, Public enrollment.
+**Submitted for review on 2026-11-28.** Udemy says two business days; approval
+publishes it at once. Its permanent address, which can never change, is
+udemy.com/course/claude-code-for-engineers.
 Manage it at udemy.com/instructor/course/7464721/manage/curriculum.
 
 | Lecture | Udemy id | Lecture | Udemy id |
@@ -124,18 +127,18 @@ What building it taught:
   wrong order: Udemy orders new items by the second they were created.
   Leave more than a second between each.
 - To replace a lecture's video in a 15-day cycle: Curriculum, expand the
-  lecture, **Replace**. The lecture id, title, description and resource
-  link stay.
+  lecture, **Edit Content**, upload the new file. The lecture id, title,
+  description and resource link stay. While a review is pending, don't.
 - The upload tool used for the build takes about 10 MB per call, so two
   lectures at a time. Every lecture here is under 5.5 MB.
 
 ## First publication (once)
 
-- [ ] Instructor reviews all 20 rendered lectures.
+- [x] Instructor reviews all 20 rendered lectures.
 - [x] Create the public GitHub repository and push (done 2026-11-28).
 - [x] Decide Free or Paid (Free, 2026-11-28). Free: at most 2 hours of video, no Q&A, no
       certificate. Paid needs the premium instructor application.
-- [ ] Decide Public or Private enrollment.
+- [x] Decide Public or Private enrollment (Public).
 - [ ] Submit the free Test Video first.
 - [x] Build the draft on Udemy from `dist/udemy/UPLOAD.md` (done 2026-11-28, course 7464721).
-- [ ] Submit for review (about two business days).
+- [x] Submit for review (done 2026-11-28; about two business days).
