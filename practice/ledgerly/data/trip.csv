@@ -1,0 +1,6 @@
+payer,amount,members,note
+asha,240.00,asha;ben;chen,cabin
+ben,61.30,asha;ben;chen,groceries
+chen,45.00,ben;chen,fuel
+asha,18.75,asha;ben;chen;dev,firewood
+dev,100.00,asha;ben;chen;dev,boat hire
