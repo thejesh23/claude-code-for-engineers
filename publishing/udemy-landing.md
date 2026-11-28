@@ -23,7 +23,7 @@ This course contains the use of artificial intelligence.
 
 Claude Code can change a codebase faster than you can read the change. Your name is still on the commit. This course is about the part of agentic coding that is still your job: knowing the result is right.
 
-It is short and practical. About 42 minutes of video, almost all of it in a terminal, and about nine hours of hands-on labs. You don't build a new app from an empty folder. You work on an existing project with tests, legacy code and problems nobody has found, because that is what most engineering work is.
+It is short and practical. About 43 minutes of video, almost all of it in a terminal, and about nine hours of hands-on labs. You don't build a new app from an empty folder. You work on an existing project with tests, legacy code and problems nobody has found, because that is what most engineering work is.
 
 There are seventeen graded labs. Each one has a check that prints pass or not yet, and the checks are held out: they run cases the agent never saw, the way CI or a reviewer would. A fix written only to satisfy the visible test fails. A regression test that doesn't fail on the old code fails. A refactor that changes one character of output, on any of 1,488 inputs, fails.
 
