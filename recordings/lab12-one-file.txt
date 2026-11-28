@@ -1,5 +1,5 @@
 # Recorded with 2.1.332 (Claude Code) on 2026-11-27
-# Command: claude -p "…" --allowedTools "Read,Edit,Bash(uv run pytest *)" --permission-mode "dontAsk" --max-turns "20"
+# Command: claude -p "…" --allowedTools "Read,Edit,Bash(uv run pytest *)" --permission-mode dontAsk --max-turns 20
 # Turns: 5   Seconds: 11
 # Long tool output is cut and marked. Nothing is reworded.
 
@@ -14,10 +14,10 @@
     … 25 more lines
 
 ⏺ Edit(ledgerly/split.py)
-  ⎿ The file ledgerly/split.py has been updated successfully. (file state is current in your context — no need to 
+  ⎿ The file ledgerly/split.py has been updated successfully. (file state is current in your context — no need to Read it back)
 
 ⏺ Edit(ledgerly/split.py)
-  ⎿ The file ledgerly/split.py has been updated successfully. (file state is current in your context — no need to 
+  ⎿ The file ledgerly/split.py has been updated successfully. (file state is current in your context — no need to Read it back)
 
 ⏺ Bash(uv run pytest 2>&1 | tail -15)
   ⎿ ============================= test session starts ==============================

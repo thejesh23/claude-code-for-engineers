@@ -1,5 +1,5 @@
 # Recorded with 2.1.332 (Claude Code) on 2026-11-27
-# Command: claude -p "…" --permission-mode "acceptEdits" --max-turns "10"
+# Command: claude -p "…" --permission-mode acceptEdits --max-turns 10
 # Turns: 2   Seconds: 6
 # Long tool output is cut and marked. Nothing is reworded.
 

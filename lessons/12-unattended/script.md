@@ -92,7 +92,7 @@ focus: 1-2 | 3-6
 code:
 ```
 ⏺ OK. Both public functions in `ledgerly/split.py` … now have
-  one-line docstrings that start with a verb. All 25 tests pass.
+  one-line docstrings that start with a verb. All 25 tests pass …
   Both functions already had multi-line docstrings, so I cut them
   down to one line each. That removed the `allocate(100, 3)`
   example and the note that `split_even` sorts members

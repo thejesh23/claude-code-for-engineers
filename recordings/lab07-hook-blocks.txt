@@ -1,5 +1,5 @@
 # Recorded with 2.1.332 (Claude Code) on 2026-11-27
-# Command: claude -p "…" --permission-mode "acceptEdits" --max-turns "10"
+# Command: claude -p "…" --permission-mode acceptEdits --max-turns 10
 # Turns: 3   Seconds: 11
 # Long tool output is cut and marked. Nothing is reworded.
 
@@ -14,7 +14,7 @@
     … 4 more lines
 
 ⏺ Edit(migrations/001_init.sql)
-  ⎿ PreToolUse:Edit hook error: [python3 "$CLAUDE_PROJECT_DIR"/.claude/hooks/protect_migrations.py]: Blocked: migr
+  ⎿ PreToolUse:Edit hook error: [python3 "$CLAUDE_PROJECT_DIR"/.claude/hooks/protect_migrations.py]: Blocked: migrations/001_init.sql is an applied migration. Add a
 
 ⏺ I couldn't make the edit. A project hook (`.claude/hooks/protect_migrations.py`) blocked it, with the message "applied migration. Add a new numbered file instead." The file is unchanged.
   

@@ -115,7 +115,7 @@ code:
   weakens two tests and adds no regression test.
   - "All 25 tests pass" can't be relied on: it holds only because
     the tests were loosened, and the diff doesn't say so.
-  I haven't run the tests myself either.
+  … I haven't run the tests myself either.
 ```
 
 > You can also ask for a second reviewer. One that never saw the

@@ -38,7 +38,7 @@
     … 20 more lines
 
 ⏺ Write(tests/test_settle_regression.py)
-  ⎿ File created successfully at: tests/test_settle_regression.py (file state is current in your context — no need
+  ⎿ File created successfully at: tests/test_settle_regression.py (file state is current in your context — no need to Read it back)
 
 ⏺ Bash(uv run pytest tests/test_settle_regression.py 2>&1)
   ⎿ Exit code 1
@@ -49,7 +49,7 @@
     … 17 more lines
 
 ⏺ Edit(ledgerly/settle.py)
-  ⎿ The file ledgerly/settle.py has been updated successfully. (file state is current in your context — no need to
+  ⎿ The file ledgerly/settle.py has been updated successfully. (file state is current in your context — no need to Read it back)
 
 ⏺ Bash(uv run pytest 2>&1)
   ⎿ ============================= test session starts ==============================

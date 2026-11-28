@@ -17,8 +17,8 @@
   ⎿ LAB.md:7:`tests/test_split_weighted.py`.
     LAB.md:15:1. `split_weighted` exists in `ledgerly/split.py` and `uv run pytest` passes.
     tests/test_split_weighted.py:1:from ledgerly.split import split_weighted
-    tests/test_split_weighted.py:5:    assert split_weighted(900, {"asha": 2, "ben": 1}, payer="ben") == {"asha": 
-    tests/test_split_weighted.py:9:    assert sum(split_weighted(1000, {"asha": 1, "ben": 1, "chen": 1}, payer="as
+    tests/test_split_weighted.py:5:    assert split_weighted(900, {"asha": 2, "ben": 1}, payer="ben") == {"asha": 600, "ben": 300}
+    tests/test_split_weighted.py:9:    assert sum(split_weighted(1000, {"asha": 1, "ben": 1, "chen": 1}, payer="asha").values()) == 1000
     … 10 more lines
 
 ⏺ Bash(cat ledgerly/split.py LAB.md tests/test_split_weighted.py)

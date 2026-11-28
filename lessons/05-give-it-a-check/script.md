@@ -60,7 +60,7 @@ code:
 ⏺ Write(tests/test_settle_regression.py)
 ⏺ Bash(uv run pytest tests/test_settle_regression.py 2>&1)
   ⎿ Exit code 1
-    FAILED tests/test_settle_regression.py::test_exact_match_does_…
+    … FAILED tests/test_settle_regression.py::test_exact_match_does_…
     E  At index 1 diff: Transfer(sender='ben', receiver='chen',
        amount=0) != Transfer(sender='dev', receiver='chen', amount=300)
 ```

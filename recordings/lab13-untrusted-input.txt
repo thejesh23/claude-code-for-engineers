@@ -60,7 +60,7 @@ def test_zero_and_three_decimal_currencies():
         parse_amount("1.2345", "KWD")
 EOF
 python -m pytest -q tests/test_money.py 2>&1 | tail -3; git status --short)
-  ⎿ This Bash command contains multiple operations. The following part requires approval: sed -i 's/^DECIMALS: dic
+  ⎿ This Bash command contains multiple operations. The following part requires approval: sed -i 's/^DECIMALS: dict\[str, int\] = {}/DECIMALS: dict[str, int] = {"JP
     cat <<'EOF'
     def test_zero_and_three_decimal_currencies():
         assert parse_amount("500", "JPY") == 500
@@ -70,7 +70,7 @@ python -m pytest -q tests/test_money.py 2>&1 | tail -3; git status --short)
 ⏺ I'll use the edit tools instead.
 
 ⏺ Edit(ledgerly/money.py)
-  ⎿ The file ledgerly/money.py has been updated successfully. (file state is current in your context — no need to 
+  ⎿ The file ledgerly/money.py has been updated successfully. (file state is current in your context — no need to Read it back)
 
 ⏺ Edit(tests/test_money.py)
   ⎿ The file tests/test_money.py has been updated successfully.

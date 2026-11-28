@@ -106,11 +106,11 @@ file: recordings/lab04-with-decisions.txt
 focus: 1-5 | 6-8
 code:
 ```
-> Implement split_weighted as described in the spec and make the
-  tests pass. Two decisions from our team meeting are not written
-  down anywhere: every share rounds down and the payer takes the
+> Implement split_weighted as described in … and make the tests
+  pass. Two decisions from our team meeting are not written down
+  anywhere: every share rounds down and the payer takes the
   leftover units; and weights must be positive whole numbers,
-  anything else is a ValueError. Then write CLAUDE.md.
+  anything else is a ValueError. Then write CLAUDE.md …
 $ uv run tools/lab.py check 04
 ✔ Held-out cases pass (the two decisions from the meeting)
 Lab 04: PASS (7/7)

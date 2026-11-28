@@ -55,7 +55,7 @@ code:
   'import export_v1'. Show me the evidence, with file and line.
 ⏺ I'll search for every way the module could be referenced, not
   only `import export_v1`.
-⏺ Bash(grep -rnE "importlib|__import__|import_module|…")
+⏺ Bash(… grep -rnE "importlib|__import__|import_module|…
 ```
 
 > Here is a better one, from a recorded run. Is this file dead code? Nothing

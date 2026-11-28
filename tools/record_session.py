@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "recordings"
 RESULT_LINES = 6
-WIDTH = 110
+WIDTH = 160
 
 
 def describe(name: str, tool_input: dict, cwd: Path) -> str:

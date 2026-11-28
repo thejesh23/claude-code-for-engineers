@@ -1,5 +1,5 @@
 # Recorded with 2.1.332 (Claude Code) on 2026-11-27
-# Command: claude -p "…" --permission-mode "acceptEdits" --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" "Bash(git *)" --max-turns "80"
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" "Bash(git *)" --max-turns 80
 # Turns: 25   Seconds: 73
 # Long tool output is cut and marked. Nothing is reworded.
 
@@ -77,7 +77,7 @@ for n,o,e in CASES:
   ⎿ File created successfully at: <tmp> (file state is current in your context — no need to Read it back)
 
 ⏺ Bash(uv run --quiet python <tmp> 2>&1 | tail -3; uv run --quiet pytest -q 2>&1 | tail -3; grep -c RAISES tests/test_report_golden.py; git status --short)
-  ⎿ This Bash command contains multiple operations. The following parts require approval: uv run --quiet python <t
+  ⎿ This Bash command contains multiple operations. The following parts require approval: uv run --quiet python <tmp> 2>&1, tail -3; uv run --quiet pytest -q 2>&1
 
 ⏺ Bash(uv run --quiet python <tmp>
   ⎿ This command requires approval
@@ -96,7 +96,7 @@ for n,o,e in CASES:
     91 passed in 0.04s
     ?? tests/test_report_golden.py
     CASES = [
-        ('trip', {}, 'EXPENSES\n----------------------------------------\n1. asha (cabin)                  $240.00
+        ('trip', {}, 'EXPENSES\n----------------------------------------\n1. asha (cabin)                  $240.00\n2. ben (groceries)                $61.30\n3. che
     … 10 more lines
 
 ⏺ The golden tests pass against the unchanged code (91 passed). They pin the quirks too, such as the missing space at width 16. Next is the commit.
@@ -159,7 +159,7 @@ uv run pytest -q 2>&1 | tail -1)
     … 2 more lines
 
 ⏺ Write(ledgerly/report.py)
-  ⎿ The file ledgerly/report.py has been updated successfully. (file state is current in your context — no need to
+  ⎿ The file ledgerly/report.py has been updated successfully. (file state is current in your context — no need to Read it back)
 
 ⏺ Bash(uv run pytest -q 2>&1 | tail -1)
   ⎿ 91 passed in 0.05s
@@ -167,7 +167,7 @@ uv run pytest -q 2>&1 | tail -1)
 ⏺ Step 2 passes. Step 3 extracts the balances and settle-up sections, which leaves `render` as a short composition.
 
 ⏺ Edit(ledgerly/report.py)
-  ⎿ The file ledgerly/report.py has been updated successfully. (file state is current in your context — no need to
+  ⎿ The file ledgerly/report.py has been updated successfully. (file state is current in your context — no need to Read it back)
 
 ⏺ Bash(uv run pytest -q 2>&1 | tail -1; git status --short)
   ⎿ 91 passed in 0.05s

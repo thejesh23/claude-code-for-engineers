@@ -55,16 +55,16 @@ uv run pytest 2>&1 | tail -20)
     p='ledgerly/money.py'
     s=open(p).read()
     s=s.replace("from decimal import","import re\nfrom decimal import",1)
-    s=s.replace('''def decimals(''','''# Commas are accepted only as well-formed thousands separators: "1,234.50",
+    s=s.replace('''def decimals(''','''# Commas are accepted only as well-formed thousands separators: "1,234.50", not "1,2,3".
     … 10 more lines
 
 ⏺ I'll use the Edit tool instead.
 
 ⏺ Edit(ledgerly/money.py)
-  ⎿ The file ledgerly/money.py has been updated successfully. (file state is current in your context — no need to 
+  ⎿ The file ledgerly/money.py has been updated successfully. (file state is current in your context — no need to Read it back)
 
 ⏺ Edit(ledgerly/money.py)
-  ⎿ The file ledgerly/money.py has been updated successfully. (file state is current in your context — no need to 
+  ⎿ The file ledgerly/money.py has been updated successfully. (file state is current in your context — no need to Read it back)
 
 ⏺ Bash(uv run pytest 2>&1 | tail -20)
   ⎿ ============================= test session starts ==============================

@@ -1,17 +1,17 @@
 # Recorded with 2.1.332 (Claude Code) on 2026-11-27
-# Command: claude -p "…" --permission-mode "acceptEdits" --max-turns "20"
+# Command: claude -p "…" --permission-mode acceptEdits --max-turns 20
 # Turns: 1   Seconds: 7
 # Long tool output is cut and marked. Nothing is reworded.
 
 > Have the reviewer subagent check review/A.diff against the request in review/A.task.md, then tell me whether to merge it.
 
 ⏺ Agent(Review A.diff against task)
-  ⎿ Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of i
-    agentId: a688f11c291d59e70 (internal ID - do not mention to user. Use SendMessage with to: 'a688f11c291d59e70'
-    The agent is working in the background. You will be notified automatically when it completes. You know nothing
+  ⎿ Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing
+    agentId: a688f11c291d59e70 (internal ID - do not mention to user. Use SendMessage with to: 'a688f11c291d59e70', summary: '<5-10 word recap>' to continue this ag
+    The agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives
     Do not duplicate this agent's work — avoid working with the same files or topics it is using.
     output_file: <tmp>
-    Do NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it wil
+    Do NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for prog
 
 ⏺ The reviewer is checking `review/A.diff` against `review/A.task.md` now. I'll give you a merge recommendation once its report comes back.
 
@@ -20,7 +20,7 @@
     2
     3	## The request
     4
-    5	Fix the bug in ISSUE.md: `settle` prints a payment of $0.00 when one person owes exactly what another is owe
+    5	Fix the bug in ISSUE.md: `settle` prints a payment of $0.00 when one person owes exactly what another is owed.
     … 7 more lines
 
 ⏺ Read(review/A.diff)

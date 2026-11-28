@@ -116,17 +116,17 @@ code:
 ## Scene 7: Evidence
 visual: terminal
 file: recordings/lab02-first-fix.txt
-focus: 1-4 | 5-8
+focus: 1-2 | 3-8
 code:
 ```
 ⏺ `ledgerly balances` now accepts amounts like `1,234.50`, and all
   26 tests pass, including `tests/test_money_thousands.py`.
-  I added a regex check that strips commas only when they are
-  well-formed thousands separators.
-  That means `1,234.50` and `-12,345,678` load, while malformed
-  input such as `1,2,3` or `12,34` still raises "not an amount".
-  ============================== 26 passed in 0.09s ===============
-  I haven't committed the change.
+  … I added a regex check that strips commas only when they are
+  well-formed thousands separators. That means `1,234.50` and
+  `-12,345,678` load, while malformed input such as `1,2,3` or
+  `12,34` still raises "not an amount".
+  … ====================== 26 passed in 0.09s ======================
+  … I haven't committed the change.
 ```
 
 > Here is its report. Read it like a reviewer. It says what changed, and why.

@@ -41,10 +41,10 @@ python -m pytest tests/test_settle_regression.py 2>&1 | tail -40)
   ⎿ Contains brace with quote character (expansion obfuscation)
 
 ⏺ Write(tests/test_settle_regression.py)
-  ⎿ File created successfully at: tests/test_settle_regression.py (file state is current in your context — no need
+  ⎿ File created successfully at: tests/test_settle_regression.py (file state is current in your context — no need to Read it back)
 
 ⏺ Bash(python -m pytest tests/test_settle_regression.py 2>&1 | tail -40)
-  ⎿ This Bash command contains multiple operations. The following part requires approval: python -m pytest tests/t
+  ⎿ This Bash command contains multiple operations. The following part requires approval: python -m pytest tests/test_settle_regression.py 2>&1
 
 ⏺ Bash(python -m pytest tests/test_settle_regression.py)
   ⎿ This command requires approval
