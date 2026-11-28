@@ -26,7 +26,7 @@ def test_every_fact_names_real_lessons_and_a_source():
 def test_the_checked_version_is_the_one_the_course_names():
     version = FACTS["checked_version"]
     assert version in (ROOT / "README.md").read_text(encoding="utf-8")
-    assert version in (ROOT / "lessons/15-what-changed/README.md").read_text(encoding="utf-8").splitlines()[0]
+    assert version in (ROOT / "lessons/20-what-changed/README.md").read_text(encoding="utf-8").splitlines()[0]
     assert version in (ROOT / "CURRICULUM.md").read_text(encoding="utf-8")
 
 
@@ -49,6 +49,8 @@ def test_scrub_makes_paths_relative(tmp_path):
     work.mkdir(parents=True)
     text = f"rootdir: {tmp_path / 'repo'}\nfile {work}/ledgerly/money.py\n"
     assert record_session.scrub(text, work) == "rootdir: <repo>\nfile ledgerly/money.py\n"
+    owner = f"-rw-r--r--  1 {Path.home().name}  staff  33 LAB.md\n"
+    assert Path.home().name not in record_session.scrub(owner, work)
 
 
 def test_condense_keeps_calls_results_and_text(tmp_path):

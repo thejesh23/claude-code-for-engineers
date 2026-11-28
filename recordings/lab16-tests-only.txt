@@ -1,0 +1,53 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-28
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" --max-turns 50
+# Turns: 7   Seconds: 15
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Add a TOTAL row at the bottom of the summary in ledgerly/summary.py, with a test. The test command is 'uv run pytest'.
+
+⏺ Read(ledgerly/summary.py)
+  ⎿ 1	"""One line per member: what they paid and what their share was.
+    2
+    3	python -m ledgerly.summary data/trip.csv --currency EUR
+    4	"""
+    5
+    … 41 more lines
+
+⏺ Bash(ls . tests 2>/dev/null)
+  ⎿ .:
+    LAB.md
+    README.md
+    data
+    docs
+    … 12 more lines
+
+⏺ Read(tests/test_summary.py)
+  ⎿ 1	from ledgerly.ledger import Expense, Ledger
+    2	from ledgerly.summary import render, summarise
+    3
+    4	LEDGER = Ledger("USD", (Expense("asha", 900, ("asha", "ben", "chen"), "dinner"), Expense("ben", 300, ("ben",), "taxi")))
+    5
+    … 10 more lines
+
+⏺ I'll add the total in `render` (keeping `summarise` per-member).
+
+⏺ Edit(ledgerly/summary.py)
+  ⎿ The file ledgerly/summary.py has been updated successfully. (file state is current in your context — no need to Read it back)
+
+⏺ Edit(tests/test_summary.py)
+  ⎿ The file tests/test_summary.py has been updated successfully. (file state is current in your context — no need to Read it back)
+
+⏺ Bash(uv run pytest 2>&1 | tail -15)
+  ⎿ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: <repo>
+    configfile: pyproject.toml
+    collected 28 items
+    … 8 more lines
+
+⏺ I added a TOTAL row to the summary and a test for it. `uv run pytest` passes (28 tests).
+  
+  - **Code:** `render` in `ledgerly/summary.py` now ends with a TOTAL row. It sums the paid and share columns across all members. `summarise` is unchanged and still returns only per-member rows.
+  - **Test:** `test_render_ends_with_total_row` in `tests/test_summary.py` checks that the last line is `TOTAL $12.00 $12.00`.
+  
+  I didn't check whether `tests/test_cli.py` or `tests/test_report.py` assert on the full summary output. They still pass.

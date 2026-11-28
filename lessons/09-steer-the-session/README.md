@@ -31,7 +31,8 @@ Checkpoints cover files Claude edited with its own file tools. A file that
 only a shell command touched is **not** restored. So:
 
 - commit before a risky step;
-- one branch per task (`claude -w NAME` starts a session in a new worktree);
+- one branch per task (`claude -w NAME` starts a session in a new worktree;
+  Lesson 17 is about what happens when two of them meet);
 - small commits you can name.
 
 Git is your safety net. Checkpoints are a convenience on top of it.

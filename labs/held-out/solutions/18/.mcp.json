@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "treasury": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["servers/treasury_server.py"],
+      "env": {}
+    }
+  }
+}

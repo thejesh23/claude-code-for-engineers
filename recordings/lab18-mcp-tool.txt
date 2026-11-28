@@ -1,0 +1,15 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-28
+# Command: claude -p "…" --allowedTools "mcp__treasury__exchange_rate" --max-turns 10
+# Turns: 3   Seconds: 7
+# Long tool output is cut and marked. Nothing is reworded.
+
+> A member paid 250.00 EUR. What is that in USD at this month's treasury rate? Use the treasury tool, and show me the rate you used.
+
+⏺ ToolSearch(query=select:mcp__treasury__exchange_rate)
+
+⏺ mcp__treasury__exchange_rate(currency=EUR)
+  ⎿ 1 EUR = 1.0931 USD (treasury rate for 2026-11)
+
+⏺ 250.00 × 1.0931 = 273.275, which rounds to **273.28 USD**.
+  
+  The treasury tool gave a rate of **1 EUR = 1.0931 USD** for 2026-11.

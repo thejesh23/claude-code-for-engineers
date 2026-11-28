@@ -1,14 +1,14 @@
 # Claude Code for Engineers: Verify, Don't Vibe
 
 A short, practical course on agentic coding for software engineers and
-computer science students. Fifteen lessons, twelve graded labs, almost all of
+computer science students. Twenty lessons, seventeen graded labs, almost all of
 it in a terminal.
 
 Claude Code can change a codebase faster than you can read the change. This
 course is about the part that is still your job: knowing the result is right.
 
-**Last checked against Claude Code 2.1.332 on 2026-11-27.** The next check is
-due 2026-12-12 ([how](publishing/UPDATE-PLAYBOOK.md)).
+**Last checked against Claude Code 2.1.332 on 2026-11-28.** The next check is
+due 2026-12-13 ([how](publishing/UPDATE-PLAYBOOK.md)).
 
 ## Start
 
@@ -20,7 +20,8 @@ uv run tools/lab.py status
 ```
 
 Then [Lesson 01](lessons/01-verify-dont-vibe/). The full list is in
-[CURRICULUM.md](CURRICULUM.md).
+[CURRICULUM.md](CURRICULUM.md). When something doesn't behave as a lesson
+shows, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 You need git, [uv](https://docs.astral.sh/uv/), and Claude Code with any
 plan that lets you run it. The practice project is Python; the ideas are not.

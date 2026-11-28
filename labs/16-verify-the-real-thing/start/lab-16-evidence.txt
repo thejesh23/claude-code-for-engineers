@@ -1,0 +1,2 @@
+# Lab 16. Replace this line with the output of:
+#   uv run python -m ledgerly.summary data/trip.csv --currency EUR

@@ -3,8 +3,8 @@
 The course promises that it is current. This is how that promise is kept.
 One cycle takes one to two hours when nothing big changed.
 
-**Last cycle:** 2026-11-27 (first edition, Claude Code 2.1.332)
-**Next cycle due:** 2026-12-12
+**Last cycle:** 2026-11-28 (first edition, Claude Code 2.1.332)
+**Next cycle due:** 2026-12-13
 
 ## Every 15 days
 
@@ -30,11 +30,11 @@ For each change, one of:
 
 | It is | Do |
 |---|---|
-| New, and a learner should know | A line in Lesson 15. Nothing else |
+| New, and a learner should know | A line in Lesson 20. Nothing else |
 | A fact in a lesson is now wrong | Fix the lesson README and script; re-render that lecture |
 | Behaviour in a recording would differ | Re-record it; fix the scenes that quote it; re-render |
 | A lab or its check is affected | Fix it; `uv run pytest`; re-record if a lecture shows it |
-| Old advice is now unnecessary | Move it to the "then and now" table in Lesson 15; cut it from its lesson |
+| Old advice is now unnecessary | Move it to the "then and now" table in Lesson 20; cut it from its lesson |
 
 Keep the cycle small. A lecture is re-rendered only when what it says or
 shows is wrong.
@@ -44,7 +44,7 @@ shows is wrong.
 1. Edit the lessons. Keep on-screen text and narration in step.
 2. Re-record changed sessions with `tools/record_session.py`, in a fresh
    clone with the lab started. Scenes quote recordings word for word.
-3. Rewrite `lessons/15-what-changed/`: the version, the date, the next date,
+3. Rewrite `lessons/20-what-changed/`: the version, the date, the next date,
    what changed. Rename nothing: the folder and lecture number stay.
    The lecture **title** changes (it carries the version).
 4. Set `checked_version` and `checked_on` in `course-facts.toml`; update
@@ -55,7 +55,7 @@ shows is wrong.
 ### 4. Render and review (20 minutes)
 
 ```bash
-uv run python tools/render_video.py lessons/15-what-changed
+uv run python tools/render_video.py lessons/20-what-changed
 uv run python tools/render_video.py lessons/NN-changed-lesson
 uv run python tools/udemy_package.py
 ```
@@ -71,7 +71,7 @@ uv run python tools/udemy_package.py
 
 1. Merge the pull request for the cycle.
 2. On Udemy, replace the changed lectures' videos (same lecture slots; never
-   reorder), update Lecture 15's title, and wait for processing.
+   reorder), update Lecture 20's title, and wait for processing.
 3. If the landing page changed, re-check the list below.
 4. Post an educational announcement only when something changed that a
    learner should act on. Not every cycle.
@@ -100,7 +100,7 @@ From the first course (see the instructor's notes on course 7450081):
 
 ## First publication (once)
 
-- [ ] Instructor reviews all 15 rendered lectures.
+- [ ] Instructor reviews all 20 rendered lectures.
 - [ ] Create the public GitHub repository and push.
 - [ ] Decide Free or Paid. Free: at most 2 hours of video, no Q&A, no
       certificate. Paid needs the premium instructor application.

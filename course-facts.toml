@@ -7,7 +7,7 @@
 # Pages are https://code.claude.com/docs/en/<page>.md
 
 checked_version = "2.1.332"
-checked_on = "2026-11-27"
+checked_on = "2026-11-28"
 
 [[fact]]
 id = "auto-mode-is-the-default"
@@ -190,3 +190,108 @@ claim = "/loop repeats a prompt in a session; /schedule sets up a cloud schedule
 page = "best-practices"
 expect = "cloud scheduled task"
 lessons = ["12"]
+
+[[fact]]
+id = "sandbox-command"
+claim = "/sandbox turns on the OS-level sandbox for shell commands."
+page = "best-practices"
+expect = "with `/sandbox` in a session"
+lessons = ["07"]
+
+[[fact]]
+id = "sandbox-strict"
+claim = "By default Claude can ask to retry a blocked command outside the sandbox; strict mode turns that retry off."
+page = "best-practices"
+expect = "turns that retry off"
+lessons = ["07"]
+
+[[fact]]
+id = "auto-mode-pauses"
+claim = "After three blocks in a row, or twenty in total, auto mode pauses and goes back to asking."
+page = "best-practices"
+expect = "(or twenty in total), auto mode pauses"
+lessons = ["08"]
+
+[[fact]]
+id = "plan-mode-entry"
+claim = "Enter plan mode with Shift+Tab, /plan before one prompt, or --permission-mode plan."
+page = "permission-modes"
+expect = "prefixing a single prompt with `/plan`"
+lessons = ["03", "14"]
+
+[[fact]]
+id = "plan-approval"
+claim = "At the plan prompt you approve into auto mode, approve and review each edit, or keep planning."
+page = "permission-modes"
+expect = "**No, keep planning**"
+lessons = ["14"]
+
+[[fact]]
+id = "verify-skill"
+claim = "/verify builds and runs the app to confirm a change, without falling back to tests or type checks."
+page = "skills"
+expect = "without falling back to tests or type checks"
+lessons = ["16"]
+
+[[fact]]
+id = "run-skill-generator"
+claim = "/run-skill-generator records how to build and launch a project as a per-project skill."
+page = "skills"
+expect = "`/run-skill-generator`"
+lessons = ["16"]
+
+[[fact]]
+id = "worktree-location"
+claim = "claude --worktree NAME creates .claude/worktrees/NAME on a new branch worktree-NAME."
+page = "worktrees"
+expect = "on a new branch named `worktree-<name>`"
+lessons = ["17"]
+
+[[fact]]
+id = "worktreeinclude"
+claim = "Gitignored files listed in .worktreeinclude are copied into each worktree Claude Code creates."
+page = "best-practices"
+expect = "`.worktreeinclude`"
+lessons = ["17"]
+
+[[fact]]
+id = "batch"
+claim = "/batch splits one mechanical change into 5 to 30 units, each in its own worktree."
+page = "best-practices"
+expect = "splits the work into 5 to 30 units"
+lessons = ["17"]
+
+[[fact]]
+id = "mcp-project-scope"
+claim = "A project-scoped MCP server is stored in .mcp.json and shared through version control."
+page = "mcp"
+expect = "storing configurations in a `.mcp.json` file"
+lessons = ["18"]
+
+[[fact]]
+id = "mcp-approval"
+claim = "Interactive sessions ask before using a server from .mcp.json; claude -p loads them without asking."
+page = "mcp"
+expect = "prompts for approval in interactive sessions before using project-scoped servers"
+lessons = ["18"]
+
+[[fact]]
+id = "mcp-env-expansion"
+claim = ".mcp.json expands ${VAR} and ${VAR:-default}."
+page = "mcp"
+expect = "`${VAR:-default}`"
+lessons = ["18"]
+
+[[fact]]
+id = "github-action"
+claim = "The GitHub Action is anthropics/claude-code-action@v1 and answers @claude mentions."
+page = "github-actions"
+expect = "anthropics/claude-code-action@v1"
+lessons = ["18"]
+
+[[fact]]
+id = "github-action-setup"
+claim = "/install-github-app sets up the secret and workflow files."
+page = "github-actions"
+expect = "run `/install-github-app` from Claude Code"
+lessons = ["18"]

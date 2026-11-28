@@ -1,0 +1,49 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-28
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" --max-turns 50
+# Turns: 5   Seconds: 33
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Product wants a statement for one member. LAB.md has the request and the fixed interface. Do not write code yet. The product owner answered my questions: an unknown member is an error, with a message naming them on stderr, nothing on stdout, and exit code 2. Someone who only paid and shares nothing still gets a statement, with no lines. Net is paid minus share and must always equal that member's balance. Out of scope: date filters, several members at once, CSV output. Write SPEC.md: goal, behaviour, out of scope, done when, and numbered steps small enough to review one at a time.
+
+⏺ I'll read LAB.md and the existing code first so the spec matches the real interface.
+
+⏺ Read(LAB.md)
+  ⎿ 1	# Lab 14: Plan a feature before you build it
+    2
+    3	The request, from product, in full:
+    4
+    5	> People keep asking what they personally owe and why. Can we give one
+    … 27 more lines
+
+⏺ Bash(git ls-files | head -50)
+  ⎿ .gitignore
+    LAB.md
+    README.md
+    data/trip.csv
+    ledgerly/__init__.py
+    … 16 more lines
+
+⏺ Bash(cat README.md ledgerly/cli.py ledgerly/ledger.py ledgerly/money.py ledgerly/report.py ledgerly/settle.py ledgerly/split.py ledgerly/__main__.py data/trip.csv; head -30 tests/test_cli.py)
+  ⎿ # Ledgerly
+    A small command-line tool that splits shared expenses and works out who owes
+    whom. It is the practice codebase for the course: about 300 lines, with tests,
+    a legacy corner, and a few problems nobody has found yet.
+    ```bash
+    … 284 more lines
+
+⏺ Write(SPEC.md)
+  ⎿ File created successfully at: SPEC.md (file state is current in your context — no need to Read it back)
+
+⏺ I wrote `SPEC.md` in the repo root and no code. Nothing is committed.
+  
+  It follows your outline: goal, behaviour, out of scope, done when, and seven numbered steps. Each step is one reviewable change, with `uv run pytest` run after it. I checked it against `cli.py`, `ledger.py`, `split.py` and `data/trip.csv`.
+  
+  - **Unknown member:** `statement()` raises `ValueError`, and the CLI prints `ledgerly: unknown member: <name>` on stderr, prints nothing on stdout, and exits 2. The existing error path in `cli.py` already does the same for bad CSV files.
+  - **Net equals balance:** a "known" member is anyone who appears as a payer or in any `members` list. Each share comes from `split_even`, the same call `balances()` uses, so the uneven-split cents can't drift. Step 2 is a test that `net == balances(ledger)[member]` for every member, including an uneven split.
+  - **Payer-only member:** this is its own step, with `lines == ()`, `share == 0` and `net == paid`.
+  
+  Please check these before approving. They weren't in the product owner's answers, and they're also listed at the bottom of the spec:
+  1. Names match exactly and case-sensitively, so `Ben` is not `ben`.
+  2. The error text is `unknown member: <name>`, with the `ledgerly: ` prefix the other errors use.
+  3. Money uses the ledger's currency (`--currency`), as the other commands do.
+  4. The exact layout of the printed statement is left to step 5, because the lab doesn't pin it down. If product has a layout in mind, add it to the spec now.

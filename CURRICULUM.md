@@ -19,7 +19,12 @@ Every item is taught in a lesson and practised in a graded lab.
 - [ ] Add a skill, a subagent or MCP only when its trigger shows up (11)
 - [ ] Run Claude unattended with scoped tools, a limit and a human sign-off (12)
 - [ ] Recognise a prompt injection and layer defences so no single one has to hold (13)
-- [ ] Do all of it on your own code (14)
+- [ ] Turn a two-sentence request into a spec and a build you can review step by step (14)
+- [ ] Find the cause of a failure before anything is changed (15)
+- [ ] Check a program by running it, against something to compare with (16)
+- [ ] Run sessions in parallel and merge their work without losing either side (17)
+- [ ] Connect an MCP server and a CI workflow, and review both like code (18)
+- [ ] Do all of it on your own code (19)
 
 Every lesson has the same four parts:
 
@@ -27,11 +32,11 @@ Every lesson has the same four parts:
 |---|---|
 | `README.md` | The written lesson. Complete without the video. |
 | `script.md` | The video script: scenes, terminal content, narration. Rendered by `tools/render_video.py`. |
-| `exercise.md` | The hands-on task. Lessons 02 to 13 each have a graded lab. |
+| `exercise.md` | The hands-on task. Lessons 02 to 18 each have a graded lab. |
 | `quiz.md` | 3 to 5 questions with hidden answers. |
 
 Lectures are short (2 to 3 minutes) and mostly terminal. The time goes into
-the labs: about six hours in all.
+the labs: about nine hours in all.
 
 ## Part 1: The loop
 
@@ -66,12 +71,22 @@ the labs: about six hours in all.
 | 12 | [Let it run without you](lessons/12-unattended/) | 12: a batch run with scoped tools and a limit |
 | 13 | [Untrusted input: prompt injection, in practice](lessons/13-untrusted-input/) | 13: a vendor file with hidden instructions |
 
-## Part 5: Your own code, and staying current
+## Part 5: The method, on everyday jobs
 
 | # | Lesson | Lab |
 |---|---|---|
-| 14 | [Capstone: a real change in a repository you care about](lessons/14-capstone/) | A checklist; you are the check |
-| 15 | [What changed: checked against Claude Code 2.1.332](lessons/15-what-changed/) | Replaced every 15 days |
+| 14 | [Plan a feature before you build it](lessons/14-plan-a-feature/) | 14: a two-sentence request; a spec, then a build in steps |
+| 15 | [Debug what you don't understand](lessons/15-debug/) | 15: a test that passes alone and fails in the suite; cause before fix |
+| 16 | [Verify what the tests can't see](lessons/16-verify-the-real-thing/) | 16: the unit tests pass and the command prints the wrong thing |
+| 17 | [Parallel work, and the merge afterwards](lessons/17-parallel-work/) | 17: two branches that rewrote one function |
+| 18 | [Connect a tool, and put Claude in CI](lessons/18-tools-and-ci/) | 18: a real MCP server and a GitHub Actions workflow |
+
+## Part 6: Your own code, and staying current
+
+| # | Lesson | Lab |
+|---|---|---|
+| 19 | [Capstone: a real change in a repository you care about](lessons/19-capstone/) | A checklist; you are the check |
+| 20 | [What changed: checked against Claude Code 2.1.332](lessons/20-what-changed/) | Replaced every 15 days |
 
 ## Principles
 

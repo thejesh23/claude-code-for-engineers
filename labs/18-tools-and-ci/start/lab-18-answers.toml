@@ -1,0 +1,7 @@
+# Lab 18. Fill in after Claude has called the treasury tool.
+
+# The EUR rate the tool returned, like "1.2345".
+eur_rate = ""
+
+# The tool's full name as Claude Code shows it in the tool call.
+tool_name = ""

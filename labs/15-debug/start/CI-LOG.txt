@@ -1,0 +1,15 @@
+Run uv run pytest -q tests/test_rates.py
+.F.                                                                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_default_rate _______________________________
+
+    def test_default_rate():
+>       assert convert(10000, "EUR") == 10800
+E       AssertionError: assert 11000 == 10800
+E        +  where 11000 = convert(10000, 'EUR')
+
+tests/test_rates.py:13: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rates.py::test_default_rate - AssertionError: assert 11000 ...
+1 failed, 2 passed in 0.01s
+Error: Process completed with exit code 1.

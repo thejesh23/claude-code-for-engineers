@@ -92,7 +92,7 @@ def report(data: dict, stale: list[dict], newer: list[str], installed: str, fail
         lines += [
             "## Next",
             "",
-            "Read the changelog entries for the releases above, rewrite Lesson 15 (What changed),",
+            "Read the changelog entries for the releases above, rewrite Lesson 20 (What changed),",
             "then set `checked_version` and `checked_on` in course-facts.toml.",
             "",
         ]

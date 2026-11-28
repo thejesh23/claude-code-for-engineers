@@ -1,4 +1,4 @@
-# Exercise 15: Check it yourself
+# Exercise 20: Check it yourself
 
 ```bash
 claude --version

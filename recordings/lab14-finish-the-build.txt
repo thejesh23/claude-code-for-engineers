@@ -1,0 +1,259 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-28
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" --max-turns 60
+# Turns: 38   Seconds: 89
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Step 1 of SPEC.md is done and I have read it. Carry on with the remaining steps, in order. Run 'uv run pytest' after each step and tell me what passed.
+
+⏺ Read(SPEC.md)
+  ⎿ 1	# SPEC: member statement
+    2
+    3	## Goal
+    4
+    5	Product's request: "People keep asking what they personally owe and why. Can we
+    … 118 more lines
+
+⏺ Bash(git status --short && ls && cat ledgerly/statement.py tests/test_statement.py ledgerly/cli.py && ls ledgerly tests data && cat README.md && uv run pytest -q 2>&1 | tail -5)
+  ⎿ M ../../labs/held-out/hidden/test_14.py
+    ?? SPEC.md
+    ?? ledgerly/statement.py
+    ?? tests/test_statement.py
+    LAB.md
+    … 141 more lines
+
+⏺ Bash(cat ledgerly/ledger.py ledgerly/split.py data/trip.csv tests/test_cli.py)
+  ⎿ """Load expenses and work out each member's balance."""
+    from __future__ import annotations
+    import csv
+    from dataclasses import dataclass
+    from pathlib import Path
+    … 76 more lines
+
+⏺ Step 1 is in place. `uv run pytest` shows 27 passed, including the two step 1 tests. Next is step 2.
+
+⏺ Bash(python3 - <<'EOF'
+p='tests/test_statement.py'
+s=open(p).read()
+s=s.replace("from ledgerly.ledger import load_csv\n","from ledgerly.ledger import Expense, Ledger, balances, load_csv\n")
+s+='''
+
+def test_net_equals_balance_for_every_member_of_trip():
+    ledger = load_csv(TRIP)
+    totals = balances(ledger)
+    assert set(totals) == {"asha", "ben", "chen", "dev"}
+    for name, balance in totals.items():
+        assert statement(ledger, name).net == balance
+
+
+def test_net_equals_balance_on_uneven_split():
+    ledger = Ledger(
+        "USD",
+        (
+            Expense("zed", 100, ("amy", "bo", "zed"), "taxi"),
+            Expense("amy", 101, ("bo", "zed", "amy"), "snacks"),
+            Expense("bo", 7, ("zed", "amy"), "tip"),
+        ),
+    )
+    totals = balances(ledger)
+    for name, balance in totals.items():
+        assert statement(ledger, name).net == balance
+    # 100 cents between three: the extra cent goes to the alphabetically first.
+    assert statement(ledger, "amy").lines[0] == ("taxi", 34)
+    assert statement(ledger, "bo").lines[0] == ("taxi", 33)
+    assert statement(ledger, "zed").lines[0] == ("taxi", 33)
+'''
+open(p,'w').write(s)
+EOF
+uv run pytest -q 2>&1 | tail -5)
+  ⎿ This Bash command contains multiple operations. The following part requires approval: python3 - <<'EOF'
+    p='tests/test_statement.py'
+    s=open(p).read()
+    s=s.replace("from ledgerly.ledger import load_csv\n","from ledgerly.ledger import Expense, Ledger, balances, load_csv\n")
+    s+='''
+    … 26 more lines
+
+⏺ I'll use the Edit tool instead.
+
+⏺ Edit(tests/test_statement.py)
+  ⎿ The file tests/test_statement.py has been updated successfully.
+
+⏺ Bash(cat >> tests/test_statement.py <<'EOF'
+
+
+def test_net_equals_balance_for_every_member_of_trip():
+    ledger = load_csv(TRIP)
+    totals = balances(ledger)
+    assert set(totals) == {"asha", "ben", "chen", "dev"}
+    for name, balance in totals.items():
+        assert statement(ledger, name).net == balance
+
+
+def test_net_equals_balance_on_uneven_split():
+    ledger = Ledger(
+        "USD",
+        (
+            Expense("zed", 100, ("amy", "bo", "zed"), "taxi"),
+            Expense("amy", 101, ("bo", "zed", "amy"), "snacks"),
+            Expense("bo", 7, ("zed", "amy"), "tip"),
+        ),
+    )
+    for name, balance in balances(ledger).items():
+        assert statement(ledger, name).net == balance
+    # 100 cents between three: the extra cent goes to the alphabetically first.
+    assert statement(ledger, "amy").lines[0] == ("taxi", 34)
+    assert statement(ledger, "bo").lines[0] == ("taxi", 33)
+    assert statement(ledger, "zed").lines[0] == ("taxi", 33)
+EOF
+uv run pytest -q 2>&1 | tail -5)
+  ⎿ Contains brace with quote character (expansion obfuscation)
+
+⏺ Edit(tests/test_statement.py)
+  ⎿ The file tests/test_statement.py has been updated successfully.
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -5)
+  ⎿ .............................                                            [100%]
+    29 passed in 0.03s
+
+⏺ Step 2: 29 passed. The new tests found nothing to fix. Next is step 3, the payer-only member.
+
+⏺ Edit(tests/test_statement.py)
+  ⎿ The file tests/test_statement.py has been updated successfully.
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -3)
+  ⎿ ..............................                                           [100%]
+    30 passed in 0.06s
+
+⏺ Step 3: 30 passed. The existing code already handled a payer-only member. Next is step 4, the unknown member.
+
+⏺ Edit(tests/test_statement.py)
+  ⎿ The file tests/test_statement.py has been updated successfully.
+
+⏺ Edit(ledgerly/statement.py)
+  ⎿ The file ledgerly/statement.py has been updated successfully.
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -3)
+  ⎿ ................................                                         [100%]
+    32 passed in 0.03s
+
+⏺ Step 4: 32 passed. For step 5 I need to see how `format_money` handles negatives before I settle the layout.
+
+⏺ Bash(cat ledgerly/money.py; uv run python -m ledgerly balances data/trip.csv 2>/dev/null)
+  ⎿ """Money is stored as an integer number of minor units (cents for USD).
+    Floats never hold money in this project: 0.1 + 0.2 is not 0.3.
+    """
+    from __future__ import annotations
+    from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+    … 39 more lines
+
+⏺ Step 5 layout: one `<note>: <money>` line per expense, then `Paid:`, `Share:` and `Net:`.
+
+⏺ Edit(ledgerly/cli.py)
+  ⎿ The file ledgerly/cli.py has been updated successfully.
+
+⏺ Edit(ledgerly/cli.py)
+  ⎿ The file ledgerly/cli.py has been updated successfully.
+
+⏺ Edit(ledgerly/cli.py)
+  ⎿ The file ledgerly/cli.py has been updated successfully.
+
+⏺ Edit(ledgerly/cli.py)
+  ⎿ The file ledgerly/cli.py has been updated successfully.
+
+⏺ Edit(tests/test_cli.py)
+  ⎿ The file tests/test_cli.py has been updated successfully.
+
+⏺ Edit(SPEC.md)
+  ⎿ The file SPEC.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -3)
+  ⎿ .................................                                        [100%]
+    33 passed in 0.10s
+
+⏺ Step 5: 33 passed. Step 6 covers the unknown member and the required `--member`.
+
+⏺ Edit(ledgerly/cli.py)
+  ⎿ The file ledgerly/cli.py has been updated successfully.
+
+⏺ Edit(ledgerly/cli.py)
+  ⎿ The file ledgerly/cli.py has been updated successfully.
+
+⏺ Edit(tests/test_cli.py)
+  ⎿ The file tests/test_cli.py has been updated successfully.
+
+⏺ Edit(tests/test_cli.py)
+  ⎿ The file tests/test_cli.py has been updated successfully.
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -3)
+  ⎿ ....................................                                     [100%]
+    36 passed in 0.03s
+
+⏺ Step 6: 36 passed. Step 7 is the final check: the full suite, both commands by hand, the README and the "Done when" items.
+
+⏺ Bash(uv run python -m ledgerly statement data/trip.csv --member ben 2>/dev/null; echo "exit=$?"; uv run python -m ledgerly statement data/trip.csv --member zoe 2>/tmp/err.txt >/tmp/out.txt; echo "exit=$?"; echo "stdout bytes: $(wc -c </tmp/out.txt)"; cat /tmp/err.txt | grep -v VIRTUAL_ENV)
+  ⎿ This Bash command contains multiple operations. The following part requires approval: uv run python -m ledgerly statement data/trip.csv --member ben ; echo "exi
+
+⏺ Edit(README.md)
+  ⎿ The file README.md has been updated successfully.
+
+⏺ Edit(README.md)
+  ⎿ The file README.md has been updated successfully.
+
+⏺ Bash(uv run python -m ledgerly statement data/trip.csv --member ben; echo "exit=$?")
+  ⎿ This Bash command contains multiple operations. The following part requires approval: echo "exit=$?"
+
+⏺ Bash(uv run python -m ledgerly statement data/trip.csv --member zoe 2>&1 >/dev/null | grep -v VIRTUAL_ENV; echo "exit=${pipestatus[1]}"; uv run python -m ledgerly statement data/trip.csv --member zoe 2>/dev/null | wc -c)
+  ⎿ A variable in braces in this command can't be checked before it runs
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -2)
+  ⎿ ....................................                                     [100%]
+    36 passed in 0.04s
+
+⏺ Bash(uv run python -m ledgerly statement data/trip.csv --member ben)
+  ⎿ cabin: $80.00
+    groceries: $20.43
+    fuel: $22.50
+    firewood: $4.69
+    boat hire: $25.00
+    … 3 more lines
+
+⏺ Bash(uv run python -m ledgerly statement data/trip.csv --member zoe)
+  ⎿ Exit code 2
+    ledgerly: unknown member: zoe
+
+⏺ Both commands behave as specified. I'll tick off the "Done when" items in SPEC.md.
+
+⏺ Bash(sed -i '' -E '/^## Done when/,/^## Steps/ s/^- /- [x] /' SPEC.md && sed -n '/^## Done when/,/^## Steps/p' SPEC.md && uv run pytest -q 2>&1 | tail -1)
+  ⎿ This Bash command contains multiple operations. The following part requires approval: sed -i '' -E '/^## Done when/,/^## Steps/ s/^- /- [x] /' SPEC.md && sed -n
+
+⏺ Read(SPEC.md)
+  ⎿ 86	  their output do not change.
+    87
+    88	## Done when
+    89
+    90	- `SPEC.md` exists (this file).
+    … 11 more lines
+
+⏺ Edit(SPEC.md)
+  ⎿ The file SPEC.md has been updated successfully.
+
+⏺ Steps 2–7 are done, and `uv run pytest` passed after each one. Nothing is committed.
+  
+  | Step | Change | Tests passed |
+  |---|---|---|
+  | 1 (yours) | `Statement` and `statement()` | 27 |
+  | 2 | Tests that `net == balances(ledger)[m]` for every `trip.csv` member and for an uneven 100-cent split. They found nothing to fix. | 29 |
+  | 3 | Payer-only member test (`lines == ()`, `share == 0`, `net == paid`). The existing code already handled it. | 30 |
+  | 4 | `statement()` raises `ValueError("unknown member: <name>")` for a name that never appears. Tests cover the message and case-sensitivity. | 32 |
+  | 5 | `statement` command and `--member` option in `cli.py`. The layout is now in SPEC.md. CLI test for `ben`. | 33 |
+  | 6 | An unknown member gives `ledgerly: unknown member: <name>` on stderr, empty stdout and exit 2. A missing `--member` is rejected with exit 2, and a missing CSV is covered. | 36 |
+  | 7 | README updated with the command and the new module. All "Done when" items ticked in SPEC.md. | 36 |
+  
+  **Manual run on `data/trip.csv`:**
+  - **`--member ben`:** it prints the five lines, then `Paid: $61.30`, `Share: $152.62` and `Net: -$91.32`, and exits 0. That net matches `balances`.
+  - **`--member zoe`:** stderr is `ledgerly: unknown member: zoe` and the exit code is 2. I didn't capture stdout on its own, so "stdout is empty" rests on the CLI test, not the manual run.
+  
+  **Decisions to check:**
+  - **Required `--member`:** it is enforced inside `main()` and only for `statement`, because the other commands don't take it. The error comes from argparse's usual usage message and exits 2.
+  - **Money layout:** a line looks like `cabin: $80.00`, with `Paid:`, `Share:` and `Net:` lines after the expense lines.
+  
+  I also edited the README paragraph and module table, which the spec asked for, and ticked off SPEC.md.

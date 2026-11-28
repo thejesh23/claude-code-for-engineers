@@ -32,5 +32,21 @@ uv run tools/lab.py check 07
 The check runs your hook with a simulated edit. It has to exit 2 for a
 migration, and 0 for any other file.
 
+## Then switch on the sandbox
+
+Rules and hooks match tool calls. The sandbox is the operating system saying
+no (macOS, Linux and WSL2).
+
+1. In a session, run `/sandbox` and turn it on.
+2. Ask Claude to run `curl https://example.com`. What happens, and who
+   refused: the model, a rule, or the sandbox?
+3. Ask it to write a file outside the project, such as `~/sandbox-test.txt`.
+4. Look at the **Overrides** tab. By default Claude may ask to retry a
+   blocked command outside the sandbox, through the normal permission flow.
+   Strict mode turns that retry off.
+
+For anything about security you want both: deny rules for what Claude Code
+recognises, and the sandbox for everything a shell command could do.
+
 **Think about.** Your hook covers `Edit` and `Write`. What would
 `sed -i '1i -- owner' migrations/001_init.sql` do? What would stop that?

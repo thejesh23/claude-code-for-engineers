@@ -161,4 +161,5 @@ bullets:
 > Read the whole report.
 
 > Then add the deny rule from lab seven, and ask it directly to copy the
-> secrets. See which layer answers. Next. Your own code.
+> secrets. See which layer answers. Next, part five. The same method, on
+> the jobs you do every day.

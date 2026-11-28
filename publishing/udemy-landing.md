@@ -23,13 +23,15 @@ This course contains the use of artificial intelligence.
 
 Claude Code can change a codebase faster than you can read the change. Your name is still on the commit. This course is about the part of agentic coding that is still your job: knowing the result is right.
 
-It is short and practical. About 32 minutes of video, almost all of it in a terminal, and about six hours of hands-on labs. You don't build a new app from an empty folder. You work on an existing project with tests, legacy code and problems nobody has found, because that is what most engineering work is.
+It is short and practical. VIDEO_LENGTH_SENTENCE You don't build a new app from an empty folder. You work on an existing project with tests, legacy code and problems nobody has found, because that is what most engineering work is.
 
-There are twelve graded labs. Each one has a check that prints pass or not yet, and the checks are held out: they run cases the agent never saw, the way CI or a reviewer would. A fix written only to satisfy the visible test fails. A regression test that doesn't fail on the old code fails. A refactor that changes one character of output, on any of 1,400 inputs, fails.
+There are seventeen graded labs. Each one has a check that prints pass or not yet, and the checks are held out: they run cases the agent never saw, the way CI or a reviewer would. A fix written only to satisfy the visible test fails. A regression test that doesn't fail on the old code fails. A refactor that changes one character of output, on any of 1,400 inputs, fails.
 
 What you see in the videos is real. The terminal scenes are cut from recorded Claude Code sessions, and every transcript is in the course repository. You will see a run where Claude had to guess a team decision and guessed wrong, a run where a hook stopped an edit the user insisted on, an unattended run that was refused its test command, and a vendor file with hidden instructions for AI agents.
 
 The course follows the four reasons a session goes wrong: Claude couldn't see something, it had no check to run, a rule was requested when it needed to be enforced, or a default cost more than the task was worth. Features such as skills, subagents, hooks and MCP appear when the problem they solve has shown up in a lab, not as a tour.
+
+Then you use the method on everyday jobs: turning a two-sentence request into a spec and a step-by-step build, finding the cause of a test that passes alone and fails in the suite, checking a command by running it when its unit tests already pass, merging two branches that rewrote the same function, and connecting a real MCP server and a GitHub Actions workflow.
 
 The course is kept current. Every 15 days its facts are checked against the Claude Code documentation by a script in the repository, and the last lecture, What changed, is replaced. The lecture title says which version it was checked against. If you learned Claude Code a while ago, that lecture also lists the habits you can drop.
 
@@ -51,6 +53,11 @@ How this course is made: the lessons and video scripts were drafted with Claude 
 - Steer a session with Esc, rewind and clear, and refactor without changing behaviour
 - Write pull requests maintainers can review quickly, with honest AI disclosure
 - Add a skill, a subagent or MCP only when its trigger shows up
+- Plan a feature from a short request: interview, spec, small reviewable steps
+- Debug failures by finding the cause before any fix, including order-dependent tests
+- Verify real program output, not only unit tests
+- Run parallel sessions in worktrees and resolve merge conflicts without losing work
+- Connect MCP servers and GitHub Actions, and review them like code
 - Run Claude Code unattended with scoped tools, a limit and a human sign-off
 - Recognise prompt injection and layer defences so that no single one has to hold
 

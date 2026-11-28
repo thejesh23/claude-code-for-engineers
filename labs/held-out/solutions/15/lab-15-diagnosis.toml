@@ -1,0 +1,3 @@
+function = "rates_with"
+kind = "shared-mutable-state"
+why = "rates_with updates DEFAULT_RATES in place, so the override from the earlier test is still there when test_default_rate runs."

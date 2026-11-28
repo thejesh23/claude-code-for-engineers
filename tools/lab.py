@@ -67,6 +67,16 @@ def git(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
 
 
+def run_setup(lab: Path, work: Path) -> None:
+    """Some labs need more than files: ``setup.py`` in the lab folder builds it (a git history, say)."""
+    script = lab / "setup.py"
+    if script.is_file():
+        spec = importlib.util.spec_from_file_location(f"setup_{lab.name[:2]}", script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.setup(work)
+
+
 def start(number: str, here: bool, work: Path = WORK) -> int:
     lab = find(number)
     branch = f"lab-{lab.name[:2]}"
@@ -80,6 +90,7 @@ def start(number: str, here: bool, work: Path = WORK) -> int:
         print(f"On branch {branch}.")
     copied = overlay(lab / "start", work, keep_answers=True) if (lab / "start").is_dir() else []
     shutil.copyfile(lab / "LAB.md", work / "LAB.md")
+    run_setup(lab, work)
     for name in copied:
         print(f"  added {shown(work)}/{name}")
     print(f"\nThe brief is {shown(work)}/LAB.md. Work in {shown(work)}/, then run:")

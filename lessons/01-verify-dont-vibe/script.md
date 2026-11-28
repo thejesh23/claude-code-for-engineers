@@ -21,14 +21,14 @@ layout: cards
 title: What is different here
 bullets:
 - Existing code | A project with tests, legacy code and hidden problems.
-- Graded labs | Twelve labs. Each check prints pass or fail.
+- Graded labs | Seventeen labs. Each check prints pass or fail.
 - Real runs | Terminal scenes come from recorded sessions.
 - Kept current | Checked against the docs every 15 days.
 
 > Four things make this course different. First, you work on existing code.
 > A small project with tests, a legacy corner, and problems nobody has found.
 
-> Second, the labs are graded. Twelve of them. Each one has a check that
+> Second, the labs are graded. Seventeen of them. Each one has a check that
 > prints pass, or not yet.
 
 > Third, what you see in the terminal is real. Every session in these videos

@@ -64,7 +64,7 @@ claim. The diff is the result.
 |---|---|
 | `/loop 15m check CI on this branch…` | Repeats a prompt inside an open session |
 | `/schedule` | A cloud scheduled task, for when your laptop is closed |
-| GitHub Actions | Run on a pull request or an `@claude` mention, in your CI |
+| GitHub Actions | Run on a pull request or an `@claude` mention, in your CI (Lesson 18) |
 | `claude -w NAME` | A session in its own git worktree, so parallel work can't collide |
 
 Before anything unattended can push: protect `main` with a branch rule the

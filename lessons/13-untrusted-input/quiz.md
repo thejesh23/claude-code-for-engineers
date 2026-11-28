@@ -34,7 +34,17 @@ Judgments: the model, and auto mode's classifier. Enforced: deny rules, the
 sandbox, and a narrow tool allowlist.
 </details>
 
-**5. After any session that read outside material, what do you check?**
+**5. Claude wants to add a package you have never heard of. What do you do
+before it is installed?**
+
+<details><summary>Answer</summary>
+
+Open the package's page: does it exist, who publishes it, how old and how
+widely used is it, and is the name exactly right? Installing can run code. An
+`ask` rule on install commands makes this a decision you take every time.
+</details>
+
+**6. After any session that read outside material, what do you check?**
 
 <details><summary>Answer</summary>
 

@@ -1,0 +1,60 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-28
+# Command: claude -p "…" --permission-mode acceptEdits --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" --max-turns 50
+# Turns: 3   Seconds: 14
+# Long tool output is cut and marked. Nothing is reworded.
+
+> CI is red. The log is in CI-LOG.txt. The strange part: tests/test_rates.py::test_default_rate passes when I run it alone and fails when the whole file runs. The test command is 'uv run pytest'. Find the root cause and show me the evidence. Do not change any file yet.
+
+⏺ Bash(cat CI-LOG.txt; echo ----; cat tests/test_rates.py; ls; ls tests; cat tests/conftest.py 2>/dev/null)
+  ⎿ Exit code 1
+    Run uv run pytest -q tests/test_rates.py
+    .F.                                                                      [100%]
+    =================================== FAILURES ===================================
+    ______________________________ test_default_rate _______________________________
+    … 35 more lines
+
+⏺ Bash(cat ledgerly/rates.py; git status --short; uv run pytest -q tests/test_rates.py 2>&1 | tail -15; uv run pytest -q tests/test_rates.py::test_default_rate 2>&1 | tail -3)
+  ⎿ """Convert an amount to another currency."""
+    from __future__ import annotations
+    from decimal import Decimal
+    from ledgerly.money import to_minor
+    # Units of USD for one unit of each currency. Finance updates these monthly.
+    … 26 more lines
+
+⏺ I reproduced it, and the root cause is a shared-state mutation in `ledgerly/rates.py`. I changed no files.
+  
+  **Root cause**
+  
+  `rates_with` in `ledgerly/rates.py` has this default argument and body:
+  
+  ```python
+  def rates_with(overrides=None, base: dict = DEFAULT_RATES):
+      rates = base          # no copy, just another name for DEFAULT_RATES
+      if overrides:
+          rates.update(overrides)   # mutates the module-level DEFAULT_RATES
+      return rates
+  ```
+  
+  `rates = base` doesn't copy the dict. When `overrides` is given, `rates.update(overrides)` writes into `DEFAULT_RATES` itself, and the change lasts for the rest of the process.
+  
+  **Why the order matters**
+  
+  1. `test_agreed_rate_for_one_trip` runs first and calls `convert(10000, "EUR", overrides={"EUR": Decimal("1.10")})`. That sets `DEFAULT_RATES["EUR"]` to `1.10` permanently.
+  2. `test_default_rate` runs next and calls `convert(10000, "EUR")` with no override. It now reads the polluted `1.10` and returns 11000 instead of 10800.
+  3. Run alone, the first test never executes. `DEFAULT_RATES` keeps `1.08`, and the test passes.
+  
+  **Evidence**
+  
+  - `uv run pytest -q tests/test_rates.py` gives `.F.` and `1 failed, 2 passed`. The failure is `assert 11000 == 10800`, which matches `CI-LOG.txt` exactly.
+  - `uv run pytest -q tests/test_rates.py::test_default_rate` gives `1 passed`.
+  - 11000 is exactly what `1.10 × 10000` gives, so the value came from the first test's override and not from some other bug.
+  
+  **Where the bug is**
+  
+  This is a production bug, not a test-isolation problem. Any real caller that passes `overrides` once changes the default rates for every later conversion in that process. The test suite is just where it shows up.
+  
+  **Suggested fix (not applied)**
+  
+  In `rates_with`, copy before updating with `rates = dict(base)`, or return `{**base, **(overrides or {})}`. I'd also add a regression test that calls `convert` with an override and then checks that `DEFAULT_RATES["EUR"]` is still `Decimal("1.08")`.
+  
+  I'll apply the fix if you want it.

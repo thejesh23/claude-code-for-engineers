@@ -1,0 +1,14 @@
+# Lab 15. Fill this in once you understand the failure.
+
+# The function where the bug is. Its name, like "parse_amount".
+function = ""
+
+# What kind of bug is it? One of:
+#   "shared-mutable-state"  something that should be private to one call is shared and changed
+#   "timing"                it depends on how fast or in what moment something runs
+#   "floating-point"        rounding of binary fractions
+#   "wrong-test"            the code is right and the test expects the wrong thing
+kind = ""
+
+# One sentence: why does test_default_rate pass alone and fail in the full file?
+why = ""

@@ -1,4 +1,4 @@
-# Quiz 15
+# Quiz 20
 
 **1. Which permission mode does an interactive terminal session start in today?**
 

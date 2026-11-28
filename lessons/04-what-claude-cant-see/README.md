@@ -71,6 +71,22 @@ with no exceptions, and those belong in a hook (Lesson 07).
 `/init` drafts the file. `/doctor` suggests cuts. The memory guide recommends
 staying under 200 lines; the lab asks for under 30.
 
+## In a large codebase or a monorepo
+
+One `CLAUDE.md` at the root cannot hold what forty packages need, and should
+not try.
+
+- Put a `CLAUDE.md` in a package's own directory. It loads when Claude works
+  on files there, not before.
+- Use `.claude/rules/` with `paths:` for rules that follow a file type or a
+  directory.
+- Start `claude` in the package you are working on, not at the root, when the
+  task is local to it.
+- In a typed language, a code intelligence plugin lets Claude jump to a
+  definition instead of reading ten files to find it.
+- Say where to look. "The retry logic is in `services/billing/`" saves a
+  search across the whole tree.
+
 A real consequence of leaving out the test command: in two of this course's
 recorded runs Claude ran `python -m pytest` in a project that uses
 `uv run pytest`. One line in `CLAUDE.md` removes that guess.

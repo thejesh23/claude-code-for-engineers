@@ -1,5 +1,6 @@
 """Every lab's check must fail on the starting state and pass on the reference solution."""
 
+import importlib.util
 import shutil
 import sys
 from pathlib import Path
@@ -20,7 +21,20 @@ def started(tmp_path: Path, number: str) -> Path:
     if (folder / "start").is_dir():
         lab.overlay(folder / "start", work)
     shutil.copyfile(folder / "LAB.md", work / "LAB.md")
+    lab.run_setup(folder, work)
     return work
+
+
+def solve(number: str, work: Path) -> None:
+    """Lay the reference solution over the lab, or run its apply.py when files alone can't do it."""
+    solution = lab.HELD_OUT / "solutions" / number
+    if (solution / "apply.py").is_file():
+        spec = importlib.util.spec_from_file_location(f"apply_{number}", solution / "apply.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.apply(work)
+    else:
+        lab.overlay(solution, work)
 
 
 @pytest.mark.parametrize("number", NUMBERS)
@@ -40,7 +54,7 @@ def test_check_fails_before_the_work_is_done(tmp_path, number):
 @pytest.mark.parametrize("number", NUMBERS)
 def test_check_passes_on_the_reference_solution(tmp_path, number):
     work = started(tmp_path, number)
-    lab.overlay(lab.HELD_OUT / "solutions" / number, work)
+    solve(number, work)
     failed = [f"{r.name}: {r.hint}" for r in lab.run_checks(number, work) if not r.ok]
     assert not failed, "\n".join(failed)
 

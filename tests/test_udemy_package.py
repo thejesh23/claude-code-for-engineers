@@ -29,7 +29,7 @@ def test_sections_follow_the_curriculum():
     sections = up.parse_sections((ROOT / "CURRICULUM.md").read_text(), ROOT / "lessons")
     assert [s.title for s in sections][0] == "The loop"
     lectures = [lec for s in sections for lec in s.lectures]
-    assert [lec.number for lec in lectures] == list(range(1, 16))
+    assert [lec.number for lec in lectures] == list(range(1, 21))
     assert all(lec.folder.startswith(f"{lec.number:02d}-") for lec in lectures), "lecture numbers match lesson numbers"
     assert all(len(lec.title) <= up.LECTURE_TITLE_MAX for lec in lectures)
 

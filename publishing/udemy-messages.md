@@ -8,7 +8,7 @@ Each at most 1,000 characters. No links. Paste into Course messages, click
 Welcome. This course is short on video and long on practice, so here is how to get the most from it.
 
 1. Clone the course repository (thejesh23/claude-code-for-engineers on GitHub) and run the setup from Lecture 1.
-2. Watch a lecture, then do its lab straight away. Lectures are 2 to 3 minutes. Labs are 20 to 40 minutes. The labs are the course.
+2. Watch a lecture, then do its lab straight away. Lectures are 2 to 3 minutes. Labs are 20 to 45 minutes. The labs are the course.
 3. Run the check before you believe you are done. It runs cases the agent never saw.
 4. When a check says "not yet", read its hint, then read your diff. Don't ask Claude to "make the check pass".
 
@@ -22,8 +22,8 @@ You finished. If you did the labs, you have now caught an agent guessing a rule,
 
 Two things to do next:
 
-1. The capstone in Lecture 14: one real change in a repository you care about, with the checklist. You are the check now.
-2. Come back in two weeks. Lecture 15 is replaced every 15 days with what changed in Claude Code.
+1. The capstone in Lecture 19: one real change in a repository you care about, with the checklist. You are the check now.
+2. Come back in two weeks. Lecture 20 is replaced every 15 days with what changed in Claude Code.
 
 If you found something in the course that is out of date or wrong, open an issue on the course repository. That helps every learner after you.
 

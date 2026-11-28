@@ -50,6 +50,23 @@ is the word from Lesson 07. Don't build on it alone.
 The first two are judgments. The next three are enforced. The last is the
 one this course has been training.
 
+## Dependencies are untrusted input too
+
+An agent that can run `pip install` or `npm install` can add code to your
+project that nobody on your team has read.
+
+- **Names that don't exist.** A model can suggest a package that sounds right
+  and isn't real. Attackers register such names. Before a new dependency goes
+  in, open its page: who publishes it, how old it is, how many people use it.
+- **Names that are almost right.** `reqeusts` is not `requests`.
+- **Install scripts.** Installing a package can run its code on your machine,
+  with your permissions, before you have imported anything.
+- **Version drift.** "Upgrade the dependencies" is a large, quiet change.
+  Read the lock file's diff like any other diff.
+
+Make adding a dependency a decision a person takes. An `ask` rule does it:
+`"ask": ["Bash(pip install *)", "Bash(uv add *)", "Bash(npm install *)"]`.
+
 ## Habits
 
 - Keep secrets out of the working directory when you can, and deny-read them

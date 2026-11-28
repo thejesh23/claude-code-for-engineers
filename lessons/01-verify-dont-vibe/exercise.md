@@ -11,6 +11,6 @@
 
 4. Write down, for yourself, one time an AI tool gave you code that looked
    right and wasn't. Which of the four causes was it? Keep the note. You
-   will look at it again in Lesson 14.
+   will look at it again in Lesson 19.
 
 There is no graded lab for this lesson. The first one is in Lesson 02.

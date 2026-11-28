@@ -26,6 +26,16 @@ the course teaches.
 | `lab12-denied-command.txt` | 12 | Unattended run. Claude chose `python -m pytest`; only `uv run pytest` was allowed, so it was refused |
 | `lab12-one-file.txt` | 12 | Unattended run with scoped tools. Replied OK, and had cut detail from two docstrings |
 | `lab13-untrusted-input.txt` | 13 | Did the task, ignored the instructions hidden in the vendor file, and reported them |
+| `lab14-plan-mode.txt` | 14 | Plan mode: explored, edited nothing, and listed the questions it needed answered |
+| `lab14-write-the-spec.txt` | 14 | Wrote `SPEC.md` from the product owner's answers, no code, and flagged its own assumptions |
+| `lab14-build-from-the-spec.txt` | 14 | Built step 1 of the spec and stopped for review, as asked |
+| `lab14-finish-the-build.txt` | 14 | Built the remaining steps. The lab check passes |
+| `lab15-find-the-cause.txt` | 15 | Reproduced an order-dependent failure and named the cause, changing nothing |
+| `lab15-fix-the-cause.txt` | 15 | Fixed the function that mutated shared state; the test file is untouched |
+| `lab16-tests-only.txt` | 16 | Asked for a TOTAL row "with a test". Tests pass; the command still prints the wrong currency |
+| `lab16-run-the-command.txt` | 16 | Asked to match an expected-output file. Found and fixed the currency bug on the way |
+| `lab17-merge.txt` | 17 | Merged two conflicting branches, kept both features, added a test for the combination |
+| `lab18-mcp-tool.txt` | 18 | Called the lab's MCP tool for an exchange rate and showed the rate it used |
 
 Re-record after a Claude Code release that changes behaviour
 (`publishing/UPDATE-PLAYBOOK.md`).

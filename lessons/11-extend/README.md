@@ -81,7 +81,8 @@ claude mcp add --transport http notion https://mcp.notion.com/mcp
 ```
 
 Connected servers add their tool names and instructions to every session.
-Turn off the ones you are not using, under `/mcp`.
+Turn off the ones you are not using, under `/mcp`. Lab 18 connects a real
+server and reads its code first.
 
 ## Trust
 

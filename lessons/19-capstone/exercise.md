@@ -1,4 +1,4 @@
-# Exercise 14: The capstone
+# Exercise 19: The capstone
 
 1. Choose a repository and a small, real change.
 2. Copy the checklist from the lesson into `capstone.md` in your notes.

@@ -1,4 +1,4 @@
-# Lesson 14: Capstone: a real change in a repository you care about
+# Lesson 19: Capstone: a real change in a repository you care about
 
 **Time:** 2 minute video · 2 to 4 hours
 **You'll need:** a repository of your own, or one you contribute to
@@ -28,6 +28,8 @@ Copy this into a file and tick it as you go.
       wasn't, I made one first. (05)
 - [ ] I wrote down what Claude can't see: the decisions, the constraints,
       the command that runs the check. (04)
+- [ ] For a feature: there is a short spec with what is out of scope, and
+      steps I can review one at a time. (14)
 - [ ] I am on a branch, with a clean tree. (09)
 
 **During**
@@ -35,6 +37,7 @@ Copy this into a file and tick it as you go.
 - [ ] I watched the first minute. (02, 09)
 - [ ] For a bug: a failing test came before the fix. (05)
 - [ ] I asked for evidence: commands and output. (05)
+- [ ] For a failure I didn't understand: the cause came before the fix. (15)
 - [ ] When it went wrong twice, I cleared and re-prompted. (09)
 
 **After**
@@ -42,6 +45,7 @@ Copy this into a file and tick it as you go.
 - [ ] I read the diff: tests first, then size, then code, then the claim. (06)
 - [ ] A reviewer that didn't write it looked at it: `/code-review` or a
       read-only subagent. (06, 11)
+- [ ] I ran the real thing, not only its tests. (16)
 - [ ] `git status` shows nothing I didn't ask for. (13)
 - [ ] The pull request description is mine, short, and every sentence is
       checkable. (10)

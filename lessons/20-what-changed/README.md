@@ -1,7 +1,7 @@
-# Lesson 15: What changed: checked against Claude Code 2.1.332
+# Lesson 20: What changed: checked against Claude Code 2.1.332
 
 **Time:** 2 minute video
-**Checked on:** 2026-11-27 · **Next check due:** 2026-12-12
+**Checked on:** 2026-11-28 · **Next check due:** 2026-12-13
 
 This lesson is replaced every 15 days. It says which version of Claude Code
 the course was last checked against, what changed in the tool since the
@@ -11,10 +11,10 @@ changed because of it.
 ## This edition
 
 - **Version checked:** 2.1.332 (released 2026-11-25).
-- **Facts checked:** 26 claims in [`course-facts.toml`](../../course-facts.toml),
-  each against the documentation page it came from. All 26 hold.
-- **Recordings:** all twelve in [`recordings/`](../../recordings/) were made
-  with 2.1.332 on 2026-11-27.
+- **Facts checked:** 41 claims in [`course-facts.toml`](../../course-facts.toml),
+  each against the documentation page it came from. All 41 hold.
+- **Recordings:** all 22 in [`recordings/`](../../recordings/) were made
+  with 2.1.332 on 2026-11-27 and 2026-11-28.
 
 ## What to know if you learned Claude Code earlier
 
@@ -32,7 +32,7 @@ These are the changes that most often make older tutorials wrong:
 ## New in 2.1.332 that touches the course
 
 - **Skills from MCP servers (beta).** They show as `server:skill` in the `/`
-  menu. Relevant to Lesson 11 and to Lesson 13: a connected server can now
+  menu. Relevant to Lessons 11, 13 and 18: a connected server can now
   bring instructions as well as tools. Review a server before you connect it.
 - **A `PreSkillShellCommand` hook event** can refuse a skill's inline shell
   commands as it loads. One more place to enforce a rule (Lesson 07).

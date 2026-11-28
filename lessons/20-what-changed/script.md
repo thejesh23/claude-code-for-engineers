@@ -7,7 +7,7 @@ visual: slide
 layout: title
 title: What changed
 bullets:
-- Checked against Claude Code 2.1.332, on 27 November 2026.
+- Checked against Claude Code 2.1.332, on 28 November 2026.
 
 > This last lecture is replaced every fifteen days. It tells you which
 > version of {Claude Code|Clawd Code} the course was checked against, and
@@ -21,10 +21,10 @@ code:
 $ claude --version
 2.1.332 (Claude Code)
 $ uv run tools/freshness.py
-- Course last checked against Claude Code 2.1.332 on 2026-11-27
+- Course last checked against Claude Code 2.1.332 on 2026-11-28
 - Installed here: 2.1.332
 - Releases since the last check: 0
-- Facts checked: 26, changed: 0
+- Facts checked: 41, changed: 0
 Every fact still matches the documentation.
 ```
 
@@ -32,7 +32,7 @@ Every fact still matches the documentation.
 > two.
 
 > A script in the repository checks every fact in the course against the
-> documentation page it came from. Twenty-six facts. All of them hold. You
+> documentation page it came from. Forty-one facts. All of them hold. You
 > can run it yourself.
 
 ## Scene 3: Then and now
@@ -72,10 +72,10 @@ bullets:
 ## Scene 5: See you in fifteen days
 visual: slide
 layout: title
-title: Next check: 12 December 2026
+title: Next check: 13 December 2026
 bullets:
 - Found something out of date? Open an issue.
 
-> The next check is due on the twelfth of December. If you find something
+> The next check is due on the thirteenth of December. If you find something
 > out of date before then, open an issue on the course repository. That is a
 > real contribution.

@@ -1,0 +1,68 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-28
+# Command: claude -p "…" --permission-mode plan --max-turns 20
+# Turns: 3   Seconds: 22
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Plan how to add the member statement that LAB.md asks for. Do not edit anything.
+
+⏺ Bash(cat LAB.md && git ls-files | head -50)
+  ⎿ # Lab 14: Plan a feature before you build it
+    The request, from product, in full:
+    > People keep asking what they personally owe and why. Can we give one
+    > member a statement?
+    That is all it says. Don't build yet.
+    … 40 more lines
+
+⏺ Bash(cat README.md ledgerly/cli.py ledgerly/ledger.py ledgerly/split.py ledgerly/settle.py ledgerly/money.py ledgerly/report.py ledgerly/__main__.py data/trip.csv; head -40 tests/test_cli.py tests/test_settle.py)
+  ⎿ # Ledgerly
+    A small command-line tool that splits shared expenses and works out who owes
+    whom. It is the practice codebase for the course: about 300 lines, with tests,
+    a legacy corner, and a few problems nobody has found yet.
+    ```bash
+    … 301 more lines
+
+⏺ I haven't edited anything. The product owner's answers aren't in the repo, so the plan has an interview step first.
+  
+  ## What I found
+  
+  - `ledgerly/statement.py` doesn't exist yet. Nothing else in the repo depends on it.
+  - `ledger.balances()` already computes `paid − share`. It does it inline, so no per-expense share is exposed. `statement()` should call `split.split_even(expense.amount, list(expense.members))` and read the member's entry. That way the leftover cents land on the same people as in `balances`, and `net` always equals `balances(ledger)[member]`.
+  - `cli.py` has a fixed `choices` list for `command` and loads and validates the CSV before it dispatches. Adding `statement` means adding that choice and a `--member` option, plus one `elif` branch. It should use `format_money(..., ledger.currency)`.
+  - `balances()` says "always in USD" in its docstring. That is stale, because everything is in minor units of `ledger.currency`. I'll check this and avoid hardcoding USD in the statement.
+  - The tests call `main([...])` with `capsys`, as in `tests/test_cli.py`. I'll follow that pattern.
+  
+  ## Step 1: Interview (before any code)
+  
+  I'd ask you the questions below, and you'd answer from the exercise page. Each one changes the spec.
+  
+  1. **Member not in the ledger:** is that an error (exit 2, `ledgerly: ...` on stderr) or an empty statement?
+  2. **Member who paid but shares nothing, or shares but never paid:** do both still get a statement, with `paid` and `share` of zero where they apply?
+  3. **Expenses where the member paid but isn't in `members`:** do they show as a line? The fixed contract says `lines` has only expenses the member shares, so I'd assume no. `paid` still counts them.
+  4. **Name matching:** exact or case-insensitive? Does `--member Ben` work?
+  5. **Output format:** the line layout, the labels for paid, share and net, and how a negative `net` reads ("owes" or "-$x"). Should the lines show the payer?
+  6. **`--member` missing:** an error, or print every member?
+  7. **Currency and `--currency`:** does it behave like the other commands?
+  8. **Settle-up:** is "what they personally owe" just `net`, or should the statement also list who they pay?
+  
+  ## Step 2: Write `SPEC.md`
+  
+  It has the goal, behaviour, out-of-scope items, a "done" definition, and numbered steps. Out of scope: `report.py`, `legacy/`, `migrations/`, changing `balances`/`settle` output, multiple-member statements (unless the interview says otherwise). You review it before any build starts.
+  
+  ## Step 3: Build one step at a time, running `uv run pytest` after each
+  
+  1. `statement.py` with a frozen `Statement` dataclass (`member`, `paid`, `share`, `net`, `lines` as a tuple of `(note, share)`) and `statement(ledger, member)`. Tests in `tests/test_statement.py` use the `trip.csv` numbers.
+  2. Edge-case tests:
+     - **Uneven split:** 61.30 over 3 people.
+     - **Order of lines:** it follows the ledger.
+     - **A payer who isn't in `members`.**
+     - **An unknown member.**
+     - **Invariant:** `net == balances(ledger)[member]` for every member.
+  3. The CLI: add `statement` to `choices`, add `--member`, add the output formatting, and add `test_cli.py` cases for the happy path and the error paths.
+  4. A README row for `statement.py`, then a final full test run.
+  
+  ## Verification
+  
+  - `uv run pytest` passes.
+  - `python -m ledgerly statement data/trip.csv --member ben` gives totals that match `python -m ledgerly balances data/trip.csv`.
+  
+  Start with step 1. Send me the product owner's answers to the questions above.
