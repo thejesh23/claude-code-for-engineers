@@ -394,7 +394,7 @@ def scene_frames(scene: Scene, lesson_title: str, lesson_dir: Path | None = None
         kicker = f'<span class="count">{scene.number:02} / {total:02}</span>{kicker}'
         marks = ("done" if n < scene.number else "now" if n == scene.number else "" for n in range(1, total + 1))
         progress = '<div class="progress">' + "".join(f'<i class="{m}"></i>' for m in marks) + "</div>"
-    brand = f"<b>First Python Contribution</b> · {html.escape(lesson_title)}"
+    brand = f"<b>Claude Code for Engineers</b> · {html.escape(lesson_title)}"
     return [
         f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>"
         f"<div class='kicker'>{kicker}</div><div class='frame'>{_body(scene, beat, lesson_dir)}</div>"

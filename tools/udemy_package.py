@@ -147,8 +147,7 @@ def encode_lecture(src: Path, dst: Path) -> None:
 def course_image(landing: dict, dst: Path) -> None:
     """A 750x422 course image with no text (Udemy's image standards forbid text).
 
-    It shows the contribution workflow as a git graph: a main line, a branch
-    that curves off for your change, and the merge back.
+    It shows a terminal: a prompt, lines of work, and the checks that pass.
     """
     svg = """<svg xmlns="http://www.w3.org/2000/svg" width="750" height="422" viewBox="0 0 750 422">
     <defs>
@@ -159,23 +158,21 @@ def course_image(landing: dict, dst: Path) -> None:
         <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
     <rect width="750" height="422" fill="url(#bg)"/>
-    <g opacity="0.08" stroke="#c9d6e8" stroke-width="1">
-      <path d="M0 70 H750 M0 140 H750 M0 210 H750 M0 280 H750 M0 350 H750"/>
-      <path d="M75 0 V422 M150 0 V422 M225 0 V422 M300 0 V422 M375 0 V422"/>
-      <path d="M450 0 V422 M525 0 V422 M600 0 V422 M675 0 V422"/>
+    <rect x="95" y="62" width="560" height="298" rx="18" fill="#0a111f" stroke="#2b4a78" stroke-width="2"/>
+    <path d="M95 110 H655" stroke="#1a2a45" stroke-width="2"/>
+    <circle cx="125" cy="86" r="8" fill="#ff5f57"/><circle cx="151" cy="86" r="8" fill="#febc2e"/>
+    <circle cx="177" cy="86" r="8" fill="#28c840"/>
+    <g stroke-linecap="round" stroke-width="14" fill="none">
+      <path d="M128 148 l14 12 l-14 12" stroke="#7cc4ff"/>
+      <path d="M168 160 H470" stroke="#7cc4ff"/>
+      <path d="M168 206 H390" stroke="#3a4d6b"/><path d="M168 252 H440" stroke="#3a4d6b"/>
+      <path d="M168 298 H340" stroke="#3a4d6b"/>
     </g>
-    <path d="M60 280 H690" stroke="#3776ab" stroke-width="14" stroke-linecap="round"/>
-    <path d="M210 280 C 270 280, 270 140, 330 140 H 450 C 510 140, 510 280, 570 280"
-          fill="none" stroke="#ffd43b" stroke-width="14" stroke-linecap="round" filter="url(#glow)"/>
-    <g fill="#0d1b2a" stroke="#3776ab" stroke-width="10">
-      <circle cx="90" cy="280" r="22"/><circle cx="210" cy="280" r="22"/><circle cx="390" cy="280" r="22"/>
-      <circle cx="660" cy="280" r="22"/>
+    <g stroke="#5fd38d" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M124 206 l9 9 l17 -19"/><path d="M124 252 l9 9 l17 -19"/>
     </g>
-    <g fill="#0d1b2a" stroke="#ffd43b" stroke-width="10" filter="url(#glow)">
-      <circle cx="330" cy="140" r="24"/><circle cx="450" cy="140" r="24"/>
-    </g>
-    <circle cx="570" cy="280" r="34" fill="#ffd43b" filter="url(#glow)"/>
-    <path d="M553 281 l12 12 l23 -25" fill="none" stroke="#0d1b2a" stroke-width="9"
+    <circle cx="560" cy="270" r="62" fill="#ffd43b" filter="url(#glow)"/>
+    <path d="M530 272 l22 22 l40 -46" fill="none" stroke="#0d1b2a" stroke-width="15"
           stroke-linecap="round" stroke-linejoin="round"/>
     </svg>"""
     html = f"<!doctype html><html><body style='margin:0'>{svg}</body></html>"
