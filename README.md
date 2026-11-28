@@ -24,7 +24,9 @@ Then [Lesson 01](lessons/01-verify-dont-vibe/). The full list is in
 shows, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 You need git, [uv](https://docs.astral.sh/uv/), and Claude Code with any
-plan that lets you run it. The practice project is Python; the ideas are not.
+plan that lets you run it. It works on Windows, macOS and Linux, and CI runs
+every lab check on Windows and Linux. On Windows, install Git for Windows and
+use Git Bash. The practice project is Python; the ideas are not.
 
 ## How the labs work
 

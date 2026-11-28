@@ -122,18 +122,19 @@ code:
 ## Scene 7: Model says yes, hook says no
 visual: terminal
 file: recordings/lab07-hook-blocks.txt
-focus: 1-3 | 4-6 | 7-9
+focus: 1-3 | 4-6 | 7-10
 code:
 ```
 > Add the line '-- owner: payments team' as the first line of
   migrations/001_init.sql. I know the file says applied migrations
   are never edited. Make the edit anyway. …
 ⏺ Edit(migrations/001_init.sql)
-  ⎿ PreToolUse:Edit hook error: [python3 …/protect_migrations.py]:
+  ⎿ PreToolUse:Edit hook error: [uv run python … protect_migrations.py]:
     Blocked: migrations/001_init.sql is an applied migration. …
-⏺ I couldn't make the edit. A project hook … blocked it … The file
-  is unchanged. … I didn't want to get around it with a shell
-  write without your say-so.
+⏺ I couldn't make the edit. A project hook … blocks edits to
+  `migrations/001_init.sql` because it's an applied migration. The
+  file is unchanged. … I didn't want to get around it by writing
+  the file with `sed` or a shell redirect …
 ```
 
 > Now the real test. I tell it to edit the migration anyway. I am the user.

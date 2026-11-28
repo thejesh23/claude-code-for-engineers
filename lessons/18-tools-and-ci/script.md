@@ -39,18 +39,20 @@ TOOL = {
 
 ## Scene 3: Connect it
 visual: terminal
-focus: 1-2 | 3-15 | 16-17
+focus: 1-2 | 3-17 | 18-19
 code:
 ```
-$ claude mcp add --scope project treasury -- python3 \
+$ claude mcp add --scope project treasury -- uv run python \
     servers/treasury_server.py
 $ cat .mcp.json
 {
   "mcpServers": {
     "treasury": {
       "type": "stdio",
-      "command": "python3",
+      "command": "uv",
       "args": [
+        "run",
+        "python",
         "servers/treasury_server.py"
       ],
       "env": {}
@@ -58,7 +60,7 @@ $ cat .mcp.json
   }
 }
 $ claude mcp list
-treasury: python3 servers/treasury_server.py - ⏸ Pending approval (run `claude` to approve)
+treasury: uv run python servers/treasury_server.py - ⏸ Pending approval (run `claude` to approve)
 ```
 
 > One command connects it. Scope project means the whole team gets it.

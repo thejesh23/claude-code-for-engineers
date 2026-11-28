@@ -62,6 +62,10 @@ bullets:
 ## Scene 4: Set up
 visual: terminal
 focus: 1-2 | 3-4 | 5-7
+notes:
+- On Windows: install Git for Windows, and type these in Git Bash
+- Any recent version of Claude Code
+- uv installs Python for you
 code:
 ```
 $ git clone https://github.com/thejesh23/claude-code-for-engineers
@@ -73,7 +77,9 @@ $ uv run pytest -q practice
 25 passed in 0.09s
 ```
 
-> Let's set up. Clone the course repository, and go into it.
+> Let's set up. It is the same on Windows, Mac and Linux. On Windows, install
+> Git for Windows first, and type the commands in Git Bash. Clone the course
+> repository, and go into it.
 
 > Check that {Claude Code|Clawd Code} is installed. Any recent version is
 > fine. The course says which version it was last checked against.

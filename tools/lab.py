@@ -56,12 +56,12 @@ def overlay(source: Path, target: Path, keep: str = "") -> list[str]:
             continue
         (target / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target / relative)
-        copied.append(str(relative))
+        copied.append(relative.as_posix())
     return copied
 
 
 def shown(path: Path) -> str:
-    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
 
 
 def git(*args: str) -> subprocess.CompletedProcess[str]:

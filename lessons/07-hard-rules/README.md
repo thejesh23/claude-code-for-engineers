@@ -97,6 +97,10 @@ Two things to know:
 - If a Stop hook blocks eight times in a row with no tool call between, Claude
   Code ends the turn anyway.
 
+On Windows, hook commands like these run in Git Bash, so Git for Windows has
+to be installed. `uv run python` is used here, and not `python3`, because it
+exists on every system the course supports.
+
 You don't have to write hooks by hand. "Write a hook that blocks edits to
 the migrations folder" works as a prompt, and `/hooks` shows the result.
 

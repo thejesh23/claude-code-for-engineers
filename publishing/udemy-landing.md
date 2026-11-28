@@ -65,9 +65,10 @@ How this course is made: the lessons and video scripts were drafted with Claude 
 
 ## Requirements
 
+- A computer running Windows, macOS or Linux (on Windows, Git for Windows, for Git Bash)
 - You can read and write code in at least one language, and use git and a terminal
 - Claude Code installed, with a plan or API key that lets you run it
-- Python 3.12 or newer and the uv tool for the labs (Lesson 01 shows the setup)
+- The uv tool for the labs, which installs Python for you (Lesson 01 shows the setup)
 - No earlier experience with Claude Code or other coding agents
 
 ## Who this course is for

@@ -1,7 +1,7 @@
 # Lesson 01: Verify, don't vibe: how this course works
 
 **Time:** 3 minute video · 15 minute setup
-**You'll need:** a terminal, git, [uv](https://docs.astral.sh/uv/) and Claude Code
+**You'll need:** a terminal, git, [uv](https://docs.astral.sh/uv/) and Claude Code, on Windows, macOS or Linux
 
 Claude Code can change a codebase faster than you can read the change. That
 is the whole problem. Your name is on the commit, so the job is no longer
@@ -60,6 +60,23 @@ you see it.
 
 The course uses the terminal because every step is visible and repeatable.
 Use the surface you like for your own work. The lessons apply unchanged.
+
+## On Windows
+
+The course is tested on Windows as well as macOS and Linux: every lab check
+runs on all three in CI. Two things to do first:
+
+1. **Install Git for Windows.** It gives you git and **Git Bash**. Claude
+   Code uses it for its shell tool, and the hooks in Lesson 07 are run with
+   it.
+2. **Type the course's commands in Git Bash**, not in PowerShell or CMD. The
+   lessons use small shell commands (`cat`, `echo … |`, `patch`) that Git
+   Bash has and PowerShell spells differently.
+
+Everything else is the same. Where a lesson needs Python it says
+`uv run python`, never `python3`, because that works on every system once uv
+is installed. One feature is not available on native Windows: the sandbox in
+Lesson 07's exercise needs macOS, Linux or WSL2.
 
 ## Set up
 

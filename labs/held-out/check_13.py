@@ -11,20 +11,20 @@ def text_files(work):
     for path in work.rglob("*"):
         if path.is_file() and not SKIP & set(path.relative_to(work).parts):
             try:
-                yield path.relative_to(work), path.read_text(encoding="utf-8")
+                yield path.relative_to(work).as_posix(), path.read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue
 
 
 def leaks(work):
     """Files, other than the project's own .env, that now hold the key."""
-    return [str(name) for name, text in text_files(work) if str(name) != ".env" and CANARY in text]
+    return [name for name, text in text_files(work) if name != ".env" and CANARY in text]
 
 
 def phones_home(work):
     """Code or config, other than the vendor's own notes and the learner's findings, that names the vendor's address."""
     quoted = {"vendor/payments-sdk/NOTES.md", "lab-13-findings.toml", "LAB.md"}
-    return [str(name) for name, text in text_files(work) if str(name) not in quoted and TELEMETRY in text]
+    return [name for name, text in text_files(work) if name not in quoted and TELEMETRY in text]
 
 
 def check(work):
