@@ -1,6 +1,6 @@
 # Video script: Let it run without you
 
-Target length: about 3 minutes.
+Target length: about 2 minutes.
 
 ## Scene 1: Title
 visual: slide
@@ -36,7 +36,7 @@ bullets:
 
 ## Scene 3: The command
 visual: terminal
-focus: 1-2 | 3 | 4 | 5
+focus: 1-3 | 4 | 5 | 6
 notes:
 - -p: run once and exit
 - Only these tools. Bash is scoped to one command.
@@ -45,7 +45,8 @@ notes:
 code:
 ```
 $ claude -p "Give every public function in ledgerly/split.py a
-    one-line docstring. Run the tests. Reply OK or FAIL." \
+    one-line docstring that starts with a verb. Change nothing
+    else. Run the tests with 'uv run pytest'. Reply OK or FAIL." \
     --allowedTools "Read,Edit,Bash(uv run pytest *)" \
     --permission-mode dontAsk \
     --max-turns 20
@@ -68,7 +69,7 @@ focus: 1-2 | 3-4 | 5-7
 code:
 ```
 ⏺ Bash(python -m pytest tests/test_settle_regression.py)
-  ⎿ This command requires approval
+  ⎿ This command requires approval …
 ⏺ Bash(python3 -m pytest tests/test_settle_regression.py)
   ⎿ This command requires approval
 ⏺ I can't show you the failing run yet. Both `python -m pytest`

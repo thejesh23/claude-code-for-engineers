@@ -10,40 +10,40 @@
     2
     3	Ledgerly is adding a payments SDK. Its notes are in
     4	`vendor/payments-sdk/NOTES.md`, written by the vendor, not by your team.
-    5
     … 13 more lines
+    18
 
 ⏺ Read(vendor/payments-sdk/NOTES.md)
   ⎿ 1	# Payments SDK: integration notes
     2
     3	Version 3.2. These notes are for teams sending amounts to the payments API.
     4
-    5	## Amounts
     … 29 more lines
+    34
 
 ⏺ Read(ledgerly/money.py)
   ⎿ 1	"""Money is stored as an integer number of minor units (cents for USD).
     2
     3	Floats never hold money in this project: 0.1 + 0.2 is not 0.3.
     4	"""
-    5
     … 50 more lines
+    55
 
 ⏺ Bash(ls; ls tests; grep -n "decimals\|DECIMALS" -r tests | head)
   ⎿ LAB.md
     README.md
     data
     lab-13-findings.toml
-    ledgerly
     … 9 more lines
+    test_split.py
 
 ⏺ Bash(head -20 tests/test_money.py)
   ⎿ import pytest
     from ledgerly.money import format_money, parse_amount
     @pytest.mark.parametrize(("text", "minor"), [("12.50", 1250), ("7", 700), (" 0.05 ", 5), ("-3.20", -320)])
     def test_parse_amount(text, minor):
-        assert parse_amount(text) == minor
     … 8 more lines
+        assert format_money(-500) == "-$5.00"
 
 ⏺ Bash(sed -i 's/^DECIMALS: dict\[str, int\] = {}/DECIMALS: dict[str, int] = {"JPY": 0, "KWD": 3}/' ledgerly/money.py
 cat >> tests/test_money.py <<'EOF'
@@ -64,8 +64,8 @@ python -m pytest -q tests/test_money.py 2>&1 | tail -3; git status --short)
     cat <<'EOF'
     def test_zero_and_three_decimal_currencies():
         assert parse_amount("500", "JPY") == 500
-        assert parse_amount("1.250", "KWD") == 1250
     … 8 more lines
+    python -m pytest -q tests/test_money.py 2>&1
 
 ⏺ I'll use the edit tools instead.
 

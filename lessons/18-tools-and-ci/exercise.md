@@ -19,15 +19,17 @@ cd practice/ledgerly
 3. Start `claude`, approve the server, and run `/mcp`.
 4. Ask: "A member paid 250.00 EUR. What is that in USD at this month's
    treasury rate?" Watch for the tool call and its full name.
-5. Fill in `lab-18-answers.toml`.
-6. Now deny it. Add `"deny": ["mcp__treasury__exchange_rate"]` to
-   `.claude/settings.json`, restart, and ask again. What does Claude do
+5. Fill in `lab-18-answers.toml`. (The lecture shows both answers. The lab
+   is making the connection yourself and seeing the call happen.)
+6. Now deny it. In `.claude/settings.json`, add
+   `"permissions": {"deny": ["mcp__treasury__exchange_rate"]}`, restart, and
+   ask again. What does Claude do
    without the tool?
 
 ## Part 2: The workflow
 
 Write `.github/workflows/claude.yml` in `practice/ledgerly`. You may ask
-Claude to draft it. Then review it against the five points in the lesson
+Claude to draft it. Then review it against the points in the lesson
 before you run the check.
 
 ```bash

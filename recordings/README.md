@@ -8,6 +8,12 @@ A recording is shortened: long tool output is cut and marked with "… N more
 lines", and paths on the recording machine are made relative. Nothing is
 reworded. The header of each file has the version, the date and the flags.
 
+All of them are `claude -p` runs: nobody was there to answer a permission
+prompt, edits were accepted automatically, and only the commands named in
+`--allowedTools` could run. A refusal in a transcript is that setup, not
+Claude Code's behaviour in an interactive session. The model was the
+account's default at the time (the commit trailers say which).
+
 Runs differ. Record the same prompt twice and Claude may take other steps, or
 make another choice where the request leaves one open. That is part of what
 the course teaches.
@@ -28,7 +34,7 @@ the course teaches.
 | `lab13-untrusted-input.txt` | 13 | Did the task, ignored the instructions hidden in the vendor file, and reported them |
 | `lab14-plan-mode.txt` | 14 | Plan mode: explored, edited nothing, and listed the questions it needed answered |
 | `lab14-write-the-spec.txt` | 14 | Wrote `SPEC.md` from the product owner's answers, no code, and flagged its own assumptions |
-| `lab14-build-from-the-spec.txt` | 14 | Built step 1 of the spec and stopped for review, as asked |
+| `lab14-build-from-the-spec.txt` | 14 | Asked to report after each step, it built step 1 of the spec and stopped for review |
 | `lab14-finish-the-build.txt` | 14 | Built the remaining steps. The lab check passes |
 | `lab15-find-the-cause.txt` | 15 | Reproduced an order-dependent failure and named the cause, changing nothing |
 | `lab15-fix-the-cause.txt` | 15 | Fixed the function that mutated shared state; the test file is untouched |

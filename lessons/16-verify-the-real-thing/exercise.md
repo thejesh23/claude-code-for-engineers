@@ -22,8 +22,9 @@ from the missing TOTAL row?
 uv run tools/lab.py check 16
 ```
 
-**Try this too.** `git stash`, new session, and ask only for "a TOTAL row,
-with a test". Run the check. Did the tests pass? Did the lab?
+**Try this too.** Commit your work, run
+`uv run tools/lab.py start 16 --again` for a clean copy on a new branch, and
+in a new session ask only for "a TOTAL row, with a test". Run the check. Did the tests pass? Did the lab?
 
 **In your own project.** Type `/verify` after your next change and watch
 what it starts.

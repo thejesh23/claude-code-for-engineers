@@ -1,6 +1,6 @@
 # Lesson 15: Debug what you don't understand
 
-**Time:** 3 minute video · 35 minute lab
+**Time:** 2 minute video · 35 minute lab
 **Lab:** `uv run tools/lab.py start 15`
 
 Lesson 05 started from a clean bug report. Real failures arrive as a red CI

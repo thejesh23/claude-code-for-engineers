@@ -1,6 +1,6 @@
 # Lesson 05: Give Claude a check to run
 
-**Time:** 3 minute video · 30 minute lab
+**Time:** 2 minute video · 30 minute lab
 **Lab:** `uv run tools/lab.py start 05`
 
 Claude stops when the work looks done. If nothing it can run tells it whether

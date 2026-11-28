@@ -29,9 +29,16 @@ def check(work):
         )
     )
     out.append(Check("CLAUDE.md says how to run the tests", "pytest" in text, "Add the exact test command."))
+    low = text.lower()
     out.append(Check(
-        "CLAUDE.md records the leftover decision", "payer" in text.lower(),
+        "CLAUDE.md records the leftover decision",
+        "payer" in low and bool(re.search(r"leftover|left over|remainder|rounds? down|rounding", low)),
         "A future session will not know who takes the leftover cent unless the file says so.",
+    ))  # fmt: skip
+    out.append(Check(
+        "CLAUDE.md records the rule about weights",
+        "weight" in low and bool(re.search(r"positive|zero|at least (1|one)|<= ?0|> ?0|valueerror", low)),
+        "The second decision from the meeting: which weights are allowed, and what happens otherwise.",
     ))  # fmt: skip
     out.append(Check(
         "CLAUDE.md doesn't shout", not SHOUTING.search(text),

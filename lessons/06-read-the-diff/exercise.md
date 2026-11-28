@@ -9,18 +9,21 @@ ls review/
 Six changes, `A` to `F`. Each has a request and the agent's closing report
 (`A.task.md`) and a diff (`A.diff`).
 
+The lecture walked through changes A and B. Treat those two as your warm-up,
+and make up your own mind about the other four.
+
 1. **Review all six yourself first**, in the reading order from the lesson.
    Write your verdicts in `lab-06-verdicts.toml`.
 2. Then get a second opinion on the two you were least sure of. Ask Claude
    to review the diff against the request with a subagent, correctness only.
-3. Where you and the reviewer disagree, apply the diff on a scratch branch
-   and find out:
+3. Where you and the reviewer disagree, apply the diff, try it, and take it
+   out again:
 
    ```bash
-   git switch -c scratch
    patch -p1 < review/B.diff
    uv run python -c "from ledgerly.money import parse_amount; print(parse_amount('2,000.00'))"
-   git switch - && git branch -D scratch
+   patch -R -p1 < review/B.diff      # undo it
+   git status --short                # only the lab's own files should be listed
    ```
 
 ```bash

@@ -67,9 +67,10 @@ def result_text(content) -> str:
 
 
 def clip(text: str, lines: int = RESULT_LINES) -> list[str]:
+    """The first lines of a tool result and its last line, which is usually the one that says what happened."""
     rows = [row.rstrip()[:WIDTH] for row in text.strip().splitlines() if row.strip()]
     if len(rows) > lines:
-        rows = [*rows[: lines - 1], f"… {len(rows) - lines + 1} more lines"]
+        rows = [*rows[: lines - 2], f"… {len(rows) - lines + 1} more lines", rows[-1]]
     return rows
 
 

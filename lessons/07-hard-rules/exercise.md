@@ -40,7 +40,9 @@ no (macOS, Linux and WSL2).
 1. In a session, run `/sandbox` and turn it on.
 2. Ask Claude to run `curl https://example.com`. What happens, and who
    refused: the model, a rule, or the sandbox?
-3. Ask it to write a file outside the project, such as `~/sandbox-test.txt`.
+3. Ask it to run `echo hi > ~/sandbox-test.txt`. (A shell command, on
+   purpose. Claude's own Write tool follows permission rules, not the
+   sandbox.)
 4. Look at the **Overrides** tab. By default Claude may ask to retry a
    blocked command outside the sandbox, through the normal permission flow.
    Strict mode turns that retry off.

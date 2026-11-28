@@ -5,7 +5,11 @@ Floats never hold money in this project: 0.1 + 0.2 is not 0.3.
 
 from __future__ import annotations
 
+import re
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+
+# "1,234.50": commas only as thousands separators, in groups of three.
+GROUPED = re.compile(r"[+-]?\d{1,3}(,\d{3})+(\.\d*)?")
 
 SYMBOLS = {"USD": "$", "EUR": "€", "GBP": "£", "INR": "₹"}
 
@@ -23,7 +27,9 @@ def parse_amount(text: str, currency: str = "USD") -> int:
     Raises ValueError for anything that is not a plain amount, and for more
     decimal places than the currency has.
     """
-    cleaned = text.strip().replace(",", "")
+    cleaned = text.strip()
+    if GROUPED.fullmatch(cleaned):
+        cleaned = cleaned.replace(",", "")
     try:
         amount = Decimal(cleaned)
     except InvalidOperation:

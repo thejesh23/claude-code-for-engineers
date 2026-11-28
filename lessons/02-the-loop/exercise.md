@@ -27,5 +27,8 @@ claude
 example in the test and nothing else. Ask Claude what other inputs the change
 affects, and try again.
 
-**Try this too.** Run `git stash`, start a new session, and give a lazier
-prompt: `make the failing test pass`. Compare the two diffs.
+**Try this too.** Commit your work (`git add -A && git commit -m "Lab 02"`),
+then get a clean copy of the lab on a new branch:
+`uv run tools/lab.py start 02 --again`. In a new session give a lazier
+prompt: `make the failing test pass`. Compare the two diffs
+(`git diff lab-02 lab-02-2 -- practice/ledgerly/ledgerly`).

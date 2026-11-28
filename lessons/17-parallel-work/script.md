@@ -76,19 +76,23 @@ code:
 ## Scene 5: The conflict
 visual: terminal
 file: recordings/lab17-merge.txt
-focus: 1-2 | 3-5
+focus: 1-3 | 4-9
 code:
 ```
-    Updating 754e4cd..8eda686
-    Fast-forward
-    … <<<<<<< HEAD
-    def format_money(minor: int, currency: str = "USD",
-    accounting: bool = False) -> str:
+⏺ Bash(git branch -v && git merge accounting-negatives && git merge
+  space-separator; git status --short)
+  ⎿ … Updating 754e4cd..8eda686 …
+⏺ Bash(sed -n 40,75p ledgerly/money.py)
+  ⎿ … <<<<<<< HEAD …
+  … - **accounting-negatives:** This merged as a fast-forward with
+    no conflict.
+  - **space-separator:** This conflicted in `ledgerly/money.py`, in
+    the `format_money` signature and in the `text = ...` line.
 ```
 
-> The first merge is clean. A fast forward.
+> It merges both. The first goes straight in. A fast forward.
 
-> The second is not. Both branches rewrote the same function. Git stops, and
+> The second does not. Both branches rewrote the same function. Git stops, and
 > leaves markers. Picking one side here would make the markers go away. And
 > it would lose a feature.
 

@@ -9,8 +9,8 @@ claude
 1. Write `.claude/skills/release-notes/SKILL.md` as the brief describes.
    Start a new session, type `/` and find it. Run it.
 2. Write `.claude/agents/reviewer.md` with `tools: Read, Grep, Glob`.
-3. Use the reviewer on a change from Lab 06 (copy `review/` from that branch,
-   or run `uv run tools/lab.py start 06 --here` first):
+3. Use the reviewer on a change from Lab 06. Get that lab's `review/` folder
+   here with `uv run tools/lab.py start 06 --files-only`, then:
 
    ```text
    have the reviewer check review/D.diff against review/D.task.md

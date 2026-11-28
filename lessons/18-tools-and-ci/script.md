@@ -1,6 +1,6 @@
 # Video script: Connect a tool, and put Claude in CI
 
-Target length: about 3 minutes.
+Target length: about 2 minutes.
 
 ## Scene 1: Title
 visual: slide
@@ -78,7 +78,7 @@ code:
 ```
 > A member paid 250.00 EUR. What is that in USD at this month's
   treasury rate? Use the treasury tool, and show me the rate you
-  used.
+  used. …
 ⏺ mcp__treasury__exchange_rate(currency=EUR)
   ⎿ 1 EUR = 1.0931 USD (treasury rate for 2026-11)
 ⏺ 250.00 × 1.0931 = 273.275, which rounds to **273.28 USD**.
@@ -121,7 +121,7 @@ jobs:
 ```
 
 > Now the pipeline. This is the heart of a workflow that answers when
-> someone mentions {@claude|at Claude} in a comment. It runs on comments.
+> someone mentions {@claude|at Clawd} in a comment. It runs on comments.
 
 > Only the ones that mention it.
 

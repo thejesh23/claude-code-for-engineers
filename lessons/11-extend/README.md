@@ -38,11 +38,12 @@ disable-model-invocation: true
 4. Show the entry and stop. Don't tag or push.
 ```
 
-- Claude sees only the name and description until the skill runs, so a long
-  procedure here does not weigh on unrelated work the way it would in
-  `CLAUDE.md`.
+- A skill's body is loaded only when the skill runs, so a long procedure
+  here does not weigh on unrelated work the way it would in `CLAUDE.md`. For
+  an ordinary skill, Claude sees the name and description until then.
 - `disable-model-invocation: true` means only you can start it, with
-  `/release-notes`. Use it for anything with side effects.
+  `/release-notes`. Use it for anything with side effects. With that line,
+  not even the description is in the context until you type the command.
 - The `CLAUDE.md` rule applies: write down only what Claude can't find.
 
 ## A subagent: a worker with its own context and its own tools

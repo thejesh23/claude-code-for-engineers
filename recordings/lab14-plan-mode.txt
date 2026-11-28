@@ -10,16 +10,16 @@
     The request, from product, in full:
     > People keep asking what they personally owe and why. Can we give one
     > member a statement?
-    That is all it says. Don't build yet.
     … 40 more lines
+    tests/test_split.py
 
 ⏺ Bash(cat README.md ledgerly/cli.py ledgerly/ledger.py ledgerly/split.py ledgerly/settle.py ledgerly/money.py ledgerly/report.py ledgerly/__main__.py data/trip.csv; head -40 tests/test_cli.py tests/test_settle.py)
   ⎿ # Ledgerly
     A small command-line tool that splits shared expenses and works out who owes
     whom. It is the practice codebase for the course: about 300 lines, with tests,
     a legacy corner, and a few problems nobody has found yet.
-    ```bash
     … 301 more lines
+            suggest({"asha": 100})
 
 ⏺ I haven't edited anything. The product owner's answers aren't in the repo, so the plan has an interview step first.
   

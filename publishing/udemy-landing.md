@@ -25,7 +25,7 @@ Claude Code can change a codebase faster than you can read the change. Your name
 
 It is short and practical. About 42 minutes of video, almost all of it in a terminal, and about nine hours of hands-on labs. You don't build a new app from an empty folder. You work on an existing project with tests, legacy code and problems nobody has found, because that is what most engineering work is.
 
-There are seventeen graded labs. Each one has a check that prints pass or not yet, and the checks are held out: they run cases the agent never saw, the way CI or a reviewer would. A fix written only to satisfy the visible test fails. A regression test that doesn't fail on the old code fails. A refactor that changes one character of output, on any of 1,400 inputs, fails.
+There are seventeen graded labs. Each one has a check that prints pass or not yet, and the checks are held out: they run cases the agent never saw, the way CI or a reviewer would. A fix written only to satisfy the visible test fails. A regression test that doesn't fail on the old code fails. A refactor that changes one character of output, on any of 1,488 inputs, fails.
 
 What you see in the videos is real. The terminal scenes are cut from recorded Claude Code sessions, and every transcript is in the course repository. You will see a run where Claude had to guess a team decision and guessed wrong, a run where a hook stopped an edit the user insisted on, an unattended run that was refused its test command, and a vendor file with hidden instructions for AI agents.
 

@@ -1,6 +1,6 @@
 # Video script: Reading unfamiliar code: answers you can check
 
-Target length: about 3 minutes.
+Target length: about 2 minutes.
 
 ## Scene 1: Title
 visual: slide
@@ -71,9 +71,9 @@ focus: 1-2 | 3-6 | 7-8
 code:
 ```
 ⏺ **No, it isn't dead code. Don't delete it.** `ledgerly/cli.py`
-  loads it by name at runtime.
+  loads it by name at runtime. …
   - `ledgerly/cli.py:15` registers the module as a string:
-    `EXPORTERS = {"v1": "export_v1"}`.
+    `EXPORTERS = {"v1": "export_v1"}`. …
   - `ledgerly/cli.py:45` builds the module path and imports it:
     `importlib.import_module(f"ledgerly.legacy.{…}")`.
   I didn't run the tests. The conclusion comes from reading the

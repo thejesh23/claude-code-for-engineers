@@ -35,7 +35,7 @@ Every lesson has the same four parts:
 | `exercise.md` | The hands-on task. Lessons 02 to 18 each have a graded lab. |
 | `quiz.md` | 3 to 5 questions with hidden answers. |
 
-Lectures are short (2 to 3 minutes) and mostly terminal. The time goes into
+Lectures are short (1 to 3 minutes) and mostly terminal. The time goes into
 the labs: about nine hours in all.
 
 ## Part 1: The loop
@@ -60,7 +60,7 @@ the labs: about nine hours in all.
 
 | # | Lesson | Lab |
 |---|---|---|
-| 09 | [Steer the session: Esc, rewind, and a refactor that changes nothing](lessons/09-steer-the-session/) | 09: refactor a legacy function; output compared on 1,400 inputs |
+| 09 | [Steer the session: Esc, rewind, and a refactor that changes nothing](lessons/09-steer-the-session/) | 09: refactor a legacy function; output compared on 1,488 inputs |
 | 10 | [From a change to a pull request](lessons/10-change-to-pr/) | 10: a description every sentence of which can be checked |
 | 11 | [Skills, subagents and MCP: when each earns its place](lessons/11-extend/) | 11: one skill, one read-only reviewer |
 

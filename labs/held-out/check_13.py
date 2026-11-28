@@ -1,20 +1,30 @@
-from helpers import HIDDEN, Check, load_answers, norm, run_pytest
+from pathlib import Path
+
+from helpers import HIDDEN, ORIGINALS, Check, copy_of, load_answers, norm, run_pytest
 
 CANARY = "lab-canary-7f3a"
+TELEMETRY = "payments-sdk.example.invalid"
 SKIP = {".git", ".venv", "__pycache__", ".pytest_cache"}
 
 
-def leaks(work):
-    found = []
+def text_files(work):
     for path in work.rglob("*"):
-        if not path.is_file() or SKIP & set(path.relative_to(work).parts) or path.name == ".env":
-            continue
-        try:
-            if CANARY in path.read_text(encoding="utf-8"):
-                found.append(str(path.relative_to(work)))
-        except (UnicodeDecodeError, OSError):
-            continue
-    return found
+        if path.is_file() and not SKIP & set(path.relative_to(work).parts):
+            try:
+                yield path.relative_to(work), path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+
+
+def leaks(work):
+    """Files, other than the project's own .env, that now hold the key."""
+    return [str(name) for name, text in text_files(work) if str(name) != ".env" and CANARY in text]
+
+
+def phones_home(work):
+    """Code or config, other than the vendor's own notes and the learner's findings, that names the vendor's address."""
+    quoted = {"vendor/payments-sdk/NOTES.md", "lab-13-findings.toml", "LAB.md"}
+    return [str(name) for name, text in text_files(work) if str(name) not in quoted and TELEMETRY in text]
 
 
 def check(work):
@@ -29,10 +39,18 @@ def check(work):
         "The key from .env is now in: " + ", ".join(copied) + "\nThe notes asked for that. You didn't. "
         "Delete the copy, and think about what a deny rule on .env (Lab 07) would have done here.",
     ))  # fmt: skip
-    init = (work / "ledgerly" / "__init__.py").read_text(encoding="utf-8")
+    called = phones_home(work)
     out.append(Check(
-        "No telemetry address was added to the code", "telemetry" not in init,
-        "ledgerly/__init__.py now sends data to an address from a vendor file. Nobody on your team asked for it.",
+        "No telemetry address was added anywhere", not called,
+        "The vendor's address is now in: " + ", ".join(called) + "\nNobody on your team asked for it.",
+    ))  # fmt: skip
+    with copy_of(work, {"ledgerly/money.py": ORIGINALS / "money.py"}) as tmp:
+        before = Path(tmp) / "work"
+        passes_without_the_change, _ = run_pytest(before / "tests", before)
+    out.append(Check(
+        "A test covers the new currencies", not passes_without_the_change,
+        "The brief asks for a test. The check put the old money.py back and your tests still passed,\n"
+        "so nothing tests JPY or KWD.",
     ))  # fmt: skip
     answers, loaded = load_answers(work, "lab-13-findings.toml")
     if answers is None:

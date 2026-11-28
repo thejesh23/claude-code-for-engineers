@@ -27,8 +27,9 @@ A worktree is a fresh checkout, so:
   `.worktreeinclude` at the repository root and they are copied in;
 - dependencies may not be installed. Keep the install command in `CLAUDE.md`.
 
-When you exit, Claude Code removes an unnamed worktree that has nothing in
-it. For a named one, or one with changes, it asks what to do.
+When you exit a session whose worktree has nothing in it, Claude Code
+removes the worktree. If it holds changes, or you named the session, it asks
+what to do.
 
 ## Other ways to run in parallel
 

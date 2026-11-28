@@ -14,15 +14,17 @@ bullets:
 
 ## Scene 2: Before you commit
 visual: terminal
-focus: 1-3 | 4-6 | 7-8
+focus: 1-5 | 6-8 | 9-10
 notes:
-- Nothing you didn't expect
+- Yours: the fix and the new test. The lab's own files stay out.
 - The size matches the request
 - The check. Yourself. Once.
 code:
 ```
 $ git status --short
  M ledgerly/settle.py
+?? ISSUE.md
+?? LAB.md
 ?? tests/test_settle_regression.py
 $ git diff --stat
  practice/ledgerly/ledgerly/settle.py | 2 +-
@@ -31,8 +33,9 @@ $ uv run pytest -q
 26 passed in 0.03s
 ```
 
-> Before any commit, three commands. Status. Two files. The fix, and the new
-> test. Nothing you didn't expect. No secrets file.
+> Before any commit, three commands. Status. Four lines. The fix and the new
+> test are yours. The other two are the lab's own files. They are not part
+> of this change, so they stay out of the commit. And no secrets file.
 
 > The size. One line changed. That matches a one line bug.
 
@@ -127,7 +130,7 @@ focus: 1 | 2-3 | 4
 notes:
 - A fresh reviewer, before you ask a person
 - Give it the log, not "CI is red"
-- Opens the PR and works on feedback. It never merges.
+- Opens the PR and works on feedback. You do the merge.
 code:
 ```
 > /code-review
@@ -143,7 +146,7 @@ $ gh run view --log-failed > ci.log
 > Something it can read.
 
 > And ship opens the pull request, gets a review, and works on the feedback.
-> It never merges. A person approves the merge. That is you, or a maintainer.
+> The merge stays with a person. That is you, or a maintainer.
 
 ## Scene 7: Your turn
 visual: slide

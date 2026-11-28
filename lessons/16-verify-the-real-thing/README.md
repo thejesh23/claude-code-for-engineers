@@ -1,6 +1,6 @@
 # Lesson 16: Verify what the tests can't see
 
-**Time:** 3 minute video · 30 minute lab
+**Time:** 2 minute video · 30 minute lab
 **Lab:** `uv run tools/lab.py start 16`
 
 "All tests pass" means the tests pass. Whether the program works is a

@@ -14,6 +14,7 @@ use a subagent to review review/A.diff against the request in review/A.task.md.
 report only problems that affect correctness, and skip style
 ```
 
-To try a change, apply it on a scratch branch: `patch -p1 < review/A.diff`.
+To try a change, apply it with `patch -p1 < review/A.diff`, and undo it with
+`patch -R -p1 < review/A.diff`.
 
 **Done when** all six verdicts are right and at least five reasons are right.

@@ -1,6 +1,6 @@
 # Lesson 20: What changed: checked against Claude Code 2.1.332
 
-**Time:** 2 minute video
+**Time:** 1 minute video
 **Checked on:** 2026-11-28 · **Next check due:** 2026-12-13
 
 This lesson is replaced every 15 days. It says which version of Claude Code
@@ -11,8 +11,8 @@ changed because of it.
 ## This edition
 
 - **Version checked:** 2.1.332 (released 2026-11-25).
-- **Facts checked:** 41 claims in [`course-facts.toml`](../../course-facts.toml),
-  each against the documentation page it came from. All 41 hold.
+- **Facts checked:** 57 claims in [`course-facts.toml`](../../course-facts.toml),
+  each against the documentation page it came from. All 57 hold.
 - **Recordings:** all 22 in [`recordings/`](../../recordings/) were made
   with 2.1.332 on 2026-11-27 and 2026-11-28.
 

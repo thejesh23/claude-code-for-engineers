@@ -12,24 +12,24 @@
     2
     3	The request, from product, in full:
     4
-    5	> People keep asking what they personally owe and why. Can we give one
     … 27 more lines
+    32
 
 ⏺ Bash(git ls-files | head -50)
   ⎿ .gitignore
     LAB.md
     README.md
     data/trip.csv
-    ledgerly/__init__.py
     … 16 more lines
+    tests/test_split.py
 
 ⏺ Bash(cat README.md ledgerly/cli.py ledgerly/ledger.py ledgerly/money.py ledgerly/report.py ledgerly/settle.py ledgerly/split.py ledgerly/__main__.py data/trip.csv; head -30 tests/test_cli.py)
   ⎿ # Ledgerly
     A small command-line tool that splits shared expenses and works out who owes
     whom. It is the practice codebase for the course: about 300 lines, with tests,
     a legacy corner, and a few problems nobody has found yet.
-    ```bash
     … 284 more lines
+        assert "ledgerly:" in capsys.readouterr().err
 
 ⏺ Write(SPEC.md)
   ⎿ File created successfully at: SPEC.md (file state is current in your context — no need to Read it back)

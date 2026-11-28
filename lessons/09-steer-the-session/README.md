@@ -1,6 +1,6 @@
 # Lesson 09: Steer the session: Esc, rewind, and a refactor that changes nothing
 
-**Time:** 3 minute video · 40 minute lab
+**Time:** 2 minute video · 40 minute lab
 **Lab:** `uv run tools/lab.py start 09`
 
 No configuration replaces watching the first minute and stepping in when
@@ -53,7 +53,7 @@ differently. The order that works:
 run of the lab in that order: 66 golden cases across six ledgers and eleven
 option combinations, a commit, then three extraction steps with the tests
 run after each, and a second commit. It passes the lab check: identical
-output for 1,400 held-out inputs.
+output for 1,488 held-out inputs.
 
 Read its last paragraph too. One step was done a different way because a
 command needed an approval that an unattended session could not give. The

@@ -43,7 +43,7 @@ If you learned Claude Code a while ago, some habits are now busywork:
 - Treating the context window as your main worry
 - Describing your file layout to Claude
 
-Each was good advice once. Lesson 08 says what replaced them.
+Each was good advice once. Lessons 04 and 08 say what replaced them.
 
 ## Where Claude Code runs
 

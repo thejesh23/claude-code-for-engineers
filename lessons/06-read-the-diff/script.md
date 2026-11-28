@@ -1,6 +1,6 @@
 # Video script: Read the diff like a reviewer
 
-Target length: about 3 minutes.
+Target length: about 2 minutes.
 
 ## Scene 1: Title
 visual: slide
@@ -56,8 +56,8 @@ code:
 
 > One assertion is gone. The one that checked all the money is paid.
 
-> And an exact comparison became a length check. In a test called, suggest
-> is deterministic. All tests pass, because two tests now check less. The fix
+> And an exact comparison became a length check. In the very test that is
+> meant to prove the order never changes. All tests pass, because two tests now check less. The fix
 > itself was right. The diff still should not merge.
 
 ## Scene 4: Five patterns
@@ -110,9 +110,9 @@ focus: 1-2 | 3-7
 code:
 ```
 > Have the reviewer subagent check review/A.diff against the request
-  in review/A.task.md, then tell me whether to merge it.
+  in review/A.task.md, then tell me whether to merge it. …
 ⏺ **Don't merge A yet.** The fix itself is right, but the diff also
-  weakens two tests and adds no regression test.
+  weakens two tests and adds no regression test. …
   - "All 25 tests pass" can't be relied on: it holds only because
     the tests were loosened, and the diff doesn't say so.
   … I haven't run the tests myself either.

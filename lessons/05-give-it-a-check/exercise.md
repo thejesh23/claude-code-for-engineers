@@ -21,6 +21,7 @@ uv run tools/lab.py check 05
 The check runs your test against the original code. If it passes there, it
 does not reproduce the bug.
 
-**Try this too.** `git stash`, and in a new session say only
-`fix the bug in ISSUE.md`. Did it write a test? Does that test fail on the
+**Try this too.** Commit your work, run
+`uv run tools/lab.py start 05 --again` for a clean copy on a new branch, and
+in a new session say only `fix the bug in ISSUE.md`. Did it write a test? Does that test fail on the
 old code? Run the check and see.

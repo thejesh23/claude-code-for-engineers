@@ -10,16 +10,16 @@
     """One line per member: what they paid and what their share was.
     python -m ledgerly.summary data/trip.csv --currency EUR
     """
-    from __future__ import annotations
     … 43 more lines
+    BrokenPipeError: [Errno 32] Broken pipe
 
 ⏺ Bash(cat -e docs/summary-eur.txt; echo ----; uv run python -m ledgerly.summary data/trip.csv --currency EUR 2>&1 | cat -e; cat ledgerly/money.py)
   ⎿ MEMBER            PAID       SHARE$
     asha           �M-^B�258.75     �M-^B�130.13$
     ben             �M-^B�61.30     �M-^B�152.62$
     chen            �M-^B�45.00     �M-^B�152.62$
-    dev            �M-^B�100.00      �M-^B�29.68$
     … 47 more lines
+        return text
 
 ⏺ Bash(python3 - <<'E'
 p='ledgerly/summary.py'
@@ -93,8 +93,8 @@ uv run python -m ledgerly.summary data/trip.csv --currency EUR 2>/dev/null > "$O
     asha           €258.75     €130.13
     ben             €61.30     €152.62
     chen            €45.00     €152.62
-    dev            €100.00      €29.68
     … 4 more lines
+    Shell cwd was reset to .
 
 ⏺ I added the TOTAL row, and the command's output now matches `docs/summary-eur.txt` exactly. `cmp` reports the files identical and `diff` finds no differences.
   

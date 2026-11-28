@@ -10,24 +10,24 @@
     2
     3	python -m ledgerly.summary data/trip.csv --currency EUR
     4	"""
-    5
     … 41 more lines
+    46
 
 ⏺ Bash(ls . tests 2>/dev/null)
   ⎿ .:
     LAB.md
     README.md
     data
-    docs
     … 12 more lines
+    test_summary.py
 
 ⏺ Read(tests/test_summary.py)
   ⎿ 1	from ledgerly.ledger import Expense, Ledger
     2	from ledgerly.summary import render, summarise
     3
     4	LEDGER = Ledger("USD", (Expense("asha", 900, ("asha", "ben", "chen"), "dinner"), Expense("ben", 300, ("ben",), "taxi")))
-    5
     … 10 more lines
+    15
 
 ⏺ I'll add the total in `render` (keeping `summarise` per-member).
 
@@ -42,8 +42,8 @@
     platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
     rootdir: <repo>
     configfile: pyproject.toml
-    collected 28 items
     … 8 more lines
+    ============================== 28 passed in 0.04s ==============================
 
 ⏺ I added a TOTAL row to the summary and a test for it. `uv run pytest` passes (28 tests).
   

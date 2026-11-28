@@ -34,8 +34,16 @@ def test_command_prints_money(capsys):
     assert "firewood" in out and "boat hire" in out
 
 
+def exit_code(argv):
+    """What the command exits with, whether it returns the code or lets argparse raise SystemExit."""
+    try:
+        return main(argv)
+    except SystemExit as stop:
+        return stop.code
+
+
 def test_command_rejects_an_unknown_member(capsys):
-    assert main(["statement", str(TRIP), "--member", "nobody"]) == 2
+    assert exit_code(["statement", str(TRIP), "--member", "nobody"]) == 2
     captured = capsys.readouterr()
     assert "nobody" in captured.err
     assert captured.out == ""

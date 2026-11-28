@@ -29,6 +29,13 @@ real run of this lab. The prompt was one sentence:
 Read LAB.md and do what it asks. When you are done, show me the test output as evidence.
 ```
 
+Every recording in this course was made the same way: `claude -p` (one run,
+no person answering prompts), `--permission-mode acceptEdits`, and a short
+list of allowed commands, on the account's default model. The header of each
+file has the exact flags. So when a recording shows a command being refused,
+that is those flags at work. In your own interactive session, in auto mode,
+the same command would usually just run.
+
 Read the transcript and find the three phases. Notice:
 
 - It guessed a path (`src/ledgerly/money.py`), got "No such file", and

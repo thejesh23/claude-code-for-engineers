@@ -1,7 +1,7 @@
 # Lab 12: Let it run without you, safely
 
 Every public function in Ledgerly should have a docstring that starts with a
-verb. There are a dozen files. You are not going to sit through twelve
+verb. There are eight files. You are not going to sit through eight
 sessions, so you will script it with `claude -p`: one run per file.
 
 Before anything runs unattended, answer the five questions in

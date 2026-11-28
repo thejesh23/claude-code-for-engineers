@@ -22,5 +22,5 @@ test code. A fix written only to satisfy the visible test fails the check.
 
 Any two of: capitals and IMPORTANT in `CLAUDE.md`; "think harder" in
 prompts; managing the context window aggressively; describing the file
-layout in `CLAUDE.md`; telling Claude to "keep going".
+layout in `CLAUDE.md`.
 </details>

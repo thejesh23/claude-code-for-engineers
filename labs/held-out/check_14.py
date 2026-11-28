@@ -13,11 +13,12 @@ def check(work):
         low = text.lower()
         steps = len(re.findall(r"^\s*\d+\.\s+\S", text, re.M))
         out += [
-            Check("SPEC.md says what is out of scope", "out of scope" in low, 'Add an "Out of scope" section. It is what stops a feature growing.'),
-            Check("SPEC.md says what done means", "done when" in low or "definition of done" in low, 'Add a "Done when" section a test could check.'),
+            Check("SPEC.md says what is out of scope", bool(re.search(r"out[- ]of[- ]scope|non-?goals|not in scope", low)), 'Add an "Out of scope" section. It is what stops a feature growing.'),
+            Check("SPEC.md says what done means", bool(re.search(r"done when|definition of done|acceptance criteria|done means", low)), 'Add a "Done when" section a test could check.'),
             Check("SPEC.md has at least three numbered steps", steps >= 3, f"Found {steps}. Steps small enough to review one at a time."),
             Check(
-                "SPEC.md covers the unknown-member case", "unknown" in low or "no member" in low or "not a member" in low,
+                "SPEC.md covers the unknown-member case",
+                bool(re.search(r"unknown|no member|not a member|n[o']t in the ledger|not found|doesn[' ]?n?[o']?t exist|missing member", low)),
                 "What happens for a name that is not in the ledger? The product owner had an answer.",
             ),
         ]  # fmt: skip

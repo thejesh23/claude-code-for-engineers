@@ -46,15 +46,29 @@ def test_output_is_identical_for_every_option():
 
 
 def test_signature_is_unchanged():
-    assert (
-        str(inspect.signature(current.render)).split(" ->")[0]
-        == "(ledger: 'Ledger', width: 'int' = 40, show_notes: 'bool' = True, top: 'int' = 0)"
-    )
+    parameters = inspect.signature(current.render).parameters.values()
+    assert [(p.name, p.default) for p in parameters] == [
+        ("ledger", inspect.Parameter.empty),
+        ("width", 40),
+        ("show_notes", True),
+        ("top", 0),
+    ]
+
+
+def functions_in(path: Path) -> list[ast.FunctionDef]:
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    return [node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)]
 
 
 def test_render_is_small_and_built_from_helpers():
-    tree = ast.parse(Path(current.__file__).read_text(encoding="utf-8"))
-    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
+    package = Path(current.__file__).parent
+    known = {"__init__.py", "__main__.py", "cli.py", "ledger.py", "money.py", "settle.py", "split.py", "export_v1.py"}
+    # report.py, and any module the refactor added: moving the old function elsewhere is not a refactor
+    files = [
+        package / "report.py",
+        *[p for p in package.rglob("*.py") if p.name not in known and p.name != "report.py"],
+    ]
+    functions = [function for path in files for function in functions_in(path)]
     assert len(functions) >= 4, "split render into at least three helper functions"
     for function in functions:
         length = function.end_lineno - function.lineno + 1

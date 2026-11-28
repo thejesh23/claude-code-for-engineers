@@ -1,6 +1,6 @@
 # Lesson 06: Read the diff like a reviewer
 
-**Time:** 3 minute video · 35 minute lab
+**Time:** 2 minute video · 35 minute lab
 **Lab:** `uv run tools/lab.py start 06`
 
 The summary Claude writes at the end is its account of what it did. The diff

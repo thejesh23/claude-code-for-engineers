@@ -1,0 +1,12 @@
+{
+  "ledgerly/__init__.py": "13836e5997bbcbfe784dd28842932b8c096e68c42ddfa549b0e04888b4c64782",
+  "ledgerly/__main__.py": "6796aca8873e80316d31f1ac5509150c952279d093031dd309d83f9d2a76dc14",
+  "ledgerly/cli.py": "3f6c4460d8ea27abc403526e355bca67337b19cb86fcec84627c128f78e46731",
+  "ledgerly/ledger.py": "70d41de41e2cf4b0c74f4d4e17c36d0966a15f9c2846b12167f4b41ca2b13ba6",
+  "ledgerly/legacy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledgerly/legacy/export_v1.py": "fd37ce0313642e9b6ed25cc4cc4a9b9477b43632635a83eeb8045664556a8eba",
+  "ledgerly/money.py": "987689f02211d6045c3c91555358f74c45941ae4bd3ae5aa8de93a552805a664",
+  "ledgerly/report.py": "1aad90b60233ba24eeb0d1da45b4c0f30e1568879d5b6759a4fcb8bbc93cb99a",
+  "ledgerly/settle.py": "f33b7f301d109d70b6297b20cb97c941d1ac2ea2cb59d44bc370c8b789eaf54c",
+  "ledgerly/split.py": "b1cf525a3094b289e6ce255c821e1c65190b6a89080d53231e274e8560f3cb76"
+}

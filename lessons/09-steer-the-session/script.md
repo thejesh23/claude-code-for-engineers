@@ -1,6 +1,6 @@
 # Video script: Steer the session: Esc, rewind, and a refactor that changes nothing
 
-Target length: about 3 minutes.
+Target length: about 2 minutes.
 
 ## Scene 1: Title
 visual: slide
@@ -81,10 +81,10 @@ focus: 1-2 | 3-4 | 5-6
 code:
 ```
 > Read LAB.md and do it, in the order it gives. … Commit the
-  characterization tests before you refactor.
-⏺ Generated 66 golden cases with no exceptions.
+  characterization tests before you refactor. …
+⏺ Generated 66 golden cases with no exceptions. …
 ⏺ The golden tests pass against the unchanged code (91 passed).
-  They pin the quirks too, such as the missing space at width 16.
+  They pin the quirks too, such as the missing space at width 16. …
 ⏺ Bash(git add tests/test_report_golden.py && git commit -q -m "Add golden …
 ```
 
@@ -104,10 +104,10 @@ focus: 1-3 | 4-6 | 7
 code:
 ```
 ⏺ Now the refactor, in small steps. Step 1 pulls out the padded-row
-  helper that's repeated everywhere.
-⏺ Bash(uv run pytest -q 2>&1 | tail -1)
-⏺ Step 2 extracts the expenses section.
-⏺ Bash(uv run pytest -q 2>&1 | tail -1)
+  helper that's repeated everywhere. …
+⏺ Bash(uv run pytest -q 2>&1 | tail -1) …
+⏺ Step 2 extracts the expenses section. …
+⏺ Bash(uv run pytest -q 2>&1 | tail -1) …
 ⏺ Step 2 passes. Step 3 extracts the balances and settle-up sections …
   4. **The golden tests were not edited** during the refactor.
 ```
@@ -121,20 +121,22 @@ code:
 
 ## Scene 7: The check
 visual: terminal
-focus: 1-3 | 4-6
+focus: 1-4 | 5-8
 code:
 ```
 $ uv run tools/lab.py check 09
 ✔ tests/test_report_golden.py exists
 ✔ The project's own tests pass, yours included
-✔ The report is identical to the original for 1,400 inputs
+✔ Your golden tests notice when the output changes
+✔ The report is identical to the original for 1,488 inputs
 ✔ render() takes the same arguments
 ✔ Every function is short, with few branches
-Lab 09: PASS (5/5)
+Lab 09: PASS (6/6)
 ```
 
-> The check doesn't trust your tests. It compares the new function with the
-> original, on fourteen hundred inputs you never saw.
+> The check doesn't trust your tests. First it changes one word of the
+> report, and makes sure your tests notice. Then it compares the new function
+> with the original, on nearly fifteen hundred inputs you never saw.
 
 > Identical. Same arguments. And every function short.
 

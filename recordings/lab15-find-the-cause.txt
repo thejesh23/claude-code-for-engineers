@@ -10,16 +10,16 @@
     Run uv run pytest -q tests/test_rates.py
     .F.                                                                      [100%]
     =================================== FAILURES ===================================
-    ______________________________ test_default_rate _______________________________
     … 35 more lines
+    test_split.py
 
 ⏺ Bash(cat ledgerly/rates.py; git status --short; uv run pytest -q tests/test_rates.py 2>&1 | tail -15; uv run pytest -q tests/test_rates.py::test_default_rate 2>&1 | tail -3)
   ⎿ """Convert an amount to another currency."""
     from __future__ import annotations
     from decimal import Decimal
     from ledgerly.money import to_minor
-    # Units of USD for one unit of each currency. Finance updates these monthly.
     … 26 more lines
+    1 passed in 0.01s
 
 ⏺ I reproduced it, and the root cause is a shared-state mutation in `ledgerly/rates.py`. I changed no files.
   

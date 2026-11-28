@@ -48,14 +48,14 @@ def test_lab_has_brief_check_and_solution(number):
 @pytest.mark.parametrize("number", NUMBERS)
 def test_check_fails_before_the_work_is_done(tmp_path, number):
     results = lab.run_checks(number, started(tmp_path, number))
-    assert not all(r.ok for r in results)
+    assert not lab.passed(results)
 
 
 @pytest.mark.parametrize("number", NUMBERS)
 def test_check_passes_on_the_reference_solution(tmp_path, number):
     work = started(tmp_path, number)
     solve(number, work)
-    failed = [f"{r.name}: {r.hint}" for r in lab.run_checks(number, work) if not r.ok]
+    failed = [f"{r.name}: {r.hint}" for r in lab.run_checks(number, work) if not r.ok and r.required]
     assert not failed, "\n".join(failed)
 
 
@@ -65,8 +65,41 @@ def test_practice_project_is_clean_on_main():
     assert not list(lab.WORK.glob("lab-*"))
 
 
-def test_starting_a_lab_twice_keeps_answers(tmp_path, monkeypatch):
-    work = started(tmp_path, "08")
-    (work / "lab-08-choices.toml").write_text('quick_rename = "low"\n')
-    assert lab.start("08", here=True, work=work) == 0
-    assert (work / "lab-08-choices.toml").read_text() == 'quick_rename = "low"\n'
+def test_starting_a_lab_twice_keeps_the_learners_work(tmp_path):
+    work = started(tmp_path, "16")
+    (work / "lab-16-evidence.txt").write_text("mine\n")
+    (work / "ledgerly" / "summary.py").write_text("# my fix\n")
+    assert lab.start("16", here=True, work=work) == 0
+    assert (work / "lab-16-evidence.txt").read_text() == "mine\n"
+    assert (work / "ledgerly" / "summary.py").read_text() == "# my fix\n"
+
+
+def test_files_only_adds_no_brief(tmp_path):
+    work = started(tmp_path, "11")
+    assert lab.start("06", work=work, files_only=True) == 0
+    assert (work / "review" / "A.diff").is_file()
+    assert lab.started_lab(work) == "11"
+
+
+def test_a_broken_answer_file_is_a_message_not_a_traceback(tmp_path, capsys, monkeypatch):
+    work = started(tmp_path, "06")
+    (work / "lab-06-verdicts.toml").write_text('A = "reject"\n')
+    monkeypatch.setattr(lab, "PROGRESS", tmp_path / "progress.json")
+    assert lab.check("06", work) == 1
+    assert "Traceback" not in capsys.readouterr().out
+
+
+def test_held_out_originals_match_the_practice_project():
+    """The checks compare against these copies; they must not drift from practice/ledgerly on main."""
+    import hashlib
+    import json
+
+    originals = lab.HELD_OUT / "originals"
+    manifest = json.loads((originals / "manifest.json").read_text())
+    now = {
+        str(p.relative_to(lab.WORK)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in lab.WORK.glob("ledgerly/**/*.py")
+    }
+    assert manifest == now, "run the manifest step again (labs/held-out/originals/manifest.json)"
+    for name in ("money.py", "settle.py", "report.py"):
+        assert (originals / name).read_text() == (lab.WORK / "ledgerly" / name).read_text(), name

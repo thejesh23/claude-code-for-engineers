@@ -44,7 +44,7 @@ session, and `claude --version` tells you what you are running.
 
 | What you see | Who refused |
 |---|---|
-| "Permission to use … has been denied" | A deny rule, or a `-p` run with no allow rule for that tool |
+| "Permission to use … has been denied" | A deny rule |
 | "This command requires approval" in a `-p` run | Nobody was there to approve. Add it to `--allowedTools` |
 | "… hook error: … Blocked: …" | One of your hooks, with exit code 2 |
 | A notification that auto mode blocked an action | The classifier. See `/permissions`, **Recently blocked** |
@@ -70,7 +70,8 @@ earlier answers. `claude mcp list` shows the state of each server.
 | Problem | Fix |
 |---|---|
 | `start` says you have uncommitted changes | Commit them, or pass `--here` to stay on your branch |
-| You want to start a lab again | `git switch main`, delete the lab branch, `start` again |
+| You want a clean copy of a lab | Commit your work, then `uv run tools/lab.py start NN --again` (a new branch, `lab-NN-2`) |
+| `start` again on the same lab | Safe: your files are kept and only missing ones are added |
 | Lab 17: start `practice/merge-lab` again | Delete the `practice/merge-lab` directory and run `start 17` |
 | The check passes on your machine and you don't believe it | Read `labs/held-out/check_NN.py`. It is your lab |
 | The check fails and the hint doesn't help | Read your diff first, then the hidden tests in `labs/held-out/hidden/` |

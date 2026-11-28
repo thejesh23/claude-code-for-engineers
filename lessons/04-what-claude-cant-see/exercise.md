@@ -38,7 +38,8 @@ The next session will not know those decisions either. Have Claude write
 - the decisions;
 - nothing Claude can read from the code.
 
-Run `/context` in the session to confirm the file is loaded. Then:
+`CLAUDE.md` is loaded when a session starts, so start a new session and run
+`/context` to confirm the file is there. Then:
 
 ```bash
 uv run tools/lab.py check 04

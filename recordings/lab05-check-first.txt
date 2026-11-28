@@ -10,32 +10,32 @@
     2
     3	**What I did**
     4
-    5	Four of us split a weekend. The balances came out as:
     … 26 more lines
+    31
 
 ⏺ Bash(git ls-files | head -50)
   ⎿ .gitignore
     ISSUE.md
     LAB.md
     README.md
-    data/trip.csv
     … 17 more lines
+    tests/test_split.py
 
 ⏺ Read(ledgerly/settle.py)
   ⎿ 1	"""Suggest the payments that bring every balance back to zero."""
     2
     3	from __future__ import annotations
     4
-    5	from dataclasses import dataclass
     … 36 more lines
+    41
 
 ⏺ Read(tests/test_settle.py)
   ⎿ 1	import pytest
     2
     3	from ledgerly.settle import Transfer, suggest
     4
-    5
     … 20 more lines
+    25
 
 ⏺ Write(tests/test_settle_regression.py)
   ⎿ File created successfully at: tests/test_settle_regression.py (file state is current in your context — no need to Read it back)
@@ -45,8 +45,8 @@
     ============================= test session starts ==============================
     platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
     rootdir: <repo>
-    configfile: pyproject.toml
     … 17 more lines
+    ============================== 1 failed in 0.02s ===============================
 
 ⏺ Edit(ledgerly/settle.py)
   ⎿ The file ledgerly/settle.py has been updated successfully. (file state is current in your context — no need to Read it back)
@@ -56,8 +56,8 @@
     platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
     rootdir: <repo>
     configfile: pyproject.toml
-    collected 26 items
     … 8 more lines
+    ============================== 26 passed in 0.03s ==============================
 
 ⏺ I wrote the regression test, watched it fail on the bug, fixed the bug, and the whole suite now passes (26 tests).
   

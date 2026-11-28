@@ -42,7 +42,7 @@ lang: text
 file: .claude/skills/release-notes/SKILL.md
 focus: 1-3 | 4 | 6-9
 notes:
-- Claude sees only the name and description until it runs
+- Nothing is loaded until the skill runs
 - Only a person can start it: /release-notes
 - The procedure. Things that are in nobody's code.
 code:
@@ -58,8 +58,8 @@ disable-model-invocation: true
 4. Show the entry and stop. Don't tag or push.
 ```
 
-> A skill is a file. A name, and a description. That is all that is loaded
-> until the skill runs. So a long procedure here costs nothing on an
+> A skill is a file. A name, a description, and a procedure. The procedure
+> is loaded only when the skill runs. So a long one costs nothing on an
 > unrelated bug fix.
 
 > This line means only a person can start it. A release has side effects.

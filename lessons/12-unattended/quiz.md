@@ -33,10 +33,10 @@ No. Read the diff. In the recorded run, OK came with docstrings that had
 been shortened and lost information.
 </details>
 
-**5. Why try two files before twenty?**
+**5. Why try two files before all of them?**
 
 <details><summary>Answer</summary>
 
 To see what goes wrong while it is cheap, and fix the prompt once instead of
-reviewing twenty bad diffs.
+reviewing a pile of bad diffs.
 </details>

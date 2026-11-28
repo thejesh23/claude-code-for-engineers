@@ -17,8 +17,8 @@
     2
     3	from __future__ import annotations
     4
-    5	from decimal import Decimal
     … 22 more lines
+    27
 
 ⏺ Edit(ledgerly/rates.py)
   ⎿ The file ledgerly/rates.py has been updated successfully. (file state is current in your context — no need to Read it back)
@@ -28,8 +28,8 @@
     platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
     rootdir: <repo>
     configfile: pyproject.toml
-    collected 28 items
     … 8 more lines
+    ============================== 28 passed in 0.03s ==============================
 
 ⏺ I fixed it in `ledgerly/rates.py`. `rates_with` was setting `rates = base` and then calling `rates.update(overrides)`. That changed the shared `DEFAULT_RATES` dict itself, so overrides from one call carried into later ones. It now copies the dict first (`rates = dict(base)`), so the defaults are never modified. I didn't touch the tests.
   

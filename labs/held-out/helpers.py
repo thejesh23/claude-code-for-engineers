@@ -21,6 +21,7 @@ class Check:
     name: str
     ok: bool
     hint: str = ""
+    required: bool = True  # False: shown to the learner, but the lab can pass without it
 
 
 def run_pytest(tests: Path | list[Path], work: Path, select: str = "") -> tuple[bool, str]:
@@ -62,6 +63,16 @@ def load_answers(work: Path, name: str) -> tuple[dict | None, Check]:
         return tomllib.loads(path.read_text(encoding="utf-8")), Check(f"{name} is valid TOML", True)
     except tomllib.TOMLDecodeError as error:
         return None, Check(f"{name} is valid TOML", False, str(error))
+
+
+def changed_code(work: Path) -> list[str]:
+    """Files of the ledgerly package that differ from the course's starting version, or are new or gone."""
+    import hashlib
+    import json
+
+    manifest = json.loads((ORIGINALS / "manifest.json").read_text(encoding="utf-8"))
+    now = {str(p.relative_to(work)): hashlib.sha256(p.read_bytes()).hexdigest() for p in work.glob("ledgerly/**/*.py")}
+    return sorted(name for name in manifest.keys() | now.keys() if manifest.get(name) != now.get(name))
 
 
 def norm(value: object) -> str:

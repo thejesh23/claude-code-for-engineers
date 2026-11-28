@@ -10,24 +10,24 @@
     2
     3	## Goal
     4
-    5	Product's request: "People keep asking what they personally owe and why. Can we
     … 118 more lines
+    123
 
 ⏺ Bash(ls -la && git ls-files)
   ⎿ total 40
     drwxr-xr-x@ 10 you  wheel   320 Nov 28 00:35 .
     drwxr-xr-x@  3 you  wheel    96 Nov 28 00:35 ..
     -rw-r--r--@  1 you  wheel    33 Nov 28 00:35 .gitignore
-    -rw-r--r--@  1 you  wheel  1373 Nov 28 00:35 LAB.md
     … 27 more lines
+    tests/test_split.py
 
 ⏺ Bash(cat ledgerly/ledger.py ledgerly/split.py ledgerly/settle.py ledgerly/cli.py ledgerly/report.py ledgerly/money.py data/trip.csv README.md LAB.md; cat tests/test_cli.py; uv run pytest -q 2>&1 | tail -5)
   ⎿ """Load expenses and work out each member's balance."""
     from __future__ import annotations
     import csv
     from dataclasses import dataclass
-    from pathlib import Path
     … 307 more lines
+    25 passed in 0.02s
 
 ⏺ Baseline: 25 tests pass. Starting step 1.
 
@@ -42,8 +42,8 @@
                 ("groceries", 2043),
                 ("fuel", 2250),
                 ("firewood", 468),
-                ("boat hire", 2500),
     … 9 more lines
+    1 failed, 26 passed in 0.03s
 
 ⏺ Bash(sed -i '' -e 's/("firewood", 468)/("firewood", 469)/' -e 's/== 15261/== 15262/' -e 's/== -9131/== -9132/' -e 's|18.75/4 + 100.00/4|18.75/4 (469,469,469,468 alphabetically) + 100.00/4|' tests/test_statement.py && uv run pytest -q 2>&1 | tail -3)
   ⎿ This Bash command contains multiple operations. The following part requires approval: sed -i '' -e 's/("firewood", 468)/("firewood", 469)/' -e 's/== 15261/== 15

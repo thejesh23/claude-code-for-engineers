@@ -17,6 +17,8 @@ enforced by Claude Code, not requested in a prompt. Tell it to compare a change
 with its request, to report only what affects correctness, and to skip style.
 
 Try both: type `/release-notes`, and ask Claude to
-`have the reviewer check review/A.diff against review/A.task.md` (from Lab 06).
+`have the reviewer check review/D.diff against review/D.task.md`. The
+`review/` folder is Lab 06's:
+`uv run tools/lab.py start 06 --files-only` copies it here.
 
 **Done when** the check passes.

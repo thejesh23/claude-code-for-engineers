@@ -10,8 +10,8 @@
     2
     3	A user reports that `ledgerly balances` rejects the CSV their bank exports.
     4	Amounts in that file look like `1,234.50`, and every such row fails with
-    5	"not an amount".
     … 6 more lines
+    11
 
 ⏺ Bash(grep -rn "not an amount" --include=*.py . | head; cat tests/test_money_thousands.py)
   ⎿ (eval):1: no matches found: --include=*.py
@@ -31,8 +31,8 @@
     Floats never hold money in this project: 0.1 + 0.2 is not 0.3.
     """
     from __future__ import annotations
-    from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
     … 35 more lines
+        return text
 
 ⏺ Bash(python3 - <<'E'
 p='ledgerly/money.py'
@@ -55,8 +55,8 @@ uv run pytest 2>&1 | tail -20)
     p='ledgerly/money.py'
     s=open(p).read()
     s=s.replace("from decimal import","import re\nfrom decimal import",1)
-    s=s.replace('''def decimals(''','''# Commas are accepted only as well-formed thousands separators: "1,234.50", not "1,2,3".
     … 10 more lines
+    uv run pytest 2>&1
 
 ⏺ I'll use the Edit tool instead.
 
@@ -71,8 +71,8 @@ uv run pytest 2>&1 | tail -20)
     platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
     rootdir: <repo>
     configfile: pyproject.toml
-    collected 26 items
     … 8 more lines
+    ============================== 26 passed in 0.09s ==============================
 
 ⏺ `ledgerly balances` now accepts amounts like `1,234.50`, and all 26 tests pass, including `tests/test_money_thousands.py`.
   

@@ -1,6 +1,6 @@
 # Lesson 18: Connect a tool, and put Claude in CI
 
-**Time:** 3 minute video · 40 minute lab
+**Time:** 2 minute video · 40 minute lab
 **Lab:** `uv run tools/lab.py start 18`
 
 Two connections engineers ask about first: letting Claude reach a system

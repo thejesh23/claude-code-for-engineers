@@ -55,7 +55,7 @@ focus: 1-2 | 3-4 | 5-9
 code:
 ```
 > Plan how to add the member statement that LAB.md asks for. Do
-  not edit anything.
+  not edit anything. …
 ⏺ I haven't edited anything. The product owner's answers aren't in
   the repo, so the plan has an interview step first.
   … 1. **Member not in the ledger:** is that an error (exit 2,
@@ -136,7 +136,7 @@ code:
 ```
 > Build what SPEC.md describes, one step at a time, in the order
   it gives. Run 'uv run pytest' after each step and tell me what
-  passed before you start the next.
+  passed before you start the next. …
 ⏺ **Step 1 is done.** `uv run pytest` gives 27 passed: the 25
   existing tests plus 2 new ones.
   … Next is step 2 … Say if you want anything changed first.

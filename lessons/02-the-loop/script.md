@@ -71,9 +71,9 @@ code:
 ```
 > Read LAB.md and do what it asks. When you are done, show me
   the test output as evidence.
-⏺ Read(LAB.md)
-  ⎿ # Lab 02: Your first fix in code you didn't write
-⏺ Bash(cat src/ledgerly/money.py)
+⏺ Read(LAB.md) …
+  ⎿ # Lab 02: Your first fix in code you didn't write …
+⏺ Bash(cat src/ledgerly/money.py) …
   ⎿ cat: src/ledgerly/money.py: No such file or directory
 ⏺ Bash(find . -name money.py -not -path "./.venv/*"; )
   ⎿ ./ledgerly/money.py
@@ -98,10 +98,10 @@ code:
 ```
 ⏺ Bash(python3 - <<'E' … uv run pytest 2>&1 | tail -20)
   ⎿ This Bash command contains multiple operations. The following
-    part requires approval: python3 - <<'E'
+    part requires approval: python3 - <<'E' …
 ⏺ I'll use the Edit tool instead.
-⏺ Edit(ledgerly/money.py)
-⏺ Bash(uv run pytest 2>&1 | tail -20)
+⏺ Edit(ledgerly/money.py) …
+⏺ Bash(uv run pytest 2>&1 | tail -20) …
   ⎿ ============================== 26 passed in 0.09s ===============
 ```
 
@@ -142,7 +142,7 @@ focus: 1 | 2-5
 code:
 ```
 $ uv run tools/lab.py check 02
-✔ The failing test is unchanged
+✔ The failing test is still there, unchanged
 ✔ The project's own tests pass
 ✔ Held-out cases pass (other grouped amounts; bad input still rejected)
 Lab 02: PASS (3/3)

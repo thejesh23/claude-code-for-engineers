@@ -1,6 +1,6 @@
 # Video script: Verify what the tests can't see
 
-Target length: about 3 minutes.
+Target length: about 2 minutes.
 
 ## Scene 1: Title
 visual: slide
@@ -41,9 +41,9 @@ focus: 1-2 | 3-6
 code:
 ```
 > Add a TOTAL row at the bottom of the summary in
-  ledgerly/summary.py, with a test.
-⏺ Edit(ledgerly/summary.py)
-⏺ Edit(tests/test_summary.py)
+  ledgerly/summary.py, with a test. …
+⏺ Edit(ledgerly/summary.py) …
+⏺ Edit(tests/test_summary.py) …
 ⏺ I added a TOTAL row to the summary and a test for it. `uv run
   pytest` passes (28 tests).
 ```
@@ -81,7 +81,7 @@ code:
   'uv run python -m ledgerly.summary data/trip.csv --currency EUR'
   prints exactly what is in docs/summary-eur.txt. Run the command,
   compare its output with that file character for character, and
-  show me the comparison.
+  show me the comparison. …
 ⏺ I added the TOTAL row, and the command's output now matches
   `docs/summary-eur.txt` exactly. `cmp` reports the files
   identical and `diff` finds no differences.

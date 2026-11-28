@@ -4,8 +4,9 @@
 
 <details><summary>Answer</summary>
 
-`CLAUDE.md` is loaded into every session. For a skill, Claude sees only the
-name and description until the task calls for it.
+`CLAUDE.md` is loaded into every session. A skill's body loads only when the
+skill runs. Until then Claude sees at most its name and description (and
+not even those with `disable-model-invocation: true`).
 </details>
 
 **2. What does `disable-model-invocation: true` do?**

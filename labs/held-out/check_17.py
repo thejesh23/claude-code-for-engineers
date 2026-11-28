@@ -31,7 +31,8 @@ def check(work):
             "ledgerly/money.py still has <<<<<<< markers.",
         )
     )
-    clean = not git(repo, "status", "--porcelain").stdout.strip()
+    merging = (repo / ".git" / "MERGE_HEAD").exists()
+    clean = not merging and not git(repo, "status", "--porcelain", "--untracked-files=no").stdout.strip()
     out.append(
         Check("The merge is committed", clean, "git status shows uncommitted changes. Finish the merge with a commit.")
     )

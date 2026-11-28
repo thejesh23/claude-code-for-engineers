@@ -48,10 +48,11 @@ bullets:
 - A default cost too much
 
 > Here is the idea the whole course hangs on. When a session goes wrong, it
-> is almost always one of four things. One. Claude couldn't see something. A
+> is almost always one of four things. One. {Claude|Clawd} couldn't see
+> something. A
 > decision from a meeting, say.
 
-> Two. Claude had no check to run. So it stopped when the work looked done.
+> Two. {Claude|Clawd} had no check to run. So it stopped when the work looked done.
 
 > Three. A rule was requested, when it needed to be enforced.
 

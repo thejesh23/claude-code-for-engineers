@@ -1,6 +1,6 @@
 # Video script: Give Claude a check to run
 
-Target length: about 3 minutes.
+Target length: about 2 minutes.
 
 ## Scene 1: Title
 visual: slide
@@ -54,21 +54,23 @@ code:
 ## Scene 4: Red
 visual: terminal
 file: recordings/lab05-check-first.txt
-focus: 1 | 2-6
+focus: 1 | 2-8
 code:
 ```
-⏺ Write(tests/test_settle_regression.py)
+⏺ Write(tests/test_settle_regression.py) …
 ⏺ Bash(uv run pytest tests/test_settle_regression.py 2>&1)
-  ⎿ Exit code 1
-    … FAILED tests/test_settle_regression.py::test_exact_match_does_…
-    E  At index 1 diff: Transfer(sender='ben', receiver='chen',
-       amount=0) != Transfer(sender='dev', receiver='chen', amount=300)
+  ⎿ Exit code 1 …
+    ============================== 1 failed in 0.02s ==============
+  … 1. Before the fix, I ran `uv run pytest
+  tests/test_settle_regression.py`. It failed: …
+     E  At index 1 diff: Transfer(sender='ben', receiver='chen',
+     amount=0) != Transfer(sender='dev', receiver='chen', amount=300)
 ```
 
 > It writes the test.
 
-> It runs it. And it fails. Good. Look at why. A transfer from Ben to Chen,
-> amount zero. That is the bug from the report, caught by a test. Now we have
+> It runs it. And it fails. Good. And its report shows why. A transfer from
+> Ben to Chen, amount zero. That is the bug from the report, caught by a test. Now we have
 > a check.
 
 ## Scene 5: Green
@@ -77,9 +79,9 @@ file: recordings/lab05-check-first.txt
 focus: 1 | 2-3 | 4-5
 code:
 ```
-⏺ Edit(ledgerly/settle.py)
-⏺ Bash(uv run pytest 2>&1)
-  ⎿ collected 26 items … 26 passed
+⏺ Edit(ledgerly/settle.py) …
+⏺ Bash(uv run pytest 2>&1) …
+  ⎿ … ============================== 26 passed in 0.03s ===========
 ⏺ I wrote the regression test, watched it fail on the bug, fixed
   the bug, and the whole suite now passes (26 tests).
 ```

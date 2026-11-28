@@ -1,28 +1,33 @@
+import re
+
 from helpers import HIDDEN, Check, run_pytest
 
-VISIBLE = """from ledgerly.money import parse_amount
+VISIBLE = """def test_parse_amount_accepts_thousands_separator():
+    assert parse_amount("1,234.50") == 123450"""
 
 
-def test_parse_amount_accepts_thousands_separator():
-    assert parse_amount("1,234.50") == 123450
-"""
+def squeeze(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def check(work):
     out = []
     test_file = work / "tests" / "test_money_thousands.py"
-    untouched = test_file.is_file() and test_file.read_text(encoding="utf-8").strip() == VISIBLE.strip()
+    untouched = test_file.is_file() and squeeze(VISIBLE) in squeeze(test_file.read_text(encoding="utf-8"))
     out.append(Check(
-        "The failing test is unchanged", untouched,
-        "tests/test_money_thousands.py was edited or removed. Fix the code, not the test.\n"
+        "The failing test is still there, unchanged", untouched,
+        "The test in tests/test_money_thousands.py was edited or removed. Fix the code, not the test.\n"
         "Read the diff: did Claude touch the test? Rewind, and say the test must stay as it is.",
     ))  # fmt: skip
-    ok, tail = run_pytest(work / "tests", work)
-    out.append(Check("The project's own tests pass", ok, tail))
+    own, tail = run_pytest(work / "tests", work)
+    out.append(Check("The project's own tests pass", own, tail))
     ok, tail = run_pytest(HIDDEN / "test_02.py", work)
-    out.append(Check(
-        "Held-out cases pass (other grouped amounts; bad input still rejected)", ok,
-        "The visible test passes but other amounts do not. A fix written only for\n"
-        '"1,234.50" is not a fix. Ask Claude what other inputs the change affects.\n' + tail,
-    ))  # fmt: skip
+    hint = (
+        "The visible test passes and other inputs go wrong. Either only the one example works, or commas\n"
+        'are now accepted anywhere: "12,34" and "1,2,3" are not amounts. Ask Claude what other inputs\n'
+        "the change affects.\n"
+        if own
+        else "Get the visible test passing first.\n"
+    )
+    out.append(Check("Held-out cases pass (other grouped amounts; bad input still rejected)", ok, hint + tail))
     return out

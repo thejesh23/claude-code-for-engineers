@@ -1,6 +1,6 @@
 # Video script: What changed: checked against Claude Code 2.1.332
 
-Target length: about 2 minutes.
+Target length: about 1 minute.
 
 ## Scene 1: Title
 visual: slide
@@ -24,7 +24,7 @@ $ uv run tools/freshness.py
 - Course last checked against Claude Code 2.1.332 on 2026-11-28
 - Installed here: 2.1.332
 - Releases since the last check: 0
-- Facts checked: 41, changed: 0
+- Facts checked: 57, changed: 0
 Every fact still matches the documentation.
 ```
 
@@ -32,7 +32,7 @@ Every fact still matches the documentation.
 > two.
 
 > A script in the repository checks every fact in the course against the
-> documentation page it came from. Forty-one facts. All of them hold. You
+> documentation page it came from. Fifty-seven facts. All of them hold. You
 > can run it yourself.
 
 ## Scene 3: Then and now

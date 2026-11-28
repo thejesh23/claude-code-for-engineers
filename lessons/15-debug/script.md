@@ -1,6 +1,6 @@
 # Video script: Debug what you don't understand
 
-Target length: about 3 minutes.
+Target length: about 2 minutes.
 
 ## Scene 1: Title
 visual: slide
@@ -120,7 +120,7 @@ file: recordings/lab15-fix-the-cause.txt
 focus: 1 | 2-3
 code:
 ```
-⏺ Edit(ledgerly/rates.py)
+⏺ Edit(ledgerly/rates.py) …
 ⏺ I fixed it in `ledgerly/rates.py`. `rates_with` was setting
   `rates = base` and then calling `rates.update(overrides)`.
 ```

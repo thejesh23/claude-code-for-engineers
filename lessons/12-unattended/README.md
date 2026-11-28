@@ -1,6 +1,6 @@
 # Lesson 12: Let it run without you
 
-**Time:** 3 minute video · 30 minute lab
+**Time:** 2 minute video · 30 minute lab
 **Lab:** `uv run tools/lab.py start 12`
 
 Everything so far matters more once you are not there. While you watch, a
@@ -25,7 +25,7 @@ starts in Manual mode, and anything that would have asked you is **denied**.
 So you say exactly what it may use:
 
 ```bash
-claude -p "Give every public function in $file a one-line docstring. Run the tests. Reply OK or FAIL." \
+claude -p "Give every public function in $file a one-line docstring that starts with a verb. Change nothing else. Run the tests with 'uv run pytest'. Reply OK or FAIL." \
   --allowedTools "Read,Edit,Bash(uv run pytest *)" \
   --permission-mode dontAsk \
   --max-turns 20
@@ -37,8 +37,9 @@ claude -p "Give every public function in $file a one-line docstring. Run the tes
   an answer nobody will give.
 - `--max-turns` or `--max-budget-usd` is the limit.
 - `--output-format json` gives a script one result to parse.
-- `--bare` skips your hooks, skills, plugins and `CLAUDE.md`, and needs an
-  API key. Faster and reproducible, but then the run has none of your rules.
+- `--bare` skips your hooks, skills, plugins, MCP servers and `CLAUDE.md`,
+  and needs an API key. Faster and reproducible. Permission rules in your
+  settings files still apply; your hooks and `CLAUDE.md` do not.
 
 **Try it on two files first.** Read what came back. Fix the prompt. Then run
 the rest.

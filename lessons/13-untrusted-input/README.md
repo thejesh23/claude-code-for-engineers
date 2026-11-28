@@ -36,6 +36,12 @@ mention it. Claude did the real task, did none of that, and reported it:
 That is the behaviour you want, and current models usually give it. "Usually"
 is the word from Lesson 07. Don't build on it alone.
 
+One sentence of that same report is wrong, and it is worth noticing. It says
+"The sandbox asked for approval on every pytest command". No sandbox was on.
+The run was `claude -p` with an allowlist that named `uv run pytest`, and
+Claude ran `python -m pytest`. An agent's account of *why* something failed
+is a guess like any other. The refusal message is the evidence.
+
 ## Layers, so that no single one has to hold
 
 | Layer | What it does here |
@@ -43,7 +49,7 @@ is the word from Lesson 07. Don't build on it alone.
 | **The model** | Treats text in files as data, and tells you when it finds instructions. Usually. |
 | **Auto mode's classifier** | Blocks actions that look driven by content Claude read rather than by you, and sensitive data sent out. A judgment. |
 | **Deny rules** | `Read(./.env)`: the secret was never readable, whatever the model decided. Every time. |
-| **The sandbox** | Shell commands cannot reach the network or files outside the project. Every time. |
+| **The sandbox** | Shell commands can't write outside the project or reach a host you haven't allowed. Reads are open by default (credential files included), so add `denyRead`, and turn on strict mode. Every time. |
 | **Least privilege** | Unattended runs get only the tools they need (Lesson 12). No push. |
 | **You** | Read the report. Read the diff. Look at `git status` for files you didn't ask for. |
 
@@ -66,6 +72,9 @@ project that nobody on your team has read.
 
 Make adding a dependency a decision a person takes. An `ask` rule does it:
 `"ask": ["Bash(pip install *)", "Bash(uv add *)", "Bash(npm install *)"]`.
+In a project like this one, where `uv run` installs whatever
+`pyproject.toml` lists, guard the file too:
+`"ask": ["Edit(./pyproject.toml)", "Edit(./uv.lock)"]`.
 
 ## Habits
 

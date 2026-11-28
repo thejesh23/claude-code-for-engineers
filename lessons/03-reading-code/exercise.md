@@ -6,7 +6,8 @@ cd practice/ledgerly
 claude --permission-mode plan
 ```
 
-Answer the six questions in `lab-03-answers.toml`. Change no code.
+Answer the six questions in `lab-03-answers.toml`. Change no code. The
+lecture answered question 3 for you; check it yourself anyway.
 
 Rules for yourself:
 

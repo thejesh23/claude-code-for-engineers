@@ -48,11 +48,11 @@ focus: 1-2 | 3-6 | 7-8
 code:
 ```
 > Implement split_weighted as described in
-  docs/specs/weighted-split.md and make the tests pass.
+  docs/specs/weighted-split.md and make the tests pass. …
 ⏺ Bash(cat >> ledgerly/split.py <<'EOF' …
     Each member first gets the whole units their weight earns;
     leftover units go to the largest fractional remainders, ties
-    broken alphabetically.
+    broken alphabetically. …
   ⎿ 27 passed in 0.03s
 ⏺ I added `split_weighted` … `uv run pytest` passes with all 27 tests.
 ```
@@ -103,7 +103,6 @@ code:
 ## Scene 6: Run two
 visual: terminal
 file: recordings/lab04-with-decisions.txt
-focus: 1-5 | 6-8
 code:
 ```
 > Implement split_weighted as described in … and make the tests
@@ -111,39 +110,52 @@ code:
   anywhere: every share rounds down and the payer takes the
   leftover units; and weights must be positive whole numbers,
   anything else is a ValueError. Then write CLAUDE.md …
-$ uv run tools/lab.py check 04
-✔ Held-out cases pass (the two decisions from the meeting)
-Lab 04: PASS (7/7)
 ```
 
 > Run two. Same model. Same spec. Two more sentences in the prompt. The
 > decisions from the meeting.
 
-> And the check passes. That is the whole lesson. Tell it what it can't see.
+## Scene 7: The check, again
+visual: terminal
+focus: 1 | 2-5
+code:
+```
+$ uv run tools/lab.py check 04
+✔ The project's own tests pass
+✔ Held-out cases pass (the two decisions from the meeting)
+…
+Lab 04: PASS (7/7)
+```
 
-## Scene 7: CLAUDE.md
+> Run the check on that second run.
+
+> It passes. That is the whole lesson. Tell it what it can't see.
+
+## Scene 8: CLAUDE.md
 visual: code
 lang: text
-file: CLAUDE.md
-focus: 1-2 | 4-7 | all
+file: CLAUDE.md (as written in that run; … marks a cut)
+focus: 1-2 | 4-9 | all
 notes:
 - The single most useful line: how to run the check
 - What is not in the code
-- Twelve lines. No file layout. No capitals.
+- Fourteen lines in all. No file layout. No capitals.
 code:
 ```
 ## Tests
 - Run all tests with `uv run pytest` (use `uv run`, not bare `pytest`).
-
+…
 ## Team decisions (not in the specs)
-- Every share rounds down; the payer takes the leftover units.
-- Weights must be positive whole numbers. Anything else raises
-  `ValueError`.
+- `split_weighted` (spec: `docs/specs/weighted-split.md`):
+  - Every share rounds down; the payer takes the leftover units on
+    top of their own share. …
+  - Weights must be positive whole numbers. Zero, negatives, floats,
+    bools and strings raise `ValueError`.
 - Money is always integer minor units; never use floats.
 ```
 
 > The next session won't know those decisions either. So they go in a file
-> that is loaded every time. {CLAUDE.md|Claude dot M D}. This one was written
+> that is loaded every time. {CLAUDE.md|Clawd dot M D}. This one was written
 > in that same run. First, the test command. That is the most useful line in
 > most of these files.
 
@@ -154,7 +166,7 @@ code:
 > exceptions, it does not belong here. It belongs in a hook. That is lesson
 > seven.
 
-## Scene 8: Your turn
+## Scene 9: Your turn
 visual: slide
 title: Your turn: Lab 04
 bullets:
@@ -166,5 +178,5 @@ bullets:
 
 > Then give it the two decisions. They are in the exercise page.
 
-> Then write a short {CLAUDE.md|Claude dot M D}. The check reads it too.
+> Then write a short {CLAUDE.md|Clawd dot M D}. The check reads it too.
 > Next, the second reason. No check to run.

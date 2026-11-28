@@ -10,24 +10,24 @@
     2
     3	## Goal
     4
-    5	Product's request: "People keep asking what they personally owe and why. Can we
     … 118 more lines
+    123
 
 ⏺ Bash(git status --short && ls && cat ledgerly/statement.py tests/test_statement.py ledgerly/cli.py && ls ledgerly tests data && cat README.md && uv run pytest -q 2>&1 | tail -5)
   ⎿ M ../../labs/held-out/hidden/test_14.py
     ?? SPEC.md
     ?? ledgerly/statement.py
     ?? tests/test_statement.py
-    LAB.md
     … 141 more lines
+    27 passed in 0.03s
 
 ⏺ Bash(cat ledgerly/ledger.py ledgerly/split.py data/trip.csv tests/test_cli.py)
   ⎿ """Load expenses and work out each member's balance."""
     from __future__ import annotations
     import csv
     from dataclasses import dataclass
-    from pathlib import Path
     … 76 more lines
+        assert "ledgerly:" in capsys.readouterr().err
 
 ⏺ Step 1 is in place. `uv run pytest` shows 27 passed, including the two step 1 tests. Next is step 2.
 
@@ -69,8 +69,8 @@ uv run pytest -q 2>&1 | tail -5)
     p='tests/test_statement.py'
     s=open(p).read()
     s=s.replace("from ledgerly.ledger import load_csv\n","from ledgerly.ledger import Expense, Ledger, balances, load_csv\n")
-    s+='''
     … 26 more lines
+    uv run pytest -q 2>&1
 
 ⏺ I'll use the Edit tool instead.
 
@@ -142,8 +142,8 @@ uv run pytest -q 2>&1 | tail -5)
     Floats never hold money in this project: 0.1 + 0.2 is not 0.3.
     """
     from __future__ import annotations
-    from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
     … 39 more lines
+    dev: $70.32
 
 ⏺ Step 5 layout: one `<note>: <money>` line per expense, then `Paid:`, `Share:` and `Net:`.
 
@@ -213,8 +213,8 @@ uv run pytest -q 2>&1 | tail -5)
     groceries: $20.43
     fuel: $22.50
     firewood: $4.69
-    boat hire: $25.00
     … 3 more lines
+    Net: -$91.32
 
 ⏺ Bash(uv run python -m ledgerly statement data/trip.csv --member zoe)
   ⎿ Exit code 2
@@ -230,8 +230,8 @@ uv run pytest -q 2>&1 | tail -5)
     87
     88	## Done when
     89
-    90	- `SPEC.md` exists (this file).
     … 11 more lines
+    101
 
 ⏺ Edit(SPEC.md)
   ⎿ The file SPEC.md has been updated successfully.

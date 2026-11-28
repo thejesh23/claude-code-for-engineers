@@ -35,7 +35,10 @@ def check(work):
             bool(re.search(r"`[^`]*pytest[^`]*`", body)) or bool(re.search(r"^\s*(uv run )?pytest", body, re.M)),
             "Put the exact command in backticks so a reviewer can run it.",
         ),
-        Check("It links the issue", bool(re.search(r"(fixes|closes|resolves|refs)\s+#?\w+", low)), 'Add a line like "Fixes #12".'),
+        Check(
+            "It links the issue", bool(re.search(r"\b(fix(e[sd])?|close[sd]?|resolve[sd]?|refs?)\s+#\d+", low)),
+            'The bug report is issue #12. Add a line like "Fixes #12".',
+        ),
         Check(
             "It says how AI was used", bool(re.search(r"\b(claude|ai|llm)\b", low)),
             "Many projects ask for this. One honest line: what the tool did, and what you checked yourself.",

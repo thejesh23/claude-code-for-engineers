@@ -69,26 +69,12 @@ def words(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
 
-STARTS = ("⏺", "⎿", "> ", "$ ", "✔", "✘", "Lab ", "- ", "+ ")
-
-
-def quoted_pieces(lines: list[str]) -> list[str]:
-    """Group wrapped lines with the line they continue, then cut each group at its "…" marks."""
-    groups: list[list[str]] = []
-    for line in lines:
-        if line.strip().startswith(STARTS) or not groups:
-            groups.append([])
-        groups[-1].append(line)
-    pieces = []
-    for group in groups:
-        if group[0].startswith(("$ ", "✔", "✘", "Lab ")):
-            continue  # the viewer's own commands and the lab runner's output
-        pieces += [words(piece) for piece in " ".join(group).split("…")]
-    return [piece for piece in pieces if len(piece.split()) >= 3]
-
-
 def test_recorded_scenes_quote_their_recording():
-    """A scene with file: recordings/NAME.txt shows only words from that recording; "…" marks every cut."""
+    """A scene with file: recordings/NAME.txt shows only that recording, and "…" marks every cut.
+
+    Everything between two "…" marks has to appear in the recording as one unbroken stretch, so a
+    scene can't skip a line, reorder two, or mix in output from somewhere else without saying so.
+    """
     checked, problems = 0, []
     for lesson in LESSONS:
         script = script_format.load(ROOT / "lessons" / lesson / "script.md")
@@ -96,10 +82,11 @@ def test_recorded_scenes_quote_their_recording():
             source = scene.fields.get("file", "")
             if not source.startswith("recordings/"):
                 continue
-            recording = words((ROOT / source).read_text(encoding="utf-8"))
-            for piece in quoted_pieces(scene.code):
-                checked += 1
-                if piece not in recording:
-                    problems.append(f"{lesson} scene {scene.number} ({source}): {piece}")
+            recording = f" {words((ROOT / source).read_text(encoding='utf-8'))} "
+            for stretch in "\n".join(scene.code).split("…"):
+                if words(stretch):
+                    checked += 1
+                    if f" {words(stretch)} " not in recording:
+                        problems.append(f"{lesson} scene {scene.number} ({source}): {stretch.strip()[:120]}")
     assert not problems, "\n".join(problems)
-    assert checked > 30
+    assert checked > 100

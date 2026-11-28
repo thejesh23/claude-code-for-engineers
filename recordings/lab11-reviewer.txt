@@ -20,32 +20,32 @@
     2
     3	## The request
     4
-    5	Fix the bug in ISSUE.md: `settle` prints a payment of $0.00 when one person owes exactly what another is owed.
     … 7 more lines
+    12
 
 ⏺ Read(review/A.diff)
   ⎿ 1	--- a/ledgerly/settle.py
     2	+++ b/ledgerly/settle.py
     3	@@ -34,7 +34,7 @@
     4	         if due == 0:
-    5	             c += 1
     … 24 more lines
+    29
 
 ⏺ Read(ledgerly/settle.py)
   ⎿ 1	"""Suggest the payments that bring every balance back to zero."""
     2
     3	from __future__ import annotations
     4
-    5	from dataclasses import dataclass
     … 36 more lines
+    41
 
 ⏺ Read(tests/test_settle.py)
   ⎿ 1	import pytest
     2
     3	from ledgerly.settle import Transfer, suggest
     4
-    5
     … 20 more lines
+    25
 
 ⏺ **Verdict: don't merge.** The source fix is correct, but the diff weakens two existing tests for no reason and adds no regression test.
   

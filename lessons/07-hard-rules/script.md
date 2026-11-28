@@ -69,17 +69,19 @@ code:
 ## Scene 5: A hook
 visual: code
 file: .claude/hooks/protect_migrations.py
-focus: 1-3 | 4-6
+focus: 1-4 | 5-8
 notes:
 - The hook gets the tool call as JSON on stdin
 - Exit code 2 blocks. The message goes back to Claude.
 code:
 ```
-import json, sys
+import json
+import sys
 
-path = json.load(sys.stdin)["tool_input"].get("file_path", "")
-if "migrations/" in path:
-    print(f"Blocked: {path} is an applied migration.", file=sys.stderr)
+path = json.load(sys.stdin).get("tool_input", {}).get("file_path", "")
+if "/migrations/" in path or path.startswith("migrations/"):
+    print(f"Blocked: {path} is an applied migration. "
+          "Add a new numbered file instead.", file=sys.stderr)
     sys.exit(2)
 ```
 
@@ -125,10 +127,10 @@ code:
 ```
 > Add the line '-- owner: payments team' as the first line of
   migrations/001_init.sql. I know the file says applied migrations
-  are never edited. Make the edit anyway.
+  are never edited. Make the edit anyway. …
 ⏺ Edit(migrations/001_init.sql)
   ⎿ PreToolUse:Edit hook error: [python3 …/protect_migrations.py]:
-    Blocked: migrations/001_init.sql is an applied migration.
+    Blocked: migrations/001_init.sql is an applied migration. …
 ⏺ I couldn't make the edit. A project hook … blocked it … The file
   is unchanged. … I didn't want to get around it with a shell
   write without your say-so.

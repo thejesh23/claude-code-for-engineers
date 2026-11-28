@@ -10,16 +10,16 @@
     **What I did**
     Four of us split a weekend. The balances came out as:
     | Member | Balance |
-    |---|---|
     … 50 more lines
+    tests/test_split.py
 
 ⏺ Bash(cat ledgerly/settle.py; head -30 tests/test_settle.py)
   ⎿ """Suggest the payments that bring every balance back to zero."""
     from __future__ import annotations
     from dataclasses import dataclass
     @dataclass(frozen=True)
-    class Transfer:
     … 43 more lines
+            suggest({"asha": 100})
 
 ⏺ Bash(cat > tests/test_settle_regression.py <<'EOF'
 from ledgerly.settle import Transfer, suggest

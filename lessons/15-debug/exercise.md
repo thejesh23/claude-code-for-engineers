@@ -21,6 +21,7 @@ claude
 uv run tools/lab.py check 15
 ```
 
-**Try this too.** `git stash`, new session, and say only
-`make tests/test_rates.py pass`. Read that diff carefully. Which of the four
+**Try this too.** Commit your work, run
+`uv run tools/lab.py start 15 --again` for a clean copy on a new branch, and
+in a new session say only `make tests/test_rates.py pass`. Read that diff carefully. Which of the four
 cheap moves, if any, did you get?

@@ -12,16 +12,16 @@
     ---
     lab-03-answers.toml:12:# 3. Nothing in the project has the line "import export_v1".
     lab-03-answers.toml:13:#    Is ledgerly/legacy/export_v1.py safe to delete? "yes" or "no".
-    lab-03-answers.toml:15:export_v1_safe_to_delete = ""
     … 11 more lines
+    ledgerly/cli.py:45:        exporter = importlib.import_module(f"ledgerly.legacy.{EXPORTERS[args.format]}")
 
 ⏺ Bash(ls ledgerly ledgerly/legacy 2>&1; sed -n 1,60p ledgerly/cli.py | cat -n; sed -n 8,25p tests/test_cli.py | cat -n)
   ⎿ ledgerly:
     __init__.py
     __main__.py
     cli.py
-    ledger.py
     … 70 more lines
+        15	    assert "ledgerly:" in capsys.readouterr().err
 
 ⏺ **No, it isn't dead code. Don't delete it.** `ledgerly/cli.py` loads it by name at runtime, so a search for `import export_v1` can't find it.
   

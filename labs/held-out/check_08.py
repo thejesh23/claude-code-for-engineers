@@ -30,9 +30,9 @@ def check(work):
     answers, loaded = load_answers(work, "lab-08-choices.toml")
     if answers is None:
         return [loaded]
-    out = [Check(key, norm(answers.get(key, "")) in accepted, hint) for key, (accepted, hint) in KEY.items()]
+    out = [
+        Check(key, norm(answers.get(key, "")) in accepted, hint, required=False)
+        for key, (accepted, hint) in KEY.items()
+    ]
     right = sum(c.ok for c in out)
-    if right >= 9:
-        for c in out:
-            c.ok = True
     return [*out, Check("At least nine of ten", right >= 9, f"{right} of 10.")]

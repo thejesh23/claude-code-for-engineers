@@ -10,16 +10,16 @@
     Some trips are not shared equally: one person takes the big room, and pays
     two shares. Add weighted splits.
     The specification is `docs/specs/weighted-split.md`. A first test is in
-    `tests/test_split_weighted.py`.
     … 45 more lines
+    (eval):1: no matches found: --include=*.py
 
 ⏺ Bash(cat ledgerly/split.py tests/test_split_weighted.py; cat README.md | head -30)
   ⎿ """Divide one expense between the people who share it."""
     from __future__ import annotations
     def allocate(total: int, parts: int) -> list[int]:
         """Split ``total`` minor units into ``parts`` shares that add up exactly.
-        The first shares get one extra unit each until the remainder is used up,
     … 42 more lines
+    That puts the brief in `LAB.md` here. Run `claude` in this directory.
 
 ⏺ Bash(cat >> ledgerly/split.py <<'EOF'
 

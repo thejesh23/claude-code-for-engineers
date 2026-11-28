@@ -3,5 +3,5 @@
 # The EUR rate the tool returned, like "1.2345".
 eur_rate = ""
 
-# The tool's full name as Claude Code shows it in the tool call.
+# The tool's name as you would write it in a permission rule or in --allowedTools.
 tool_name = ""

@@ -10,24 +10,24 @@
     * main
       space-separator
     * 8eda686 Show negative amounts in parentheses on request
-    | * fbda9bb Let callers choose the thousands separator
     … 69 more lines
+    +    assert format_money(123456) == "$1,234.56"
 
 ⏺ Bash(git branch -v && git merge accounting-negatives && git merge space-separator; git status --short)
   ⎿ accounting-negatives 8eda686 Show negative amounts in parentheses on request
     * main                 754e4cd Ledgerly as of today
       space-separator      fbda9bb Let callers choose the thousands separator
     Updating 754e4cd..8eda686
-    Fast-forward
     … 9 more lines
+    A  tests/test_money_separator.py
 
 ⏺ Bash(sed -n 40,75p ledgerly/money.py)
   ⎿ def to_minor(amount: Decimal, currency: str = "USD") -> int:
         """Round a Decimal amount to minor units, halves away from zero."""
         return int(amount.scaleb(decimals(currency)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
     <<<<<<< HEAD
-    def format_money(minor: int, currency: str = "USD", accounting: bool = False) -> str:
     … 17 more lines
+        return text
 
 ⏺ Bash(python3 - <<'E'
 p='ledgerly/money.py'
@@ -52,8 +52,8 @@ uv run pytest 2>&1 | tail -8)
     p='ledgerly/money.py'
     s=open(p).read()
     a=s.index('<<<<<<< HEAD\ndef')
-    b=s.index('>>>>>>> space-separator\n',a)+len('>>>>>>> space-separator\n')
     … 12 more lines
+    uv run pytest 2>&1
 
 ⏺ I'll use the Edit tool instead.
 
@@ -71,8 +71,8 @@ uv run pytest 2>&1 | tail -8)
     tests/test_money_accounting.py .                                         [ 60%]
     tests/test_money_separator.py ..                                         [ 67%]
     tests/test_report.py ..                                                  [ 75%]
-    tests/test_settle.py ....                                                [ 89%]
     … 2 more lines
+    ============================== 28 passed in 0.04s ==============================
 
 ⏺ Bash(git add -A && git commit -q -m "Merge space-separator into main
 

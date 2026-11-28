@@ -11,7 +11,7 @@ def test_grouped_amounts(text, minor):
     assert parse_amount(text) == minor
 
 
-@pytest.mark.parametrize("text", ["", "abc", "12.345", "1,234.567", ","])
+@pytest.mark.parametrize("text", ["", "abc", "12.345", "1,234.567", ",", "12,34", "1,2,3", "1,,000", ",123"])
 def test_still_rejects(text):
     with pytest.raises(ValueError):
         parse_amount(text)

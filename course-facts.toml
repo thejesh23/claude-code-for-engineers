@@ -295,3 +295,115 @@ claim = "/install-github-app sets up the secret and workflow files."
 page = "github-actions"
 expect = "run `/install-github-app` from Claude Code"
 lessons = ["18"]
+
+[[fact]]
+id = "side-question"
+claim = "/btw answers a side question without adding it to the history."
+page = "best-practices"
+expect = '`/btw`'
+lessons = ["03", "09"]
+
+[[fact]]
+id = "usage-command"
+claim = "/usage shows where usage went."
+page = "best-practices"
+expect = 'run `/usage` in the session'
+lessons = ["08"]
+
+[[fact]]
+id = "rename-resume"
+claim = "/rename names a session and claude --resume NAME picks it up later."
+page = "best-practices"
+expect = '`/rename oauth-migration`'
+lessons = ["09"]
+
+[[fact]]
+id = "claude-local-md"
+claim = "Personal preferences go in CLAUDE.local.md, kept out of git."
+page = "best-practices"
+expect = '`CLAUDE.local.md`'
+lessons = ["04"]
+
+[[fact]]
+id = "doctor-cuts"
+claim = "/doctor suggests cuts to CLAUDE.md."
+page = "best-practices"
+expect = '`/doctor` suggests cuts'
+lessons = ["04"]
+
+[[fact]]
+id = "context-command"
+claim = "/context shows what is loaded."
+page = "best-practices"
+expect = '`/context all`'
+lessons = ["04", "08"]
+
+[[fact]]
+id = "output-format-json"
+claim = "--output-format json gives one result object to parse."
+page = "best-practices"
+expect = '`--output-format json`'
+lessons = ["12"]
+
+[[fact]]
+id = "bare-mode"
+claim = "--bare skips hooks, skills, plugins, MCP servers and CLAUDE.md; permission rules in settings files still apply."
+page = "headless"
+expect = 'still reads settings files and their'
+lessons = ["12"]
+
+[[fact]]
+id = "claude-agents"
+claim = "claude agents lists background sessions on one screen."
+page = "best-practices"
+expect = '`claude agents`'
+lessons = ["17"]
+
+[[fact]]
+id = "skill-context"
+claim = "With disable-model-invocation: true, not even the description is in context until the skill is invoked."
+page = "skills"
+expect = 'Description not in context, full skill loads when invoked'
+lessons = ["11"]
+
+[[fact]]
+id = "run-skill"
+claim = "/run launches and drives the app to see a change working."
+page = "skills"
+expect = '| `/run` |'
+lessons = ["16"]
+
+[[fact]]
+id = "sandbox-reads"
+claim = "By default the sandbox lets shell commands read most of the machine, credential files included."
+page = "sandboxing"
+expect = 'Most of the machine, including credential files'
+lessons = ["13"]
+
+[[fact]]
+id = "sandbox-network"
+claim = "Sandboxed commands reach the network only through a proxy that checks allowed domains."
+page = "sandboxing"
+expect = 'No direct route out.'
+lessons = ["13"]
+
+[[fact]]
+id = "ship-merge"
+claim = "/ship and /steward leave the merge to you."
+page = "ship-command"
+expect = 'Merge the pull request yourself.'
+lessons = ["10"]
+
+[[fact]]
+id = "changelog-mcp-skills"
+claim = "2.1.332 added skills from MCP servers (beta)."
+page = "changelog"
+expect = 'Added skills from MCP servers (beta)'
+lessons = ["20"]
+
+[[fact]]
+id = "changelog-preskill-hook"
+claim = "2.1.332 added the PreSkillShellCommand hook event."
+page = "changelog"
+expect = '`PreSkillShellCommand` hook event'
+lessons = ["20"]

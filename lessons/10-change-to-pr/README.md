@@ -11,7 +11,7 @@ what goes out under your name.
 ## Before you commit
 
 ```bash
-git status --short     # nothing you didn't expect? no lab files, no .env
+git status --short     # only your change? leave out LAB.md, ISSUE.md, .env
 git diff --stat        # the size matches the request
 git diff               # read it, Lesson 06
 uv run pytest -q       # the check, yourself, once
@@ -54,7 +54,8 @@ get cheaper. One careful pull request is worth more than ten fast ones.
 - When CI fails, give Claude the failing job's log, not "CI is red".
 - Answer a review comment with the fix and one short line naming the commit.
 - `/ship` opens the pull request, gets a review and works on feedback and
-  failing checks; `/steward` watches an open one. Neither merges. A person
-  approves the merge.
+  failing checks; `/steward` watches an open one. You merge the pull request
+  yourself. Keep auto-merge off unless you mean it, so a person approves
+  the merge.
 
 Now the [exercise](exercise.md).

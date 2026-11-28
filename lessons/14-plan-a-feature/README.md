@@ -39,8 +39,10 @@ a decision that would otherwise be a guess.
 
 ## 3. Write it down, and read it
 
+Plan mode blocks edits, so leave it first (`Shift+Tab`), then:
+
 ```text
-write SPEC.md: goal, behaviour, out of scope, done when, and numbered steps
+write SPEC.md and stop, no code yet: goal, behaviour, out of scope, done when, and numbered steps
 small enough to review one at a time
 ```
 
@@ -76,6 +78,8 @@ everything the build needs, and the planning conversation doesn't ride along.
 - [`lab14-write-the-spec.txt`](../../recordings/lab14-write-the-spec.txt):
   the product owner's answers go in, `SPEC.md` comes out, no code.
 - [`lab14-build-from-the-spec.txt`](../../recordings/lab14-build-from-the-spec.txt):
-  the build, step by step, from the spec alone.
+  step 1, built from the spec alone, then a stop for review.
+- [`lab14-finish-the-build.txt`](../../recordings/lab14-finish-the-build.txt):
+  the remaining steps. The lab check passes.
 
 Now the [exercise](exercise.md).

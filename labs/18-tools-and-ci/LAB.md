@@ -20,7 +20,8 @@ tiny MCP server that stands in for it, with one tool: `exchange_rate`.
 3. Start `claude`, approve the server when asked, and check `/mcp`.
 4. Ask: "A member paid 250.00 EUR. What is that in USD at this month's
    treasury rate?" Watch for the tool call.
-5. Write the rate and the tool's full name in `lab-18-answers.toml`.
+5. Write the rate, and the tool's name as you would put it in a permission
+   rule, in `lab-18-answers.toml`.
 
 ## Part 2: A workflow that answers `@claude`
 

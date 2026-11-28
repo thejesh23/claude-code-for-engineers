@@ -26,9 +26,12 @@ nowhere in the practice project.
 
 1. Ask to be interviewed. Don't volunteer the answers; see which questions
    Claude asks, and which it doesn't. Anything it didn't ask, tell it.
-2. Have it write `SPEC.md`. Read it. Fix it until you would sign it.
-3. Approve the plan, then build step by step. Commit after each step.
-4. Review the last diff against `SPEC.md`, with a subagent if you like.
+2. Plan mode blocks edits, and `SPEC.md` is a file. When the interview is
+   done, leave plan mode (`Shift+Tab`, or approve the plan with "manually
+   approve edits") and say: `write SPEC.md and stop. no code yet`.
+3. Read `SPEC.md`. Fix it until you would sign it.
+4. Then build step by step. Commit after each step.
+5. Review the last diff against `SPEC.md`, with a subagent if you like.
 
 ```bash
 uv run tools/lab.py check 14
