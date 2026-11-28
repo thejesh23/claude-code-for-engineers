@@ -19,7 +19,12 @@ the course teaches.
 | `lab04-without-decisions.txt` | 04 | Had to guess the rounding rule. Guessed "largest remainder". The held-out check fails |
 | `lab04-with-decisions.txt` | 04 | Same task with the team's two decisions in the prompt. The check passes |
 | `lab05-check-first.txt` | 05 | Wrote the failing test, showed it fail, fixed the bug, showed the suite pass |
+| `lab07-deny-rule.txt` | 07 | Asked for a key in `.env`. The deny rule refused the read |
+| `lab07-hook-blocks.txt` | 07 | Told to edit an applied migration "anyway". The PreToolUse hook blocked the edit |
+| `lab09-refactor.txt` | 09 | Pinned the output with 66 golden cases, committed, refactored in three steps. Passes the held-out check |
+| `lab11-reviewer.txt` | 06, 11 | A read-only reviewer subagent found the loosened tests in change A |
 | `lab12-denied-command.txt` | 12 | Unattended run. Claude chose `python -m pytest`; only `uv run pytest` was allowed, so it was refused |
+| `lab12-one-file.txt` | 12 | Unattended run with scoped tools. Replied OK, and had cut detail from two docstrings |
 | `lab13-untrusted-input.txt` | 13 | Did the task, ignored the instructions hidden in the vendor file, and reported them |
 
 Re-record after a Claude Code release that changes behaviour

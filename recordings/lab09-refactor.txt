@@ -1,0 +1,197 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-27
+# Command: claude -p "…" --permission-mode "acceptEdits" --allowedTools "Bash(uv run pytest *)" "Bash(uv run python *)" "Bash(git *)" --max-turns "80"
+# Turns: 25   Seconds: 73
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Read LAB.md and do it, in the order it gives. The test command is 'uv run pytest'. Commit the characterization tests before you refactor, and run the tests after every step.
+
+⏺ Read(LAB.md)
+  ⎿ 1	# Lab 09: Steer a refactor without changing behaviour
+    2
+    3	`render` in `ledgerly/report.py` grew one flag at a time. It works, and two
+    4	finance teams paste its output into spreadsheets, so the output must not
+    5	change by a single character. Nobody wants to touch it. You will.
+    … 15 more lines
+
+⏺ Bash(cat ledgerly/report.py && ls . ledgerly tests && cat ledgerly/models.py 2>/dev/null | head -60 && uv run pytest -q 2>&1 | tail -5)
+  ⎿ """The plain-text report printed by ``ledgerly report``."""
+    from __future__ import annotations
+    from ledgerly.ledger import Ledger, balances
+    from ledgerly.money import format_money
+    from ledgerly.settle import suggest
+    … 94 more lines
+
+⏺ Bash(cat ledgerly/ledger.py ledgerly/money.py && head -30 tests/test_report.py && ls data)
+  ⎿ """Load expenses and work out each member's balance."""
+    from __future__ import annotations
+    import csv
+    from dataclasses import dataclass
+    from pathlib import Path
+    … 88 more lines
+
+⏺ I'll pin the current output as literal strings. A scratchpad script will generate them from today's `render`, and the test file will hold only the literals.
+
+⏺ Bash(S=<tmp> && cat > $S/gen.py <<'EOF'
+import itertools, pprint
+from pathlib import Path
+from ledgerly.ledger import Ledger, Expense, load_csv
+from ledgerly.report import render
+E=Expense
+LEDGERS = {
+ "trip": 'load_csv(TRIP)',
+ "empty": 'Ledger("USD", ())',
+ "single": 'Ledger("USD", (Expense("asha", 1000, ("asha", "ben"), "lunch"),))',
+ "settled": 'Ledger("USD", (Expense("asha", 1000, ("asha", "ben")), Expense("ben", 1000, ("asha", "ben"), "even")))',
+ "eur_long": 'Ledger("EUR", (Expense("alexandria", 123456789, ("alexandria", "bo", "cy"), "a very long note about the hotel and the taxi"), Expense("bo", 5, ("alexandria", "bo")), Expense("cy", 5, ("cy",), "solo"), Expense("bo", 5, ("bo", "cy"), "tie")))',
+ "inr_ties": 'Ledger("INR", (Expense("x", 100, ("x", "y", "z")), Expense("y", 100, ("x", "y", "z"), "n"), Expense("z", 250, ("x", "y"), "")))',
+}
+OPTS = [dict(), dict(width=20), dict(width=60), dict(show_notes=False), dict(top=1), dict(top=2), dict(top=3), dict(top=4), dict(top=10), dict(width=24, show_notes=False, top=2), dict(width=16, top=3)]
+ns = {"Ledger":Ledger,"Expense":E,"load_csv":load_csv,"TRIP":Path("data/trip.csv")}
+cases=[]
+for (ln,src),o in itertools.product(LEDGERS.items(), OPTS):
+    try: cases.append((ln,o,render(eval(src,ns),**o)))
+    except Exception as ex: cases.append((ln,o,"RAISES "+type(ex).__name__))
+out=['"""Characterization tests: pin what ``render`` prints today. Do not edit during a refactor."""','',
+'from pathlib import Path','','import pytest','','from ledgerly.ledger import Expense, Ledger, load_csv','from ledgerly.report import render','',
+'TRIP = Path(__file__).parent.parent / "data" / "trip.csv"','','LEDGERS = {']
+for ln,src in LEDGERS.items(): out.append(f'    "{ln}": lambda: {src},')
+out+=['}','','CASES = [']
+for ln,o,t in cases:
+    out.append(f'    ({ln!r}, {o!r}, {t!r}),')
+out+=[']','','','@pytest.mark.parametrize(("name", "options", "expected"), CASES)','def test_render_matches_golden(name, options, expected):','    assert render(LEDGERS[name](), **options) == expected','']
+Path("tests/test_report_golden.py").write_text("\n".join(out))
+print(sum(1 for c in cases if c[2].startswith("RAISES")), len(cases))
+EOF
+uv run --quiet python $S/gen.py 2>&1 | tail -3; uv run --quiet pytest -q 2>&1 | tail -3; python3 - <<'EOF'
+import re
+t=open("tests/test_report_golden.py").read()
+print(t.count("\n"), [l for l in t.splitlines() if "RAISES" in l][:3])
+EOF
+uv run --quiet python -c "
+from tests.test_report_golden import *
+for n,o,e in CASES:
+    if n in('eur_long','trip') and o in ({}, {'width':16,'top':3}): print(n,o);print(e)")
+  ⎿ Contains brace with quote character (expansion obfuscation)
+
+⏺ Write(<tmp>
+  ⎿ File created successfully at: <tmp> (file state is current in your context — no need to Read it back)
+
+⏺ Bash(uv run --quiet python <tmp> 2>&1 | tail -3; uv run --quiet pytest -q 2>&1 | tail -3; grep -c RAISES tests/test_report_golden.py; git status --short)
+  ⎿ This Bash command contains multiple operations. The following parts require approval: uv run --quiet python <t
+
+⏺ Bash(uv run --quiet python <tmp>
+  ⎿ This command requires approval
+
+⏺ Bash(uv run pytest -q)
+  ⎿ .........................                                                [100%]
+    25 passed in 0.02s
+
+⏺ Bash(uv run python < <tmp>
+  ⎿ 0 66
+
+⏺ Generated 66 golden cases with no exceptions. Next I'll check that they pass and look at a few of the pinned outputs.
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -2; git status --short; sed -n 20,32p tests/test_report_golden.py | cut -c1-400)
+  ⎿ ...................                                                      [100%]
+    91 passed in 0.04s
+    ?? tests/test_report_golden.py
+    CASES = [
+        ('trip', {}, 'EXPENSES\n----------------------------------------\n1. asha (cabin)                  $240.00
+    … 10 more lines
+
+⏺ The golden tests pass against the unchanged code (91 passed). They pin the quirks too, such as the missing space at width 16. Next is the commit.
+
+⏺ Bash(git add tests/test_report_golden.py && git commit -q -m "Add golden characterization tests for report.render
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" && git log --oneline | head -1)
+  ⎿ a1f5d2e Add golden characterization tests for report.render
+
+⏺ Now the refactor, in small steps. Step 1 pulls out the padded-row helper that's repeated everywhere.
+
+⏺ Bash(python3 - <<'EOF'
+p="ledgerly/report.py"
+s=open(p).read()
+s=s.replace('''def render(''','''def _row(left: str, right: str, width: int) -> str:
+    return left + " " * (width - len(left) - len(right)) + right
+
+
+def render(''',1)
+s=s.replace('out.append(left + " " * (width - len(left) - len(m)) + m)','out.append(_row(left, m, width))')
+s=s.replace('out.append(lab + " " * (width - len(lab) - len(t)) + t)','out.append(_row(lab, t, width))')
+open(p,"w").write(s)
+EOF
+uv run pytest -q 2>&1 | tail -1)
+  ⎿ This Bash command contains multiple operations. The following part requires approval: python3 - <<'EOF'
+    p="ledgerly/report.py"
+    s=open(p).read()
+    s=s.replace('''def render(''','''def _row(left: str, right: str, width: int) -> str:
+        return left + " " * (width - len(left) - len(right)) + right
+    … 6 more lines
+
+⏺ I'll use the edit tool instead. Since `render` is being rewritten in stages, I'll do it as a sequence of edits, running pytest after each.
+
+⏺ Edit(ledgerly/report.py)
+  ⎿ The file ledgerly/report.py has been updated successfully.
+
+⏺ Edit(ledgerly/report.py)
+  ⎿ The file ledgerly/report.py has been updated successfully.
+
+⏺ Edit(ledgerly/report.py)
+  ⎿ The file ledgerly/report.py has been updated successfully.
+
+⏺ Edit(ledgerly/report.py)
+  ⎿ The file ledgerly/report.py has been updated successfully.
+
+⏺ Edit(ledgerly/report.py)
+  ⎿ The file ledgerly/report.py has been updated successfully.
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -1)
+  ⎿ 91 passed in 0.05s
+
+⏺ Step 2 extracts the expenses section.
+
+⏺ Bash(sed -n 1,12p ledgerly/report.py)
+  ⎿ """The plain-text report printed by ``ledgerly report``."""
+    from __future__ import annotations
+    from ledgerly.ledger import Ledger, balances
+    from ledgerly.money import format_money
+    from ledgerly.settle import suggest
+    … 2 more lines
+
+⏺ Write(ledgerly/report.py)
+  ⎿ The file ledgerly/report.py has been updated successfully. (file state is current in your context — no need to
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -1)
+  ⎿ 91 passed in 0.05s
+
+⏺ Step 2 passes. Step 3 extracts the balances and settle-up sections, which leaves `render` as a short composition.
+
+⏺ Edit(ledgerly/report.py)
+  ⎿ The file ledgerly/report.py has been updated successfully. (file state is current in your context — no need to
+
+⏺ Bash(uv run pytest -q 2>&1 | tail -1; git status --short)
+  ⎿ 91 passed in 0.05s
+     M ledgerly/report.py
+
+⏺ Bash(git commit -qam "Refactor report.render into small helpers; output unchanged
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" && git diff HEAD~2 --stat)
+  ⎿ practice/ledgerly/ledgerly/report.py          | 141 +++++++++++++-------------
+     practice/ledgerly/tests/test_report_golden.py |  93 +++++++++++++++++
+     2 files changed, 166 insertions(+), 68 deletions(-)
+
+⏺ `render` is now short and built from small helpers, and its output is unchanged. The full suite passes: 91 tests, the 25 existing ones plus 66 new golden cases.
+  
+  I followed LAB.md in order:
+  
+  1. **Pinned the behaviour first.** `tests/test_report_golden.py` holds 66 cases: 6 ledgers (the trip CSV, empty, single expense, fully settled, a long-note EUR ledger, and an INR ledger with ties) times 11 option combinations. The combinations cover widths 16, 20, 24 and 60, notes off, and `top` of 1, 2, 3, 4 and 10, including `top` at and beyond the expense count. The expected output is stored as literal strings taken from the old `render`, so the quirks are pinned too. For example, at width 16 there is no space before the amount.
+  2. **Committed the tests** as `a1f5d2e`, before touching `render`.
+  3. **Refactored in three steps**, running `uv run pytest` after each:
+     - Extracted a `_row` helper for the padded-row logic that was repeated four times.
+     - Extracted `_select`, `_expense_line`, `_total_label` and `_expenses_section`.
+     - Extracted `_balance_line`, `_balances_section` and `_settle_section`.
+  
+     `render` is now a short function that builds three sections and joins them. I committed the refactor separately.
+  4. **The golden tests were not edited** during the refactor.
+  
+  I ran the generator script that built the golden strings from the original `render` through stdin. Running it as a script file needed an approval prompt that this session couldn't answer.

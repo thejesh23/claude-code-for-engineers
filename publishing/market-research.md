@@ -54,7 +54,7 @@ for non-programmers, a teaser for a paid course, or about another product
 
 ## This course
 
-**Claude Code for Engineers: Verify, Don't Vibe.** About 75 minutes of video,
+**Claude Code for Engineers: Verify, Don't Vibe.** About 45 minutes of video,
 twelve graded labs, free.
 
 | | Most courses | This course |
@@ -65,7 +65,7 @@ twelve graded labs, free.
 | The agent's mistakes | Edited out | The subject of Lessons 05, 06 and 13 |
 | On screen | The instructor's screen | The terminal: real commands, real output, recorded Claude Code runs kept in the repository |
 | Updates | "Updated 2026" in the title | Every 15 days: facts checked against the docs by a script, a "what changed" lecture re-recorded, dated |
-| Length | 3 to 29 hours | 75 minutes of video, about 6 hours of labs |
+| Length | 3 to 29 hours | 45 minutes of video, about 6 hours of labs |
 | Price | $10 to $50 | Free |
 
 The structure follows the four causes in Anthropic's own best-practices page
