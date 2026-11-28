@@ -50,8 +50,14 @@ def describe(name: str, tool_input: dict, cwd: Path) -> str:
 def scrub(text: str, cwd: Path) -> str:
     """Drop this machine's paths: the working directory becomes relative, the home directory ``~``."""
     here = cwd.resolve()
-    for path, shown in ((f"{here}/", ""), (str(here), "."), (str(here.parent.parent), "<repo>"), (str(Path.home()), "~")):
+    for path, shown in (
+        (f"{here}/", ""),
+        (str(here), "."),
+        (str(here.parent.parent), "<repo>"),
+        (str(Path.home()), "~"),
+    ):
         text = text.replace(path, shown)
+    text = re.sub(r"/(?:private/)?tmp/claude-\S+", "<tmp>", text)
     return re.sub(r"^warning: `VIRTUAL_ENV=.*\n", "", text, flags=re.M)
 
 

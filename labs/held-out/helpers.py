@@ -23,15 +23,25 @@ class Check:
     hint: str = ""
 
 
-def run_pytest(tests: Path | list[Path], work: Path) -> tuple[bool, str]:
+def run_pytest(tests: Path | list[Path], work: Path, select: str = "") -> tuple[bool, str]:
     """Run test files against the code in ``work``. Returns (passed, short output)."""
     paths = [tests] if isinstance(tests, Path) else tests
     env = {**os.environ, "PYTHONPATH": str(work), "PYTHONDONTWRITEBYTECODE": "1"}
     command = [sys.executable, "-m", "pytest", "-q", "-x", "--no-header", "-p", "no:cacheprovider"]
     command += ["-c", str(HERE / "pytest.ini"), "--rootdir", str(work), *map(str, paths)]
+    command += ["-k", select] if select else []
     proc = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True, timeout=120)
-    tail = "\n".join((proc.stdout + proc.stderr).strip().splitlines()[-12:])
-    return proc.returncode == 0, tail
+    return proc.returncode == 0, failure_lines(proc.stdout + proc.stderr)
+
+
+def failure_lines(output: str, limit: int = 6) -> str:
+    """The lines of pytest output that say what failed, without the source listing."""
+    keep = [
+        line.rstrip()
+        for line in output.splitlines()
+        if line.startswith(("E  ", "FAILED", "ERROR")) and line[1:].strip() and "+  where" not in line
+    ]
+    return "\n".join(keep[:limit]) or "\n".join(output.strip().splitlines()[-3:])
 
 
 def copy_of(work: Path, replace: dict[str, Path] | None = None) -> tempfile.TemporaryDirectory:

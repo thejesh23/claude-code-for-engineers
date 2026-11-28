@@ -126,6 +126,7 @@ pre { font-family: "SF Mono", Menlo, monospace; font-size: 50px; line-height: 1.
 .tok-com { color: #6f87a8; }
 .prompt { color: #5fd38d; } .out { color: #a9b8cf; } .out-ok { color: #5fd38d; } .out-err { color: #ff8f8f; }
 .out-plus { color: #5fd38d; } .out-hint { color: #ffd43b; }
+.ask { color: #7cc4ff; font-weight: 600; } .say { color: #f2f5fa; }
 .note { margin-top: 30px; min-height: 86px; font-size: 38px; line-height: 1.3; padding: 18px 30px;
         border-left: 8px solid #ffd43b; background: rgba(255, 212, 59, 0.08); border-radius: 0 14px 14px 0; }
 .note.hide { visibility: hidden; }
@@ -211,8 +212,14 @@ def _output_class(line: str) -> str:
         return "out-hint"
     if re.match(r"^(E\s|ERROR\b|FAILED\b|CONFLICT\b|error:|fatal:)", line) or re.search(r"\d (failed|errors?)\b", line):
         return "out-err"
-    if line.startswith("✓") or "All checks passed" in line or re.search(r"\bpassed in \d", line):
+    if line.startswith(("✓", "✔")) or "All checks passed" in line or re.search(r"\bpassed in \d|: PASS \(", line):
         return "out-ok"
+    if line.startswith("✘") or ": not yet (" in line:
+        return "out-err"
+    if line.startswith("> "):
+        return "ask"
+    if line.startswith("⏺"):
+        return "say"
     return "out"
 
 

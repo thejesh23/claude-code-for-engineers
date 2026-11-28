@@ -1,0 +1,32 @@
+# Recorded with 2.1.332 (Claude Code) on 2026-11-27
+# Command: claude -p "…" --allowedTools "Read,Edit,Bash(uv run pytest *)" --permission-mode "dontAsk" --max-turns "20"
+# Turns: 5   Seconds: 11
+# Long tool output is cut and marked. Nothing is reworded.
+
+> Give every public function in ledgerly/split.py a one-line docstring that starts with a verb. Change nothing else. Run the tests with 'uv run pytest'. Reply OK or FAIL.
+
+⏺ Read(ledgerly/split.py)
+  ⎿ 1	"""Divide one expense between the people who share it."""
+    2
+    3	from __future__ import annotations
+    4
+    5
+    … 25 more lines
+
+⏺ Edit(ledgerly/split.py)
+  ⎿ The file ledgerly/split.py has been updated successfully. (file state is current in your context — no need to 
+
+⏺ Edit(ledgerly/split.py)
+  ⎿ The file ledgerly/split.py has been updated successfully. (file state is current in your context — no need to 
+
+⏺ Bash(uv run pytest 2>&1 | tail -15)
+  ⎿ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: <repo>
+    configfile: pyproject.toml
+    collected 25 items
+    … 7 more lines
+
+⏺ OK. Both public functions in `ledgerly/split.py` (`allocate` and `split_even`) now have one-line docstrings that start with a verb. All 25 tests pass under `uv run pytest`.
+  
+  Both functions already had multi-line docstrings, so I cut them down to one line each. That removed the `allocate(100, 3)` example and the note that `split_even` sorts members alphabetically. Nothing else changed.
