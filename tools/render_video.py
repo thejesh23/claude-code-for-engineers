@@ -218,6 +218,10 @@ def _output_class(line: str) -> str:
         return "out-err"
     if line.startswith("> "):
         return "ask"
+    if re.match(r"^\+ {2,}\S", line):  # an added line in a diff
+        return "out-plus"
+    if re.match(r"^- {2,}\S", line):  # a removed line in a diff
+        return "out-err"
     if line.startswith("⏺"):
         return "say"
     return "out"
