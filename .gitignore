@@ -10,3 +10,4 @@ build/
 dist/
 pr-description.md
 .labs-progress.json
+recordings/raw/
